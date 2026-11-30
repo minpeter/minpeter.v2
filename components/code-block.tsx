@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
 import type { CSSProperties } from "react";
 import { Fragment, useCallback } from "react";
 import { generate, type ParseOptions, parse } from "sugar-high/core";
@@ -106,13 +107,13 @@ export function CodeBlock({ code }: { code: string; language?: string }) {
 
   return (
     <div className="relative">
-      <button
+      <Button
         className="bg-card focus-visible:ring-ring absolute top-3 right-3 rounded-md border px-2 py-1 text-xs focus-visible:ring-2 focus-visible:outline-none"
         onClick={handleCopy}
-        type="button"
+        pendingAnnouncement=""
       >
         {copyLabel}
-      </button>
+      </Button>
       {isMultiline ? (
         <pre style={{ overflowX: "auto" }}>
           <code>

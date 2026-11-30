@@ -256,17 +256,13 @@ test("twelve-frame coarse turn stays usable during slow loading with bounded req
     await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2);
     await page.mouse.move(0, 0);
     await page
-      .locator(
-        'label.store-custom-option:has(input[name="housing"][value="ice-blue"])'
-      )
+      .locator('button.store-custom-option[role="radio"][value="ice-blue"]')
       .click();
     await expect(
       page.locator('input[name="housing"][value="ice-blue"]')
     ).toBeChecked();
     await page
-      .locator(
-        'label.store-custom-option:has(input[name="housing"][value="transparent"])'
-      )
+      .locator('button.store-custom-option[role="radio"][value="transparent"]')
       .click();
     await expect(slider).toHaveAttribute("aria-valuemax", "11");
     await slider.scrollIntoViewIfNeeded();

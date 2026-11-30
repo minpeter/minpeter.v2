@@ -1,8 +1,9 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
+import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { useTranslations } from "next-intl";
 import {
-  type ChangeEvent,
   type ReactNode,
   useCallback,
   useEffect,
@@ -117,13 +118,13 @@ function StandValidatedPreview({
             {t(statusKey[loadState])}
           </p>
           {loadState === "error" || loadState === "partial" ? (
-            <button
+            <Button
               className="store-button store-label"
               onClick={retry}
-              type="button"
+              pendingAnnouncement=""
             >
               {t("retry")}
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>
@@ -151,15 +152,21 @@ export function SkateboardStandCustomizer(
   }, []);
 
   const changeColor = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setSelection({ color: event.currentTarget.value as StandColorId });
+    (color: StandColorId | null) => {
+      if (!color) {
+        return;
+      }
+      setSelection({ color });
     },
     [setSelection]
   );
 
   const changeView = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setSelection({ view: event.currentTarget.value as StandViewId });
+    (view: StandViewId | null) => {
+      if (!view) {
+        return;
+      }
+      setSelection({ view });
     },
     [setSelection]
   );
@@ -289,25 +296,26 @@ export function SkateboardStandCustomizer(
         <div className="store-custom-controls">
           <fieldset>
             <legend className="sr-only">{t("viewLabel")}</legend>
-            <div className="store-view-toggle">
+            <RadioGroup
+              aria-label={t("viewLabel")}
+              className="store-view-toggle"
+              name="stand-view"
+              onValueChange={changeView}
+              value={selection.view}
+            >
               {STAND_VIEW_OPTIONS.map((option) => (
-                <label
+                <Radio
+                  aria-label={t(`views.${option.id}`)}
                   className="store-view-option store-label"
                   data-selected={selection.view === option.id}
                   key={option.id}
+                  render={<button type="button" value={option.id} />}
+                  value={option.id}
                 >
-                  <input
-                    checked={selection.view === option.id}
-                    className="sr-only"
-                    name="stand-view"
-                    onChange={changeView}
-                    type="radio"
-                    value={option.id}
-                  />
                   <span>{t(`views.${option.id}`)}</span>
-                </label>
+                </Radio>
               ))}
-            </div>
+            </RadioGroup>
           </fieldset>
 
           <fieldset>
@@ -317,31 +325,31 @@ export function SkateboardStandCustomizer(
                 {t(`colorNames.${selectedColor.id}`)}
               </span>
             </legend>
-            <div className="store-custom-swatches">
+            <RadioGroup
+              aria-label={t("colorLabel")}
+              className="store-custom-swatches"
+              name="stand-color"
+              onValueChange={changeColor}
+              value={selection.color}
+            >
               {STAND_COLOR_OPTIONS.map((option) => (
-                <label
+                <Radio
+                  aria-label={t(`colorNames.${option.id}`)}
                   className="store-custom-option store-custom-color"
                   data-selected={selection.color === option.id}
                   key={option.id}
+                  render={<button type="button" value={option.id} />}
                   title={t(`colorNames.${option.id}`)}
+                  value={option.id}
                 >
-                  <input
-                    aria-label={t(`colorNames.${option.id}`)}
-                    checked={selection.color === option.id}
-                    className="sr-only"
-                    name="stand-color"
-                    onChange={changeColor}
-                    type="radio"
-                    value={option.id}
-                  />
                   <span
                     aria-hidden="true"
                     className="store-custom-swatch"
                     style={{ backgroundColor: option.hex }}
                   />
-                </label>
+                </Radio>
               ))}
-            </div>
+            </RadioGroup>
           </fieldset>
 
           {props.actions}

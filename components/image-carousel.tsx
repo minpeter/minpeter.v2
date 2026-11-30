@@ -1,9 +1,13 @@
 "use client";
 
+import {
+  type CarouselController,
+  CarouselIndicator,
+  CarouselIndicatorGroup,
+  createCarouselController,
+} from "@ui-sdk/react/carousel";
 import Image from "next/image";
-import type { MouseEvent } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { CarouselApi } from "@/components/ui/carousel";
+import { useEffect, useMemo, useRef } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -43,12 +47,12 @@ function getHorizontalWheelDelta(event: WheelEvent): number {
 
 function attachWheelNavigation(
   carouselRoot: HTMLDivElement,
-  api: CarouselApi,
+  controller: CarouselController,
   gesture: WheelGestureState
 ): () => void {
   const handleWheel = (event: WheelEvent) => {
     const horizontalDelta = getHorizontalWheelDelta(event);
-    if (!api || horizontalDelta === 0) {
+    if (horizontalDelta === 0) {
       return;
     }
 
@@ -71,9 +75,9 @@ function attachWheelNavigation(
 
     gesture.locked = true;
     if (gesture.delta > 0) {
-      api.scrollNext();
+      controller.next();
     } else {
-      api.scrollPrev();
+      controller.previous();
     }
   };
 
@@ -93,8 +97,7 @@ export function ImageCarousel({
   className,
   height = 400,
 }: ImageCarouselProps) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
+  const controller = useMemo(() => createCarouselController(), []);
   const carouselRootRef = useRef<HTMLDivElement | null>(null);
   const gestureRef = useRef<WheelGestureState>({
     delta: 0,
@@ -104,90 +107,60 @@ export function ImageCarousel({
 
   useEffect(() => {
     const carouselRoot = carouselRootRef.current;
-    if (carouselRoot === null || !api) {
+    if (carouselRoot === null) {
       return;
     }
 
-    return attachWheelNavigation(carouselRoot, api, gestureRef.current);
-  }, [api]);
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    const onSelect = () => {
-      setCurrent(api.selectedScrollSnap());
-    };
-
-    onSelect();
-    api.on("select", onSelect);
-
-    return () => {
-      api.off("select", onSelect);
-    };
-  }, [api]);
-
-  const handleDotClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
-      const index = Number(event.currentTarget.dataset.index);
-      if (Number.isSafeInteger(index)) {
-        api?.scrollTo(index);
-      }
-    },
-    [api]
-  );
+    return attachWheelNavigation(carouselRoot, controller, gestureRef.current);
+  }, [controller]);
 
   return (
-    <div className={cn("-mt-6", className)} ref={carouselRootRef}>
+    <div className={cn("not-prose my-6", className)} ref={carouselRootRef}>
       <Carousel
+        align="center"
+        aria-label={alt}
         className="w-full"
-        opts={{
-          align: "center",
-          loop: true,
-        }}
-        setApi={setApi}
+        controller={controller}
+        loop
       >
-        <CarouselContent className="-ml-2">
+        <div className="relative">
+          <CarouselContent className="ml-0 gap-2">
+            {images.map((src, index) => (
+              <CarouselItem
+                className="flex basis-auto items-start justify-center pl-0"
+                key={src}
+              >
+                <div className="overflow-hidden rounded-lg">
+                  <Image
+                    alt={`${alt} ${index + 1}`}
+                    className="my-0 block object-contain"
+                    height={height}
+                    src={src}
+                    style={{ height: `${height}px`, width: "auto" }}
+                    unoptimized
+                    width={Math.round(height * IMAGE_WIDTH_RATIO)}
+                  />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="bg-background/80 hover:bg-background/90 left-2 border-0 backdrop-blur-sm" />
+          <CarouselNext className="bg-background/80 hover:bg-background/90 right-2 border-0 backdrop-blur-sm" />
+        </div>
+        <CarouselIndicatorGroup
+          aria-label={alt}
+          className="mt-3 flex justify-center gap-1.5"
+        >
           {images.map((src, index) => (
-            <CarouselItem
-              className="flex basis-auto items-start justify-center pl-2"
+            <CarouselIndicator
+              aria-label={`Go to slide ${index + 1}`}
+              className="bg-muted-foreground/30 hover:bg-muted-foreground/50 focus-visible:ring-ring data-[selected]:bg-foreground h-1.5 w-1.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-[selected]:w-3"
               key={src}
-            >
-              <div className="overflow-hidden rounded-lg">
-                <Image
-                  alt={`${alt} ${index + 1}`}
-                  className="block object-contain"
-                  height={height}
-                  src={src}
-                  style={{ height: `${height}px`, width: "auto" }}
-                  unoptimized
-                  width={Math.round(height * IMAGE_WIDTH_RATIO)}
-                />
-              </div>
-            </CarouselItem>
+              page={index + 1}
+            />
           ))}
-        </CarouselContent>
-        <CarouselPrevious className="bg-background/80 hover:bg-background/90 left-2 border-0 backdrop-blur-sm" />
-        <CarouselNext className="bg-background/80 hover:bg-background/90 right-2 border-0 backdrop-blur-sm" />
+        </CarouselIndicatorGroup>
       </Carousel>
-      <div className="mt-3 flex justify-center gap-1.5">
-        {images.map((src, index) => (
-          <button
-            aria-label={`Go to slide ${index + 1}`}
-            className={cn(
-              "focus-visible:ring-ring h-1.5 w-1.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-              current === index
-                ? "bg-foreground w-3"
-                : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-            )}
-            data-index={index}
-            key={src}
-            onClick={handleDotClick}
-            type="button"
-          />
-        ))}
-      </div>
     </div>
   );
 }

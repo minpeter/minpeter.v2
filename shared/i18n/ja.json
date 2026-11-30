@@ -23,6 +23,18 @@
     "source": "ソース",
     "siteNavigation": "サイトナビゲーション"
   },
+  "mdx": {
+    "close": "閉じる",
+    "codeBlock": "コードブロック",
+    "codeTabs": "コードタブ",
+    "copiedAnchorLink": "見出しリンクをコピー済み",
+    "copiedCode": "コードをコピー済み",
+    "copyAnchorLink": "見出しリンクをコピー",
+    "copyCode": "コードをコピー",
+    "imageViewer": "画像ビューアー",
+    "table": "表",
+    "tabs": "タブ"
+  },
   "errors": {
     "reload": "再読み込み",
     "general": {

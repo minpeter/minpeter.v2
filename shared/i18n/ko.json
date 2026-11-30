@@ -23,6 +23,18 @@
     "source": "소스",
     "siteNavigation": "사이트 탐색"
   },
+  "mdx": {
+    "close": "닫기",
+    "codeBlock": "코드 블록",
+    "codeTabs": "코드 탭",
+    "copiedAnchorLink": "섹션 링크 복사됨",
+    "copiedCode": "코드 복사됨",
+    "copyAnchorLink": "섹션 링크 복사",
+    "copyCode": "코드 복사",
+    "imageViewer": "이미지 뷰어",
+    "table": "표",
+    "tabs": "탭"
+  },
   "errors": {
     "reload": "새로고침",
     "general": {
