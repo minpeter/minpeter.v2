@@ -388,6 +388,7 @@ body:has(
   .store-custom-kit[data-selected="true"]::after {
     background: hsl(var(--foreground));
   }
+  .store-custom-option:focus-visible,
   .store-custom-option:has(input:focus-visible) {
     outline: 2px solid hsl(var(--foreground));
     outline-offset: 3px;
@@ -510,13 +511,13 @@ body:has(
   }
   /* Prevent a 7+1 orphan swatch row on 320px–390px phones while keeping >=44px tap targets. */
   @media (max-width: 24.499rem) {
-    .store-custom-swatches:has(> :nth-child(8)) {
+    .store-custom-swatches:has(> .store-custom-color:nth-of-type(8)) {
       grid-template-columns: repeat(4, minmax(2.75rem, 1fr));
     }
   }
   /* Prevent a 6+1 orphan swatch row for 7-color products on <352px phones while keeping >=44px tap targets. */
   @media (max-width: 22rem) {
-    .store-custom-swatches:has(> :nth-child(7)) {
+    .store-custom-swatches:has(> .store-custom-color:nth-of-type(7)) {
       grid-template-columns: repeat(4, minmax(2.75rem, 1fr));
     }
   }
@@ -597,6 +598,7 @@ body:has(
     border-color: hsl(var(--foreground));
   }
 
+  .store-view-option:focus-visible,
   .store-view-option:has(input:focus-visible) {
     outline: 2px solid hsl(var(--foreground));
     outline-offset: 3px;

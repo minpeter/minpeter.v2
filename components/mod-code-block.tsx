@@ -1,7 +1,9 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
+import { Input } from "@ui-sdk/react/input";
 import { useTranslations } from "next-intl";
-import type { ChangeEvent, KeyboardEvent, MouseEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { useCallback, useState } from "react";
 
 import { copyToClipboard, useCopyStatus } from "./code-block-copy";
@@ -131,13 +133,13 @@ export function ModCodeBlock({
     setActiveSegmentIndex(null);
   }, []);
 
-  const handleSegmentChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      const { segmentKey } = event.currentTarget.dataset;
+  const handleSegmentValueChange = useCallback(
+    (value: string, details: { event?: Event }) => {
+      const target = details.event?.target as HTMLInputElement | null;
+      const segmentKey = target?.dataset.segmentKey;
       if (!segmentKey) {
         return;
       }
-      const { value } = event.currentTarget;
       setEditedValues((previousValues) => ({
         ...previousValues,
         [segmentKey]: value,
@@ -147,7 +149,7 @@ export function ModCodeBlock({
   );
 
   const handleSegmentActivate = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
+    (event: MouseEvent<HTMLElement>) => {
       const segmentIndex = Number(event.currentTarget.dataset.segmentIndex);
       if (Number.isSafeInteger(segmentIndex)) {
         setActiveSegmentIndex(segmentIndex);
@@ -164,72 +166,73 @@ export function ModCodeBlock({
   }
 
   return (
-    <div className="relative flex flex-col gap-1">
-      <div className="absolute top-3 right-3">
-        <button
-          className="tap-target bg-card focus-visible:ring-ring rounded-md border px-2 py-1 text-xs focus-visible:ring-2 focus-visible:outline-none"
-          onClick={handleCopy}
-          type="button"
-        >
-          {copyLabel}
-        </button>
-      </div>
-      <div style={{ overflowX: "auto" }}>
-        <pre className="mb-0">
-          <code>
-            {segments.map((segment, index) => {
-              if (segment.type === "static") {
-                return <span key={segment.id}>{segment.content}</span>;
-              }
+    <div className="not-prose my-4 flex flex-col gap-1.5">
+      <div className="bg-fd-card relative overflow-hidden rounded-xl border">
+        <div className="absolute top-2.5 right-2.5 z-10">
+          <Button
+            className="tap-target bg-fd-card text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:ring-fd-ring rounded-md border px-2 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            onClick={handleCopy}
+            pendingAnnouncement=""
+          >
+            {copyLabel}
+          </Button>
+        </div>
+        <div className="fd-scroll-container overflow-x-auto">
+          <pre className="text-fd-card-foreground m-0 w-max min-w-full px-4 py-3.5 pr-16 font-mono text-[0.8125rem] leading-6">
+            <code>
+              {segments.map((segment, index) => {
+                if (segment.type === "static") {
+                  return <span key={segment.id}>{segment.content}</span>;
+                }
 
-              if (segment.content === TAB_PLACEHOLDER) {
-                return (
-                  <span key={segment.id}>
-                    {TAB_REPLACEMENT.replaceAll(" ", "\u00A0")}
-                  </span>
-                );
-              }
+                if (segment.content === TAB_PLACEHOLDER) {
+                  return (
+                    <span key={segment.id}>
+                      {TAB_REPLACEMENT.replaceAll(" ", "\u00A0")}
+                    </span>
+                  );
+                }
 
-              const segmentValue =
-                editedValues[segment.content] ?? data[segment.content] ?? "";
-              if (visibleActiveSegmentIndex === index) {
+                const segmentValue =
+                  editedValues[segment.content] ?? data[segment.content] ?? "";
+                if (visibleActiveSegmentIndex === index) {
+                  return (
+                    <Input
+                      aria-label={t("valueFor", { name: segment.content })}
+                      autoComplete="off"
+                      autoFocus
+                      className="bg-secondary text-foreground focus-visible:ring-fd-ring inline h-5 rounded-md px-1.5 py-0.5 leading-tight focus-visible:ring-2 focus-visible:outline-none"
+                      data-segment-key={segment.content}
+                      key={segment.id}
+                      onBlur={handleSegmentBlur}
+                      onKeyDown={handleSegmentKeyDown}
+                      onValueChange={handleSegmentValueChange}
+                      style={{ width: getInputWidth(segmentValue) }}
+                      type="text"
+                      value={segmentValue}
+                    />
+                  );
+                }
+
+                const displayValue =
+                  segmentValue || t("enterValue", { name: segment.content });
+
                 return (
-                  <input
-                    aria-label={t("valueFor", { name: segment.content })}
-                    autoComplete="off"
-                    autoFocus
-                    className="bg-secondary focus-visible:ring-ring inline h-5 rounded-md px-1 py-0.5 focus-visible:ring-2 focus-visible:outline-none"
-                    data-segment-key={segment.content}
+                  <Button
+                    className="bg-secondary focus-visible:ring-fd-ring cursor-pointer rounded-md px-1.5 py-0.5 leading-tight text-blue-700 hover:bg-blue-700 hover:text-white focus-visible:ring-2 focus-visible:outline-none dark:text-blue-400 dark:hover:bg-blue-700 dark:hover:text-white"
+                    data-segment-index={index}
                     key={segment.id}
-                    onBlur={handleSegmentBlur}
-                    onChange={handleSegmentChange}
-                    onKeyDown={handleSegmentKeyDown}
-                    style={{ width: getInputWidth(segmentValue) }}
-                    type="text"
-                    value={segmentValue}
-                  />
+                    onClick={handleSegmentActivate}
+                  >
+                    {displayValue}
+                  </Button>
                 );
-              }
-
-              const displayValue =
-                segmentValue || t("enterValue", { name: segment.content });
-
-              return (
-                <button
-                  className="bg-secondary focus-visible:ring-ring cursor-pointer rounded-md px-1 py-0.5 text-blue-700 hover:bg-blue-700 hover:text-white focus-visible:ring-2 focus-visible:outline-none dark:text-blue-400 dark:hover:bg-blue-700 dark:hover:text-white"
-                  data-segment-index={index}
-                  key={segment.id}
-                  onClick={handleSegmentActivate}
-                  type="button"
-                >
-                  {displayValue}
-                </button>
-              );
-            })}
-          </code>
-        </pre>
+              })}
+            </code>
+          </pre>
+        </div>
       </div>
-      <p className="text-muted-foreground mb-4 pl-1 text-xs">
+      <p className="text-fd-muted-foreground m-0 pl-1 text-xs">
         *{t("instruction")}
       </p>
       {status === "error" && (

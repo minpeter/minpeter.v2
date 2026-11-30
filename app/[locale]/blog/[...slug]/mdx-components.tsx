@@ -1,18 +1,30 @@
-import { ImageZoom } from "fumadocs-ui/components/image-zoom";
-import { Tab, Tabs } from "fumadocs-ui/components/tabs";
-import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { Route } from "next";
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
 import { BlogCallout, BlogRelatedLink } from "@/components/blog-callout";
+import {
+  CodeBlock,
+  CodeBlockTab,
+  CodeBlockTabs,
+  CodeBlockTabsList,
+  CodeBlockTabsTrigger,
+  Pre,
+} from "@/components/mdx/code-block";
+import { Heading } from "@/components/mdx/heading";
+import { ImageZoom } from "@/components/mdx/image-zoom";
+import { Tab, Tabs } from "@/components/mdx/tabs";
 import { MediaGrid } from "@/components/media-grid";
 
-export function createBlogMdxComponents() {
+interface BlogMdxComponentOptions {
+  tableLabel?: string;
+}
+
+export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
   let firstImageEager = true;
+  const tableLabel = options.tableLabel ?? "Table";
 
   return {
-    ...defaultMdxComponents,
     a: (anchorProps: ComponentProps<"a">) => {
       const { href, children, ...rest } = anchorProps;
       const isInternalLink = href?.startsWith("/") && !href.startsWith("//");
@@ -40,20 +52,45 @@ export function createBlogMdxComponents() {
       );
     },
     Callout: BlogCallout,
-    img: (imageProps: ComponentProps<"img">) => {
+    CodeBlockTab,
+    CodeBlockTabs,
+    CodeBlockTabsList,
+    CodeBlockTabsTrigger,
+    h1: (props: ComponentProps<"h1">) => <Heading as="h1" {...props} />,
+    h2: (props: ComponentProps<"h2">) => <Heading as="h2" {...props} />,
+    h3: (props: ComponentProps<"h3">) => <Heading as="h3" {...props} />,
+    h4: (props: ComponentProps<"h4">) => <Heading as="h4" {...props} />,
+    h5: (props: ComponentProps<"h5">) => <Heading as="h5" {...props} />,
+    h6: (props: ComponentProps<"h6">) => <Heading as="h6" {...props} />,
+    img: (imageProps: ComponentProps<typeof ImageZoom>) => {
       const eager = firstImageEager;
       firstImageEager = false;
       return (
         <ImageZoom
-          {...(imageProps as ComponentProps<typeof ImageZoom>)}
+          {...imageProps}
           fetchPriority={eager ? "high" : "auto"}
           loading={eager ? "eager" : "lazy"}
         />
       );
     },
     MediaGrid,
+    pre: ({ children, ...props }: ComponentProps<typeof CodeBlock>) => (
+      <CodeBlock {...props}>
+        <Pre>{children}</Pre>
+      </CodeBlock>
+    ),
     RelatedLink: BlogRelatedLink,
     Tab,
     Tabs,
+    table: (tableProps: ComponentProps<"table">) => (
+      <section
+        aria-label={tableLabel}
+        className="prose-no-margin relative my-6 overflow-auto"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus under WCAG 2.1.1.
+        tabIndex={0}
+      >
+        <table {...tableProps} />
+      </section>
+    ),
   };
 }

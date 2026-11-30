@@ -146,11 +146,9 @@ async function expectHistorySelection(
     );
     for (const group of ["housing", "keycaps"] as const) {
       await expect(
-        page.locator("label.store-custom-option").filter({
-          has: page.locator(
-            `input[name="${group}"][value="${selection[group]}"]`
-          ),
-        })
+        page.locator(
+          `button.store-custom-option[role="radio"][value="${selection[group]}"]`
+        )
       ).toHaveAttribute("data-selected", "true");
     }
     await expectSelection(page, selection);
@@ -216,8 +214,7 @@ async function selectOption(
 ) {
   const input = page.locator(`input[name="${group}"][value="${value}"]`);
   await page
-    .locator("label.store-custom-option")
-    .filter({ has: input })
+    .locator(`button.store-custom-option[role="radio"][value="${value}"]`)
     .click();
   await expect(input).toBeChecked();
 }
@@ -413,7 +410,7 @@ async function expectCompactPicker(page: Page, messages: typeof en) {
   }
   await expect(
     page.locator(
-      "label.store-custom-option p, label.store-custom-option small, label.store-custom-option dl"
+      "button.store-custom-option p, button.store-custom-option small, button.store-custom-option dl"
     )
   ).toHaveCount(0);
   await expect(page.locator(".store-custom-selected-name")).toHaveCount(2);
@@ -431,9 +428,7 @@ async function expectCompactPicker(page: Page, messages: typeof en) {
     await expect(
       page.getByRole("radio", { exact: true, name })
     ).toHaveAttribute("value", id);
-    const tile = page.locator(".store-custom-kit").filter({
-      has: page.locator(`input[value="${id}"]`),
-    });
+    const tile = page.locator(`.store-custom-kit[value="${id}"]`);
     await expect(tile).toHaveText("");
     await expect(tile).toHaveAttribute("title", name);
     await expect(tile).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -1335,10 +1330,9 @@ test("keycap thumbnails support keyboard selection without visible name buttons"
   });
   await expect(retro).toBeChecked();
   await expect(retro).toBeFocused();
-  const tile = page.locator(".store-custom-kit").filter({ has: retro });
-  await expect(tile).toHaveAttribute("data-selected", "true");
-  await expect(tile).toHaveText("");
-  await expect(tile.locator("img")).toBeVisible();
+  await expect(retro).toHaveAttribute("data-selected", "true");
+  await expect(retro).toHaveText("");
+  await expect(retro.locator("img")).toBeVisible();
   await retro.press("ArrowLeft");
   await expect(inventor).toBeChecked();
   await expect(page.getByTestId("product-customizer")).toHaveAttribute(

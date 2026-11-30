@@ -1,4 +1,3 @@
-import type * as fumadocsPage from "fumadocs-ui/page";
 import type * as intlServer from "next-intl/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -36,14 +35,6 @@ vi.mock(
 vi.mock(import("@/shared/styles/stagger-fade-in.module.css"), () => ({
   default: new Proxy({}, { get: (_, key) => key }),
 }));
-
-vi.mock(
-  import("fumadocs-ui/page"),
-  () =>
-    ({
-      DocsBody: () => null,
-    }) as unknown as Partial<typeof fumadocsPage>
-);
 
 vi.mock(
   import("../mdx-components"),

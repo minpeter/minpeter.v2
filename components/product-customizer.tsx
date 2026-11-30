@@ -1,8 +1,9 @@
 "use client";
 
+import { Button } from "@ui-sdk/react/button";
+import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { useTranslations } from "next-intl";
 import {
-  type ChangeEvent,
   type ReactNode,
   useCallback,
   useEffect,
@@ -124,13 +125,13 @@ function ValidatedPreview({
             {t(statusKey[loadState])}
           </p>
           {loadState === "error" || loadState === "partial" ? (
-            <button
+            <Button
               className="store-button store-label"
               onClick={retry}
-              type="button"
+              pendingAnnouncement=""
             >
               {t("retry")}
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>
@@ -259,8 +260,11 @@ export function ProductCustomizer(props: ProductCustomizerProps) {
     [setSelection, t]
   );
   const changeHousing = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      const housing = event.currentTarget.value as SelectionHousingId;
+    (nextHousing: SelectionHousingId | null) => {
+      if (!nextHousing) {
+        return;
+      }
+      const housing = nextHousing;
       let { keycaps } = selection;
       if (housing === "transparent") {
         keycaps = "inventor";
@@ -272,8 +276,11 @@ export function ProductCustomizer(props: ProductCustomizerProps) {
     [applySelection, selection]
   );
   const changeKeycaps = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      const keycaps = event.currentTarget.value as SelectionKeycapId;
+    (nextKeycaps: SelectionKeycapId | null) => {
+      if (!nextKeycaps) {
+        return;
+      }
+      const keycaps = nextKeycaps;
       let { housing } = selection;
       if (keycaps === "inventor") {
         housing = "transparent";
@@ -354,32 +361,32 @@ export function ProductCustomizer(props: ProductCustomizerProps) {
                 {t(`housingNames.${selectedHousing.id}`)}
               </span>
             </legend>
-            <div className="store-custom-swatches">
+            <RadioGroup
+              aria-label={t("housing")}
+              className="store-custom-swatches"
+              name="housing"
+              onValueChange={changeHousing}
+              value={selection.housing}
+            >
               {SELECTION_HOUSING_OPTIONS.map((option) => (
-                <label
+                <Radio
+                  aria-label={t(`housingNames.${option.id}`)}
                   className="store-custom-option store-custom-color"
                   data-selected={selection.housing === option.id}
                   key={option.id}
+                  render={<button type="button" value={option.id} />}
                   title={t(`housingNames.${option.id}`)}
+                  value={option.id}
                 >
-                  <input
-                    aria-label={t(`housingNames.${option.id}`)}
-                    checked={selection.housing === option.id}
-                    className="sr-only"
-                    name="housing"
-                    onChange={changeHousing}
-                    type="radio"
-                    value={option.id}
-                  />
                   <span
                     aria-hidden="true"
                     className="store-custom-swatch"
                     data-transparent={option.id === "transparent"}
                     style={{ backgroundColor: option.hex }}
                   />
-                </label>
+                </Radio>
               ))}
-            </div>
+            </RadioGroup>
           </fieldset>
           <fieldset>
             <legend className="store-label">
@@ -388,27 +395,27 @@ export function ProductCustomizer(props: ProductCustomizerProps) {
                 {KEYCAP_LABELS[selectedKeycaps.id]}
               </span>
             </legend>
-            <div className="store-custom-kits">
+            <RadioGroup
+              aria-label={t("keycaps")}
+              className="store-custom-kits"
+              name="keycaps"
+              onValueChange={changeKeycaps}
+              value={selection.keycaps}
+            >
               {SELECTION_KEYCAP_OPTIONS.map((option) => (
-                <label
+                <Radio
+                  aria-label={KEYCAP_LABELS[option.id]}
                   className="store-custom-option store-custom-kit"
                   data-selected={selection.keycaps === option.id}
                   key={option.id}
+                  render={<button type="button" value={option.id} />}
                   title={KEYCAP_LABELS[option.id]}
+                  value={option.id}
                 >
-                  <input
-                    aria-label={KEYCAP_LABELS[option.id]}
-                    checked={selection.keycaps === option.id}
-                    className="sr-only"
-                    name="keycaps"
-                    onChange={changeKeycaps}
-                    type="radio"
-                    value={option.id}
-                  />
                   <KeycapThumbnail id={option.id} />
-                </label>
+                </Radio>
               ))}
-            </div>
+            </RadioGroup>
           </fieldset>
           {props.actions}
           <details

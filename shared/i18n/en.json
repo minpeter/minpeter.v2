@@ -23,6 +23,18 @@
     "source": "source",
     "siteNavigation": "Site navigation"
   },
+  "mdx": {
+    "close": "Close",
+    "codeBlock": "Code block",
+    "codeTabs": "Code tabs",
+    "copiedAnchorLink": "Copied anchor link",
+    "copiedCode": "Copied code",
+    "copyAnchorLink": "Copy anchor link",
+    "copyCode": "Copy code",
+    "imageViewer": "Image viewer",
+    "table": "Table",
+    "tabs": "Tabs"
+  },
   "errors": {
     "reload": "Reload page",
     "general": {

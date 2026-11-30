@@ -196,22 +196,25 @@ function candidate(
   };
 }
 function housingRadio(id: string) {
-  const input = document.querySelector<HTMLInputElement>(
-    `input[name="housing"][value="${id}"]`
+  const radio = document.querySelector<HTMLButtonElement>(
+    `[role="radiogroup"] button[role="radio"][value="${id}"]`
   );
-  if (!input) {
+  if (!radio) {
     throw new Error(`Missing housing ${id}`);
   }
-  return input;
+  return radio;
 }
 function keycapRadio(id: string) {
-  const input = document.querySelector<HTMLInputElement>(
-    `input[name="keycaps"][value="${id}"]`
+  const radio = document.querySelector<HTMLButtonElement>(
+    `[role="radiogroup"] button[role="radio"][value="${id}"]`
   );
-  if (!input) {
+  if (!radio) {
     throw new Error(`Missing keycaps ${id}`);
   }
-  return input;
+  return radio;
+}
+function isRadioChecked(radio: HTMLElement) {
+  return radio.getAttribute("aria-checked") === "true";
 }
 
 beforeEach(() => {
@@ -255,8 +258,8 @@ describe("ProductCustomizer availability and selection", () => {
         screen.getByTestId("personal-spin").getAttribute("data-frame-count")
       ).toBe("12");
       expect(screen.queryByTestId("retail-spin")).toBeNull();
-      expect(housingRadio("transparent").checked).toBe(true);
-      expect(keycapRadio("inventor").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
       const details = screen.getByTestId(
         "customization-details"
       ) as HTMLDetailsElement;
@@ -357,8 +360,8 @@ describe("ProductCustomizer availability and selection", () => {
       expect(
         screen.getByTestId("product-customizer").getAttribute("data-orderable")
       ).toBe("false");
-      expect(housingRadio("transparent").checked).toBe(true);
-      expect(keycapRadio("inventor").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
       const personal = screen.getByTestId("personal-spin");
       expect(personal.getAttribute("data-frame-count")).toBe("72");
       expect(personal.querySelectorAll("canvas")).toHaveLength(1);
@@ -414,8 +417,8 @@ describe("ProductCustomizer availability and selection", () => {
           })
         ).toBeTruthy();
       }
-      expect(housingRadio("bone-white").checked).toBe(true);
-      expect(keycapRadio("retro-programmer-retail").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("bone-white"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("retro-programmer-retail"))).toBe(true);
     }
   );
 
@@ -452,9 +455,9 @@ describe("ProductCustomizer availability and selection", () => {
       expect(
         group.querySelector(".store-custom-selected-name")?.textContent
       ).toBe(t.housingNames["bone-white"]);
-      for (const label of group.querySelectorAll("label")) {
-        expect(label.textContent?.trim()).toBe("");
-        expect(label.querySelectorAll("p, small, dl")).toHaveLength(0);
+      for (const radio of group.querySelectorAll('[role="radio"]')) {
+        expect(radio.textContent?.trim()).toBe("");
+        expect(radio.querySelectorAll("p, small, dl")).toHaveLength(0);
       }
       expect(
         screen.getByRole("radio", { name: t.housingNames.transparent })
@@ -462,18 +465,15 @@ describe("ProductCustomizer availability and selection", () => {
       for (const [id, name] of Object.entries(KEYCAP_CHIPS)) {
         const radio = screen.getByRole("radio", { name });
         expect(radio.getAttribute("value")).toBe(id);
-        const tile = radio.closest("label");
-        expect(tile?.textContent?.trim()).toBe("");
-        expect(tile?.getAttribute("title")).toBe(name);
-        const thumbnail = tile?.querySelector("img");
+        expect(radio.textContent?.trim()).toBe("");
+        expect(radio.getAttribute("title")).toBe(name);
+        const thumbnail = radio.querySelector("img");
         expect(
           new URL(thumbnail?.getAttribute("src") ?? "", window.location.href)
             .pathname
         ).toBe(`/assets/products/maru60/keycaps/v1/${id}.webp`);
         expect(thumbnail?.getAttribute("alt")).toBe("");
-        expect(
-          radio.closest("label")?.querySelectorAll("p, small, dl")
-        ).toHaveLength(0);
+        expect(radio.querySelectorAll("p, small, dl")).toHaveLength(0);
       }
       // jsdom exercises native click disclosure; real Enter/Space behavior is covered by E2E.
       fireEvent.click(summary as HTMLElement);
@@ -500,7 +500,7 @@ describe("ProductCustomizer availability and selection", () => {
       expect(new URLSearchParams(window.location.search).get("keycaps")).toBe(
         "nicepbt-bow-retail"
       );
-      expect(keycapRadio("nicepbt-bow-retail").checked).toBe(true);
+      expect(isRadioChecked(keycapRadio("nicepbt-bow-retail"))).toBe(true);
       expect(retro.isConnected).toBe(false);
 
       await traverse("back");
@@ -510,17 +510,13 @@ describe("ProductCustomizer availability and selection", () => {
       expect(new URLSearchParams(window.location.search).get("housing")).toBe(
         "ice-blue"
       );
-      expect(keycapRadio("retro-programmer-retail").checked).toBe(true);
-      expect(keycapRadio("nicepbt-bow-retail").checked).toBe(false);
+      expect(isRadioChecked(keycapRadio("retro-programmer-retail"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("nicepbt-bow-retail"))).toBe(false);
       expect(
-        keycapRadio("retro-programmer-retail")
-          .closest("label")
-          ?.getAttribute("data-selected")
+        keycapRadio("retro-programmer-retail").getAttribute("data-selected")
       ).toBe("true");
       expect(
-        keycapRadio("nicepbt-bow-retail")
-          .closest("label")
-          ?.getAttribute("data-selected")
+        keycapRadio("nicepbt-bow-retail").getAttribute("data-selected")
       ).toBe("false");
       expect(screen.getByRole("heading").textContent).toBe(
         `${t.housingNames["ice-blue"]} × Retro Programmer`
@@ -538,8 +534,8 @@ describe("ProductCustomizer availability and selection", () => {
       expect(
         new URLSearchParams(window.location.search).get("housing")
       ).toBeNull();
-      expect(housingRadio("transparent").checked).toBe(true);
-      expect(keycapRadio("inventor").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
       expect(screen.getByTestId("personal-spin")).toBeTruthy();
       expect(screen.queryByTestId("retail-spin")).toBeNull();
       expect(restoredRetro.isConnected).toBe(false);
@@ -548,7 +544,7 @@ describe("ProductCustomizer availability and selection", () => {
       expect(new URLSearchParams(window.location.search).get("housing")).toBe(
         "ice-blue"
       );
-      expect(housingRadio("ice-blue").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("ice-blue"))).toBe(true);
       expect(
         screen.getByTestId("retail-spin").getAttribute("data-source")
       ).toContain("ice-blue--retro-programmer-retail");
@@ -556,11 +552,9 @@ describe("ProductCustomizer availability and selection", () => {
       expect(new URLSearchParams(window.location.search).get("keycaps")).toBe(
         "nicepbt-bow-retail"
       );
-      expect(keycapRadio("nicepbt-bow-retail").checked).toBe(true);
+      expect(isRadioChecked(keycapRadio("nicepbt-bow-retail"))).toBe(true);
       expect(
-        keycapRadio("nicepbt-bow-retail")
-          .closest("label")
-          ?.getAttribute("data-selected")
+        keycapRadio("nicepbt-bow-retail").getAttribute("data-selected")
       ).toBe("true");
       expect(screen.getByRole("heading").textContent).toBe(
         `${t.housingNames["ice-blue"]} × NicePBT BoW`
@@ -601,19 +595,19 @@ describe("ProductCustomizer availability and selection", () => {
     expect(params.getAll("tag")).toEqual(["a", "b"]);
     expect(params.get("housing")).toBe("charcoal");
     expect(params.get("keycaps")).toBe("retro-programmer-retail");
-    expect(keycapRadio("retro-programmer-retail").checked).toBe(true);
+    expect(isRadioChecked(keycapRadio("retro-programmer-retail"))).toBe(true);
     expect(window.location.hash).toBe("#render");
   });
 
   it("rejects unknown unflagged options to personal defaults and removes the original image on retail selection", () => {
     render(ui("?housing=unknown&keycaps=personal-logo"));
-    expect(housingRadio("transparent").checked).toBe(true);
-    expect(keycapRadio("inventor").checked).toBe(true);
+    expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+    expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
     expect(screen.getByTestId("personal-spin")).toBeTruthy();
     fireEvent.click(housingRadio("bone-white"));
     expect(screen.getByTestId("customization-pending")).toBeTruthy();
-    expect(housingRadio("bone-white").checked).toBe(true);
-    expect(keycapRadio("retro-programmer-retail").checked).toBe(true);
+    expect(isRadioChecked(housingRadio("bone-white"))).toBe(true);
+    expect(isRadioChecked(keycapRadio("retro-programmer-retail"))).toBe(true);
     expect(screen.queryByTestId("personal-spin")).toBeNull();
     expect(
       document.querySelectorAll(
@@ -777,8 +771,8 @@ describe("ProductCustomizer availability and selection", () => {
           locale
         )
       );
-      expect(housingRadio("transparent").checked).toBe(true);
-      expect(keycapRadio("inventor").checked).toBe(true);
+      expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+      expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
       expect(screen.getByTestId("personal-spin")).toBeTruthy();
       expect(window.history.length).toBe(length);
       let params = new URLSearchParams(window.location.search);
@@ -806,8 +800,8 @@ describe("ProductCustomizer availability and selection", () => {
         ["charcoal", "inventor"],
       ]) {
         render(ui(`?housing=${housing}&keycaps=${keycaps}`, locale));
-        expect(housingRadio(housing).checked).toBe(true);
-        expect(keycapRadio(keycaps).checked).toBe(true);
+        expect(isRadioChecked(housingRadio(housing))).toBe(true);
+        expect(isRadioChecked(keycapRadio(keycaps))).toBe(true);
         expect(screen.getByTestId("customization-unavailable")).toBeTruthy();
         expect(
           screen
@@ -828,8 +822,8 @@ describe("ProductCustomizer availability and selection", () => {
   it("pairs personal selectors atomically and restores the last retail counterpart", () => {
     render(ui("?housing=charcoal&keycaps=nicepbt-bow-retail"));
     fireEvent.click(keycapRadio("inventor"));
-    expect(housingRadio("transparent").checked).toBe(true);
-    expect(keycapRadio("inventor").checked).toBe(true);
+    expect(isRadioChecked(housingRadio("transparent"))).toBe(true);
+    expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
     expect(screen.getByTestId("personal-spin")).toBeTruthy();
     expect(
       screen
@@ -840,13 +834,13 @@ describe("ProductCustomizer availability and selection", () => {
       "sr-only"
     );
     fireEvent.click(housingRadio("ice-blue"));
-    expect(housingRadio("ice-blue").checked).toBe(true);
-    expect(keycapRadio("nicepbt-bow-retail").checked).toBe(true);
+    expect(isRadioChecked(housingRadio("ice-blue"))).toBe(true);
+    expect(isRadioChecked(keycapRadio("nicepbt-bow-retail"))).toBe(true);
     fireEvent.click(housingRadio("transparent"));
-    expect(keycapRadio("inventor").checked).toBe(true);
+    expect(isRadioChecked(keycapRadio("inventor"))).toBe(true);
     fireEvent.click(keycapRadio("pbtfans-wob-retail"));
-    expect(housingRadio("ice-blue").checked).toBe(true);
-    expect(keycapRadio("pbtfans-wob-retail").checked).toBe(true);
+    expect(isRadioChecked(housingRadio("ice-blue"))).toBe(true);
+    expect(isRadioChecked(keycapRadio("pbtfans-wob-retail"))).toBe(true);
     expect(screen.queryByTestId("personal-spin")).toBeNull();
   });
 });

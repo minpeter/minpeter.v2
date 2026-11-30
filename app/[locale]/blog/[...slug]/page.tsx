@@ -1,4 +1,3 @@
-import { DocsBody } from "fumadocs-ui/page";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -121,7 +120,9 @@ export async function PostBody({
   }
 
   const MDX = post.data.body;
-  const blogMdxComponents = createBlogMdxComponents();
+  const blogMdxComponents = createBlogMdxComponents({
+    tableLabel: t("mdx.table"),
+  });
 
   return (
     <section
@@ -144,7 +145,7 @@ export async function PostBody({
       ) : null}
 
       <PostToc toc={post.data.toc} />
-      <DocsBody>
+      <div className="prose flex-1">
         <div
           className="[&_a]:[overflow-wrap:anywhere] [&_code]:[overflow-wrap:anywhere] [&_kbd]:[overflow-wrap:anywhere] [&_samp]:[overflow-wrap:anywhere]"
           data-blog-body=""
@@ -157,7 +158,7 @@ export async function PostBody({
         >
           <MDX className="mdx" components={blogMdxComponents} />
         </div>
-      </DocsBody>
+      </div>
 
       <PostFooter
         labels={{
