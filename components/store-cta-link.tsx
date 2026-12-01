@@ -24,15 +24,19 @@ export function StoreCtaLink({
   productSlug,
 }: StoreCtaLinkProps) {
   const handleClick = useCallback(() => {
-    const { gtag } = window as GtagWindow;
-    if (typeof gtag === "function") {
-      gtag("event", "smartstore_cta_click", {
-        brand: "petermade",
-        intent,
-        link_url: href,
-        product_slug: productSlug,
-      });
+    const win = window as GtagWindow;
+    const params = {
+      brand: "petermade",
+      intent,
+      link_url: href,
+      product_slug: productSlug,
+    };
+    if (typeof win.gtag === "function") {
+      win.gtag("event", "smartstore_cta_click", params);
+      return;
     }
+    win.dataLayer = win.dataLayer ?? [];
+    win.dataLayer.push(["event", "smartstore_cta_click", params]);
   }, [href, intent, productSlug]);
 
   return (

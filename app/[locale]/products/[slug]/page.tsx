@@ -288,7 +288,7 @@ async function ProductDetailContent({
           </span>
         </div>
         <p className="store-label text-muted-foreground">
-          {t("brandName")} · {t("items.skateboardStand.variant")}
+          {t("items.skateboardStand.variant")}
         </p>
       </header>
     );
@@ -408,7 +408,7 @@ async function ProductDetailContent({
         </span>
       </div>
       <p className="store-label text-muted-foreground">
-        {t("brandName")} · {t(`items.${product.key}.variant`)}
+        {t(`items.${product.key}.variant`)}
       </p>
       {product.upcomingPrice ? (
         <p

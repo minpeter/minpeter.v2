@@ -23,7 +23,7 @@
 - **Web page:** https://minpeter.com/products/skateboard-stand (also `/en/products/skateboard-stand`, `/ja/products/skateboard-stand`)
 - **Naver Smart Store listing:** https://smartstore.naver.com/minpeter/products/13893892432
 - **Category:** 무타공 스케이트보드 바닥 자립형 거치대 / 8인치 보드 플로어 스탠드
-- **Price:** 할인가 ₩25,000 (정가 ₩29,000 · 13% 즉시할인)
+- **Price:** 할인가 ₩25,000 (정가 ₩29,000)
 - **Multi-buy discount:** 2개 이상 구매 시 수량당 ₩1,500 추가 할인
 - **Shipping & Lead time:** 배송비 ₩3,000 (제주/도서산간 +₩3,000), 주문제작으로 결제 후 영업일 기준 3일 이내 발송
 - **Dimensions & Weight:** 162.7 × 157.5 × 62.8 mm / 약 205g

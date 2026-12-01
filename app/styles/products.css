@@ -867,10 +867,14 @@ body:has(
     text-underline-offset: 0.25em;
   }
 
-  .store-aeo-link:hover,
-  .store-aeo-link:focus-visible {
+  .store-aeo-link:hover {
     color: hsl(var(--foreground) / 0.75);
-    outline: none;
+  }
+
+  .store-aeo-link:focus-visible {
+    color: hsl(var(--foreground));
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 3px;
   }
 
   .store-aeo-faq {

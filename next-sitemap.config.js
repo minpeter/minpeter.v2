@@ -24,23 +24,34 @@ const lastModifiedLinePattern =
   /^lastModified:\s*['"]?(?<lastModified>[^'"\r\n]+)['"]?\s*$/mu;
 const COMMIT_PREFIX = "__COMMIT__";
 
+const PRODUCT_FALLBACK_LASTMOD = "2026-12-01T00:00:00.000Z";
+
 const PRODUCT_SOURCE_FILES = {
   "/products": [
     "shared/products.ts",
+    "shared/product-schema.ts",
     "app/[locale]/products/page.tsx",
     "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
   ],
   "/products/maru60": [
     "shared/products.ts",
+    "shared/product-schema.ts",
     "shared/maru60-personal.ts",
     "app/[locale]/products/[slug]/page.tsx",
     "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
   ],
   "/products/skateboard-stand": [
     "shared/products.ts",
+    "shared/product-schema.ts",
     "shared/skateboard-stand.ts",
     "app/[locale]/products/[slug]/page.tsx",
     "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
   ],
 };
 
@@ -49,7 +60,8 @@ let productLastmodCache = null;
 
 /**
  * Derive product page lastmod from Git commit dates of backing catalog/page files.
- * Returns undefined in shallow clones or non-git environments (never fakes build time).
+ * Falls back to PRODUCT_FALLBACK_LASTMOD in shallow clones (e.g. Vercel `--depth=10`)
+ * or non-git directories so product pages keep an honest, non-build-time lastmod.
  * @param {string} basePath
  * @returns {string | undefined}
  */
@@ -64,7 +76,7 @@ function getProductLastmod(basePath) {
   if (productLastmodCache.has(basePath)) {
     return productLastmodCache.get(basePath);
   }
-  let resolved;
+  let resolved = PRODUCT_FALLBACK_LASTMOD;
   try {
     const isShallow = execFileSync(
       "git",
@@ -85,7 +97,7 @@ function getProductLastmod(basePath) {
       }
     }
   } catch {
-    // Non-git directories omit product lastmod rather than failing sitemap generation.
+    // Non-git directories use PRODUCT_FALLBACK_LASTMOD.
   }
   productLastmodCache.set(basePath, resolved);
   return resolved;

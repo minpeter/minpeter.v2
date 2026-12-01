@@ -12,18 +12,37 @@ const ENDPOINT = "https://api.indexnow.org/indexnow";
 const DEFAULT_URLS = [
   `https://${HOST}/`,
   `https://${HOST}/products`,
+  `https://${HOST}/en/products`,
+  `https://${HOST}/ja/products`,
   `https://${HOST}/products/skateboard-stand`,
   `https://${HOST}/en/products/skateboard-stand`,
   `https://${HOST}/ja/products/skateboard-stand`,
   `https://${HOST}/products/maru60`,
+  `https://${HOST}/en/products/maru60`,
+  `https://${HOST}/ja/products/maru60`,
   `https://${HOST}/blog/no-drill-skateboard-storage-guide`,
   `https://${HOST}/blog/skateboard-floor-stand-design-and-buying-guide`,
 ];
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
-const customUrls = args.filter((arg) => arg.startsWith("https://"));
-const urlList = customUrls.length > 0 ? customUrls : DEFAULT_URLS;
+const rawUrlArgs = args.filter((arg) => arg !== "--dry-run");
+
+for (const candidate of rawUrlArgs) {
+  let parsed;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    console.error(`Invalid URL argument: ${candidate}`);
+    process.exit(1);
+  }
+  if (parsed.protocol !== "https:" || parsed.hostname !== HOST) {
+    console.error(`URL must use https://${HOST}/...: received ${candidate}`);
+    process.exit(1);
+  }
+}
+
+const urlList = rawUrlArgs.length > 0 ? rawUrlArgs : DEFAULT_URLS;
 
 const payload = {
   host: HOST,

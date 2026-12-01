@@ -21,6 +21,8 @@ const AI_REFERRER_ENGINES: readonly { engine: string; hostSuffix: string }[] = [
 ];
 
 const SESSION_KEY = "minpeter:ai_referral_recorded";
+const MAX_GTAG_WAIT_ATTEMPTS = 20;
+const GTAG_POLL_INTERVAL_MS = 250;
 
 export function matchAiReferrerEngine(referrer: string): string | null {
   if (!referrer) {
@@ -45,27 +47,53 @@ export function matchAiReferrerEngine(referrer: string): string | null {
 /** Records inbound sessions arriving from AI answer engines into GA4 once per session. */
 export function AiReferralTracker() {
   useEffect(() => {
+    let engine: string | null = null;
     try {
       if (sessionStorage.getItem(SESSION_KEY) === "1") {
         return;
       }
-      const engine = matchAiReferrerEngine(document.referrer);
-      if (!engine) {
-        return;
-      }
-      const { gtag } = window as GtagWindow;
-      if (typeof gtag !== "function") {
-        return;
-      }
-      gtag("event", "ai_referral_landing", {
-        ai_engine: engine,
-        landing_path: window.location.pathname,
-        referrer_url: document.referrer,
-      });
-      sessionStorage.setItem(SESSION_KEY, "1");
+      engine = matchAiReferrerEngine(document.referrer);
     } catch {
-      // Ignore storage restrictions in privacy-hardened browsers.
+      return;
     }
+
+    if (!engine) {
+      return;
+    }
+
+    const resolvedEngine = engine;
+    let attempts = 0;
+    let timerId: number | undefined;
+
+    const trySend = () => {
+      const { gtag } = window as GtagWindow;
+      if (typeof gtag === "function") {
+        gtag("event", "ai_referral_landing", {
+          ai_engine: resolvedEngine,
+          landing_path: window.location.pathname,
+          referrer_url: document.referrer,
+        });
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch {
+          // Ignore storage restrictions in privacy-hardened browsers.
+        }
+        return;
+      }
+
+      attempts += 1;
+      if (attempts < MAX_GTAG_WAIT_ATTEMPTS) {
+        timerId = window.setTimeout(trySend, GTAG_POLL_INTERVAL_MS);
+      }
+    };
+
+    trySend();
+
+    return () => {
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
+    };
   }, []);
 
   return null;

@@ -74,6 +74,8 @@ export async function generateMetadata(
       alt: title,
       url: getLocalizedPath(locale, `/blog/og/${slugPath}`),
     },
+    keywords:
+      page.data.tags && page.data.tags.length > 0 ? page.data.tags : undefined,
     // hreflang lists only editions that exist; a Korean-only post lists just
     // itself (ko + x-default).
     languages: getPostLocales(page.slugs),

@@ -36,7 +36,6 @@ export function buildHomeJsonLd(locale: LocaleCode, description: string) {
           "https://github.com/minpeter",
           "https://x.com/minpeter",
           "https://linkedin.com/in/minpeter/",
-          STORE_BRAND.smartStoreUrl,
         ],
         url: homeUrl,
       },
@@ -188,151 +187,164 @@ export function buildProductDetailJsonLd({
       : []),
   ];
 
-  const productNode =
-    product.slug === "skateboard-stand"
-      ? {
-          "@id": `${productUrl}#product`,
-          "@type": "Product",
-          additionalProperty: [
-            {
-              "@type": "PropertyValue",
-              name: "Tail slot angle",
-              value: "20° (minimum 12 mm width)",
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Bottom pads",
-              value: "4× 3M SJ5302 clear silicone bumper pads",
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Verified deck fit",
-              value: '8" standard street skateboard deck (800.1 × 203.2 mm)',
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Color lineup",
-              value: `${STAND_COLOR_OPTIONS.length} colors total (currently in stock on Smart Store: Bone White, Cobalt Blue, Ash Gray; remaining colors vary by batch)`,
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Lead time",
-              value: "Made to order, ships within 3 business days",
-            },
-          ],
-          alternateName: [...alternateNames],
-          brand,
-          category: "Sporting Goods > Skateboarding > Skateboard Stands",
-          color:
-            colorNames && colorNames.length > 0 ? [...colorNames] : undefined,
-          countryOfOrigin: "KR",
-          depth: {
-            "@type": "QuantitativeValue",
-            unitCode: "MMT",
-            value: 157.5,
+  let productNode: Record<string, unknown>;
+  if (product.slug === "skateboard-stand") {
+    productNode = {
+      "@id": `${productUrl}#product`,
+      "@type": "Product",
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Tail slot angle",
+          value: "20° (minimum 12 mm width)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Bottom pads",
+          value: "4× 3M SJ5302 clear silicone bumper pads",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Verified deck fit",
+          value: '8" standard street skateboard deck (800.1 × 203.2 mm)',
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Color lineup",
+          value: `${STAND_COLOR_OPTIONS.length} colors (live availability on Naver Smart Store)`,
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Lead time",
+          value: "Made to order, ships within 3 business days",
+        },
+      ],
+      alternateName: [...alternateNames],
+      brand,
+      category: "Sporting Goods > Skateboarding > Skateboard Stands",
+      color: colorNames && colorNames.length > 0 ? [...colorNames] : undefined,
+      countryOfOrigin: "KR",
+      depth: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 157.5,
+      },
+      description,
+      height: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 62.8,
+      },
+      image: images,
+      manufacturer: {
+        "@type": "Organization",
+        name: `${STORE_BRAND.legalName} (${STORE_BRAND.nameEn})`,
+        url: STORE_BRAND.smartStoreUrl,
+      },
+      material: "PLA Matte / PLA Marble (3D Printed), 3M SJ5302 Silicone",
+      mpn: SKATEBOARD_STAND_OFFER.sku,
+      name: displayName,
+      offers: {
+        "@type": "Offer",
+        availability: SKATEBOARD_STAND_OFFER.availability,
+        itemCondition: "https://schema.org/NewCondition",
+        price: String(SKATEBOARD_STAND_OFFER.priceKrw),
+        priceCurrency: SKATEBOARD_STAND_OFFER.currency,
+        seller,
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: "KR",
           },
-          description,
-          height: {
-            "@type": "QuantitativeValue",
-            unitCode: "MMT",
-            value: 62.8,
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            currency: SKATEBOARD_STAND_OFFER.currency,
+            value: String(SKATEBOARD_STAND_OFFER.shippingKrw),
           },
-          image: images,
-          manufacturer: {
-            "@type": "Organization",
-            name: `${STORE_BRAND.legalName} (${STORE_BRAND.nameEn})`,
-            url: STORE_BRAND.smartStoreUrl,
-          },
-          material: "PLA Matte / PLA Marble (3D Printed), 3M SJ5302 Silicone",
-          mpn: SKATEBOARD_STAND_OFFER.sku,
-          name: displayName,
-          offers: {
-            "@type": "Offer",
-            availability: SKATEBOARD_STAND_OFFER.availability,
-            itemCondition: "https://schema.org/NewCondition",
-            price: String(SKATEBOARD_STAND_OFFER.priceKrw),
-            priceCurrency: SKATEBOARD_STAND_OFFER.currency,
+        },
+        url: SKATEBOARD_STAND_OFFER.canonicalStoreUrl,
+      },
+      sku: SKATEBOARD_STAND_OFFER.sku,
+      url: productUrl,
+      weight: {
+        "@type": "QuantitativeValue",
+        unitCode: "GRM",
+        value: SKATEBOARD_STAND_OFFER.weightGrams,
+      },
+      width: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 162.7,
+      },
+    };
+  } else if (product.slug === "maru60") {
+    productNode = {
+      "@id": `${productUrl}#product`,
+      "@type": "Product",
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Internal compatibility",
+          value:
+            "Rule 60 V3 internals (plate, PCB, weight); not an INKC STUDIO product",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Joinery",
+          value: "3× top dovetails, 5× sliding bottom dovetails",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Open-source print files license",
+          value: "CC BY-NC 4.0 (personal, non-commercial use only)",
+        },
+      ],
+      alternateName: [...alternateNames],
+      brand,
+      category: "Electronics > Keyboards > Custom Mechanical Keyboard Kits",
+      depth: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 198.3,
+      },
+      description,
+      image: images,
+      manufacturer: seller,
+      material: "PLA Matte / PLA Marble / Translucent PETG (3D Printed)",
+      name: displayName,
+      offers: product.upcomingPrice
+        ? {
+            "@type": "AggregateOffer",
+            availability: "https://schema.org/OutOfStock",
+            highPrice: String(product.upcomingPrice.max),
+            lowPrice: String(product.upcomingPrice.min),
+            priceCurrency: "KRW",
             seller,
-            shippingDetails: {
-              "@type": "OfferShippingDetails",
-              shippingDestination: {
-                "@type": "DefinedRegion",
-                addressCountry: "KR",
-              },
-              shippingRate: {
-                "@type": "MonetaryAmount",
-                currency: SKATEBOARD_STAND_OFFER.currency,
-                value: String(SKATEBOARD_STAND_OFFER.shippingKrw),
-              },
-            },
-            url: SKATEBOARD_STAND_OFFER.canonicalStoreUrl,
-          },
-          sku: SKATEBOARD_STAND_OFFER.sku,
-          url: productUrl,
-          weight: {
-            "@type": "QuantitativeValue",
-            unitCode: "GRM",
-            value: SKATEBOARD_STAND_OFFER.weightGrams,
-          },
-          width: {
-            "@type": "QuantitativeValue",
-            unitCode: "MMT",
-            value: 162.7,
-          },
-        }
-      : {
-          "@id": `${productUrl}#product`,
-          "@type": "Product",
-          additionalProperty: [
-            {
-              "@type": "PropertyValue",
-              name: "Internal compatibility",
-              value:
-                "Rule 60 V3 internals (plate, PCB, weight); not an INKC STUDIO product",
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Joinery",
-              value: "3× top dovetails, 5× sliding bottom dovetails",
-            },
-            {
-              "@type": "PropertyValue",
-              name: "Open-source print files license",
-              value: "CC BY-NC 4.0 (personal, non-commercial use only)",
-            },
-          ],
-          alternateName: [...alternateNames],
-          brand,
-          category: "Electronics > Keyboards > Custom Mechanical Keyboard Kits",
-          depth: {
-            "@type": "QuantitativeValue",
-            unitCode: "MMT",
-            value: 198.3,
-          },
-          description,
-          image: images,
-          manufacturer: seller,
-          material: "PLA Matte / PLA Marble / Translucent PETG (3D Printed)",
-          name: displayName,
-          offers: product.upcomingPrice
-            ? {
-                "@type": "AggregateOffer",
-                availability: "https://schema.org/OutOfStock",
-                highPrice: String(product.upcomingPrice.max),
-                lowPrice: String(product.upcomingPrice.min),
-                priceCurrency: "KRW",
-                seller,
-                url: STORE_BRAND.smartStoreUrl,
-              }
-            : undefined,
-          sku: "PETERMADE-MARU60-DIY-KIT",
-          url: productUrl,
-          width: {
-            "@type": "QuantitativeValue",
-            unitCode: "MMT",
-            value: 298.1,
-          },
-        };
+            url: STORE_BRAND.smartStoreUrl,
+          }
+        : undefined,
+      sku: "PETERMADE-MARU60-DIY-KIT",
+      url: productUrl,
+      width: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 298.1,
+      },
+    };
+  } else {
+    productNode = {
+      "@id": `${productUrl}#product`,
+      "@type": "Product",
+      alternateName: [...alternateNames],
+      brand,
+      description,
+      image: images,
+      manufacturer: seller,
+      name: displayName,
+      url: productUrl,
+    };
+  }
 
   const graph: Record<string, unknown>[] = [
     productNode,
@@ -528,40 +540,44 @@ export function getProductKeywords(
     ];
   }
 
-  if (locale === "ko") {
+  if (slug === "maru60") {
+    if (locale === "ko") {
+      return [
+        "피터메이드",
+        "PETERMADE",
+        "MARU60",
+        "MARU60 DIY Kit",
+        "HHKB 커스텀 키보드",
+        "일체형 손목 받침 키보드 하우징",
+        "Rule 60 V3 하우징",
+        "3D 프린팅 키보드 하우징",
+        "minpeter",
+      ];
+    }
+    if (locale === "ja") {
+      return [
+        "PETERMADE",
+        "MARU60",
+        "MARU60 DIY Kit",
+        "HHKB カスタムキーボード",
+        "パームレスト一体型ハウジング",
+        "Rule 60 V3",
+        "minpeter",
+      ];
+    }
     return [
-      "피터메이드",
       "PETERMADE",
       "MARU60",
       "MARU60 DIY Kit",
-      "HHKB 커스텀 키보드",
-      "일체형 손목 받침 키보드 하우징",
-      "Rule 60 V3 하우징",
-      "3D 프린팅 키보드 하우징",
+      "HHKB keyboard housing",
+      "integrated wrist rest 60% keyboard",
+      "Rule 60 V3 housing",
+      "3D printed mechanical keyboard",
       "minpeter",
     ];
   }
-  if (locale === "ja") {
-    return [
-      "PETERMADE",
-      "MARU60",
-      "MARU60 DIY Kit",
-      "HHKB カスタムキーボード",
-      "パームレスト一体型ハウジング",
-      "Rule 60 V3",
-      "minpeter",
-    ];
-  }
-  return [
-    "PETERMADE",
-    "MARU60",
-    "MARU60 DIY Kit",
-    "HHKB keyboard housing",
-    "integrated wrist rest 60% keyboard",
-    "Rule 60 V3 housing",
-    "3D printed mechanical keyboard",
-    "minpeter",
-  ];
+
+  return getCatalogKeywords(locale);
 }
 
 export function getCatalogKeywords(locale: LocaleCode): readonly string[] {

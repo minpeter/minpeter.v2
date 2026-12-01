@@ -87,7 +87,7 @@ export const STORE_BRAND = {
   smartStoreUrl: "https://smartstore.naver.com/minpeter",
 } as const;
 
-/** Canonical retail facts shared by structured data and catalog copy (single source of truth). */
+/** Canonical retail metadata used by structured data (keep in sync with store/copy when prices change). */
 export const SKATEBOARD_STAND_OFFER = {
   availability: "https://schema.org/InStock",
   canonicalStoreUrl:

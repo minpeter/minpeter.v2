@@ -156,6 +156,23 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
         }),
       ])
     );
+
+    const techSchema = buildBlogPostJsonLd({
+      blogLabel: "민웅기의 개발 노트",
+      datePublished: "2026-01-20T00:00:00.000Z",
+      description: "Go HTTP client",
+      homeLabel: "minpeter",
+      imageUrl: "/blog/og/go-http-client",
+      locale: "ko",
+      slugPath: "go-http-client",
+      tags: ["golang", "http"],
+      title: "Go언어 HTTP 클라이언트 작성",
+    });
+    const techPost = techSchema["@graph"].find(
+      (node) => node["@type"] === "BlogPosting"
+    );
+    expect(techPost).toBeDefined();
+    expect(techPost).not.toHaveProperty("about");
   });
 
   it("recognizes AI answer engine referrers accurately", () => {
