@@ -24,6 +24,85 @@ const lastModifiedLinePattern =
   /^lastModified:\s*['"]?(?<lastModified>[^'"\r\n]+)['"]?\s*$/mu;
 const COMMIT_PREFIX = "__COMMIT__";
 
+const PRODUCT_FALLBACK_LASTMOD = "2026-12-01T00:00:00.000Z";
+
+const PRODUCT_SOURCE_FILES = {
+  "/products": [
+    "shared/products.ts",
+    "shared/product-schema.ts",
+    "app/[locale]/products/page.tsx",
+    "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
+  ],
+  "/products/maru60": [
+    "shared/products.ts",
+    "shared/product-schema.ts",
+    "shared/maru60-personal.ts",
+    "app/[locale]/products/[slug]/page.tsx",
+    "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
+  ],
+  "/products/skateboard-stand": [
+    "shared/products.ts",
+    "shared/product-schema.ts",
+    "shared/skateboard-stand.ts",
+    "app/[locale]/products/[slug]/page.tsx",
+    "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
+  ],
+};
+
+/** @type {Map<string, string | undefined> | null} */
+let productLastmodCache = null;
+
+/**
+ * Derive product page lastmod from Git commit dates of backing catalog/page files.
+ * Falls back to PRODUCT_FALLBACK_LASTMOD in shallow clones (e.g. Vercel `--depth=10`)
+ * or non-git directories so product pages keep an honest, non-build-time lastmod.
+ * @param {string} basePath
+ * @returns {string | undefined}
+ */
+function getProductLastmod(basePath) {
+  const files = PRODUCT_SOURCE_FILES[basePath];
+  if (!files) {
+    return;
+  }
+  if (productLastmodCache === null) {
+    productLastmodCache = new Map();
+  }
+  if (productLastmodCache.has(basePath)) {
+    return productLastmodCache.get(basePath);
+  }
+  let resolved = PRODUCT_FALLBACK_LASTMOD;
+  try {
+    const isShallow = execFileSync(
+      "git",
+      ["rev-parse", "--is-shallow-repository"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (isShallow === "false") {
+      const output = execFileSync(
+        "git",
+        ["log", "-1", "--format=%cI", "--", ...files],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+      ).trim();
+      if (output) {
+        const parsed = new Date(output);
+        if (!Number.isNaN(parsed.getTime())) {
+          resolved = parsed.toISOString();
+        }
+      }
+    }
+  } catch {
+    // Non-git directories use PRODUCT_FALLBACK_LASTMOD.
+  }
+  productLastmodCache.set(basePath, resolved);
+  return resolved;
+}
+
 /**
  * Get priority based on path
  * @param {string} path
@@ -32,6 +111,9 @@ const COMMIT_PREFIX = "__COMMIT__";
 function getPriority(path) {
   if (homepagePaths.has(path)) {
     return 1;
+  }
+  if (path.includes("/products")) {
+    return 0.85;
   }
   if (path.includes("/blog")) {
     return 0.8;
@@ -361,7 +443,8 @@ const config = {
     return {
       alternateRefs: getAlternateRefs(basePath, getAvailableLocales(basePath)),
       changefreq: loc === "/" ? "daily" : "weekly",
-      lastmod: getBlogPostLastmod(basePath, locale),
+      lastmod:
+        getBlogPostLastmod(basePath, locale) ?? getProductLastmod(basePath),
       loc,
       priority: getPriority(loc),
     };

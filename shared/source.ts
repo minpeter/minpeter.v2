@@ -23,6 +23,7 @@ type BlogFrontmatter = PageData & {
   external_url?: string;
   lang: string[];
   machine_translated: boolean;
+  tags?: string[];
 };
 
 type BlogPageData = DocCollectionEntry<"blog", BlogFrontmatter>;

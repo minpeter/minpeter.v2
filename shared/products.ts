@@ -78,6 +78,28 @@ export type Product =
       key: "skateboardStand";
     });
 
+export const STORE_BRAND = {
+  alternateNames: ["피터메이드", "PETERMADE", "minpeter"],
+  legalName: "피터앤코",
+  name: "피터메이드",
+  nameEn: "PETERMADE",
+  siteUrl: "https://minpeter.com",
+  smartStoreUrl: "https://smartstore.naver.com/minpeter",
+} as const;
+
+/** Canonical retail metadata used by structured data (keep in sync with store/copy when prices change). */
+export const SKATEBOARD_STAND_OFFER = {
+  availability: "https://schema.org/InStock",
+  canonicalStoreUrl:
+    "https://smartstore.naver.com/minpeter/products/13893892432",
+  currency: "KRW",
+  listPriceKrw: 29_000,
+  priceKrw: 25_000,
+  shippingKrw: 3000,
+  sku: "PM-SKB-01",
+  weightGrams: 205,
+} as const;
+
 /** Display order on `/products`; add a product here plus `products.items.<key>` messages. */
 export const PRODUCTS: readonly Product[] = [
   {

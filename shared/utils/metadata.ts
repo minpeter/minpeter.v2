@@ -95,6 +95,7 @@ export function createMetadata({
   article,
   description,
   image,
+  keywords,
   languages,
   locale,
   path,
@@ -104,6 +105,8 @@ export function createMetadata({
   article?: ArticleMetadata;
   description?: string;
   image?: MetadataImage;
+  /** Page-specific keywords; defaults to siteConfig.keywords when omitted. */
+  keywords?: readonly string[];
   /** Locales that have this page; defaults to all. Drives hreflang alternates. */
   languages?: readonly LocaleCode[];
   locale?: LocaleCode;
@@ -187,7 +190,7 @@ export function createMetadata({
     formatDetection: {
       telephone: false,
     },
-    keywords: siteConfig.keywords,
+    keywords: keywords ? [...keywords] : siteConfig.keywords,
     openGraph: article
       ? {
           ...sharedOpenGraph,

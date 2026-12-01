@@ -242,7 +242,17 @@
   "products": {
     "navigationLabel": "製品のナビゲーション",
     "title": "製品",
-    "description": "自分で設計して印刷したもの。",
+    "brandName": "PETERMADE (피터메이드)",
+    "catalogSeoTitle": "PETERMADE 製品 — スケートボードスタンド・MARU60 DIY Kit | minpeter",
+    "description": "PETERMADEはminpeterが設計・3Dプリント制作するオブジェクトブランドです。自立型スケートボードスタンドをNaver Smart Storeで販売し、カスタムキーボード部品を発売予定です。",
+    "catalogHeading": "PETERMADE · 피터메이드",
+    "catalogIntro": "minpeterが設計・3Dプリント制作するオブジェクトブランド。壁に穴を開けずに使える自立型スケートボードスタンドをNaver Smart Storeで販売しており、カスタムキーボード用ハウジングは発売予定です。",
+    "catalogStoreLink": "PETERMADE Naver Smart Store (smartstore.naver.com/minpeter)",
+    "overviewLabel": "製品概要",
+    "specsLabel": "仕様",
+    "colorsLabel": "カラーラインナップ",
+    "faqLabel": "よくある質問",
+    "guidesLabel": "関連ガイド",
     "spinLabel": "{product}の再構成3Dレンダー（実際の写真ではありません）：ポインターを左右に動かすか、タッチでドラッグ、または矢印キーで360°回転します",
     "mediaLabel": "{product}のレンダー画像",
     "viewSource": "GitHubで見る",
@@ -255,10 +265,24 @@
     "upcoming": "発売予定",
     "items": {
       "rule60": {
+        "seoTitle": "PETERMADE MARU60 DIY Kit — パームレスト一体型HHKBハウジング | minpeter",
+        "displayName": "PETERMADE MARU60 DIY Kit",
         "variant": "HHKBハウジング · パームレスト一体型",
         "license": "CC BY-NC 4.0",
         "intro": "Rule 60 V3向けパームレスト一体型HHKBハウジング。",
-        "description": "MARU60 DIY Kit — Rule 60 V3の内部部品向けに設計したハニカムパームレスト一体型HHKBハウジング。INKC STUDIOの製品ではありません。",
+        "description": "PETERMADE MARU60 DIY Kit — Rule 60 V3の内部部品向けに設計したハニカムパームレスト一体型HHKBハウジング（予定価格 KRW 200,000〜300,000、CC BY-NC 4.0公開）。INKC STUDIOの製品ではありません。",
+        "overview": "PETERMADE（minpeter）が設計した6°ユニボディHHKBカスタムキーボード用ハウジングです。ハニカムパームレストを一体化し、Rule 60 V3の内部部品（プレート・PCB・ウェイト）に合わせて設計しています。印刷ファイルはGitHubでCC BY-NC 4.0として公開しており、DIYキットはNaver Smart Store（smartstore.naver.com/minpeter）で発売予定です。",
+        "colorAvailabilityNote": "7色のハウジングカラー（ボーンホワイト、アッシュグレー、チャコール、アイスブルー、ライラックパープル、ダークグリーン、ホワイトマーブル）と個人展示用の半透明PETG構成を3Dで確認できます。",
+        "faq": {
+          "q1": "MARU60 DIY Kitはどの内部部品に対応していますか？",
+          "a1": "Rule 60 V3の内部部品（プレート・PCB・ウェイト）基準で設計した独立ハウジングです。INKC STUDIOの公式製品ではなく、v7.17ではRP2350A PCB・プレート・USB-C配置を反映しています。",
+          "q2": "予定価格と発売通知の受け取り方は？",
+          "a2": "予定価格帯はKRW 200,000〜300,000です。PETERMADEのNaver Smart Store（smartstore.naver.com/minpeter）で発売通知を受け取れます。",
+          "q3": "STLファイルを自分で印刷できますか？",
+          "a3": "はい。GitHub（github.com/minpeter/maru60）でCC BY-NC 4.0ライセンスにて公開しています。個人・非商用用途のみ利用可能です。",
+          "q4": "印刷前の注意点はありますか？",
+          "a4": "上部ダブテール3か所・下部スライドダブテール5か所で結合する構造のため、全体造形前に適合テスト用パーツで公差を確認することを推奨します。"
+        },
         "details": {
           "size": "298.1 × 198.3 mm (トップ外形 · 実物組立未検証)",
           "joints": "トップ ダブテール ×3 · ボトム スライド ×5",
@@ -269,10 +293,28 @@
         }
       },
       "skateboardStand": {
+        "seoTitle": "PETERMADE スケートボードスタンド — 8インチ自立型フロアスタンド | minpeter",
+        "displayName": "PETERMADE スケートボードスタンド",
         "variant": "8\" 自立スタンド",
         "license": "KRW 25,000",
         "intro": "8インチスケートボード自立スタンド。",
-        "description": "壁固定なしで8インチスケートボードを直立保管できる3Dプリント自立スタンド。",
+        "description": "PETERMADE（피터메이드）8インチスケートボード自立スタンド（KRW 25,000）。壁に穴を開けず床置きで収納・展示できる3Dプリントスタンド。20°テールスロット・3M SJ5302ゴム足4個標準装備。",
+        "overview": "賃貸住宅やワンルームなど壁に穴を開けられない環境でも、スケートボードを省スペースで直立保管・展示できるPETERMADE（minpeter）の自立型フロアスタンドです。162.7 × 157.5 × 62.8 mmのコンパクト設計に20°テールスロット（最小幅12 mm）と3M SJ5302透明ゴム足4個を標準装備し、8インチストリートデッキを安定して支えます。価格はKRW 25,000、Naver Smart Store（smartstore.naver.com/minpeter）で販売しています。",
+        "colorAvailabilityNote": "全7色ラインナップ（ボーンホワイト、コバルトブルー、チャコール、アッシュグレー、アイスブルー、ダークグリーン、ホワイトマーブル・Bambu PLA Matte / PLA Marble）。少量生産のため在庫状況により一部カラーが品切れとなる場合があり、最新の購入可能カラーはNaver Smart Storeで確認できます。",
+        "faq": {
+          "q1": "賃貸で壁に穴を開けずにスケートボードを立てて収納できますか？",
+          "a1": "はい。壁固定や突っ張り棒は不要で、床に置くだけで自立するフロアスタンドです。162.7 × 157.5 mmの省スペースで玄関や部屋の隅にすっきり保管できます。",
+          "q2": "どのサイズのボードに対応していますか？",
+          "a2": "8インチ標準ストリートデッキ（800.1 × 203.2 mm基準）で実物適合を確認済みです。20°テールスロット（最小幅12 mm）のため、厚みのあるロングボードや特殊形状クルーザーは事前にサイズをご確認ください。",
+          "q3": "フローリングで滑ったり傷がついたりしませんか？",
+          "a3": "底面4か所の専用座面に3M SJ5302透明シリコンゴム足を標準装着しており、滑り止めと床面の傷防止に役立ちます。",
+          "q4": "カラーは何色ありますか？現在の在庫はどこで確認できますか？",
+          "a4": "全7色展開です。少量生産のため在庫状況により一部カラーが品切れになる場合があり、購入可能なカラーはNaver Smart Store（smartstore.naver.com/minpeter）でリアルタイムに確認できます。",
+          "q5": "3Dプリント（PLA）素材の耐久性と保管時の注意点は？",
+          "a5": "Bambu PLA Matte / PLA Marbleとリブ補強構造で日常のボード保管を支えます。PLAは高温に弱いため、直射日光の当たる窓際や車内、暖房器具の近くは避けてご使用ください。",
+          "q6": "価格と購入場所は？",
+          "a6": "KRW 25,000で、PETERMADE公式Naver Smart Store（smartstore.naver.com/minpeter）にて販売しています。"
+        },
         "details": {
           "size": "162.7 × 157.5 × 62.8 mm",
           "slot": "20° テールスロット (12 mm+)",
@@ -438,7 +480,7 @@
       },
       "products": {
         "title": "製品",
-        "description": "自分で設計して印刷したもの。"
+        "description": "PETERMADE — 自分で設計して印刷したもの。"
       },
       "interactiveExperiments": {
         "title": "プロジェクトと実験",

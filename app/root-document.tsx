@@ -7,6 +7,7 @@ import { NuqsAdapter } from "nuqs/adapters/next";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
 
+import { AiReferralTracker } from "@/components/ai-referral-tracker";
 import Footer from "@/components/footer";
 import { ThemeFavicon } from "@/components/theme-favicon";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -88,6 +89,7 @@ export function RootDocument({ children, lang }: RootDocumentProps) {
             <SpeedInsights />
           </>
         ) : null}
+        <AiReferralTracker />
       </body>
       <GoogleAnalytics gaId="G-8L34G6HSJS" />
     </html>

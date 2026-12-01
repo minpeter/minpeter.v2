@@ -67,7 +67,10 @@ describe("next-sitemap.config.js", () => {
     }
   });
 
-  it("ranks blog paths above other pages", () => {
+  it("ranks product and blog paths above other pages and provides product lastmod", () => {
+    expect(transform("/products").priority).toBe(0.85);
+    expect(transform("/en/products/maru60").priority).toBe(0.85);
+    expect(transform("/products/skateboard-stand").lastmod).toBeDefined();
     expect(transform("/en/blog/post").priority).toBe(0.8);
     expect(transform("/en/show").priority).toBe(0.7);
   });

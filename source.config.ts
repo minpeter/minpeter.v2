@@ -34,6 +34,10 @@ export const { docs, meta } = defineDocs({
         .default([routing.defaultLocale]),
       machine_translated: z.boolean().optional().default(false),
       published: z.string().or(z.date()).transform(parseFrontmatterDate),
+      tags: z
+        .array(z.string())
+        .nullish()
+        .transform((value) => value?.map((tag) => tag.trim()).filter(Boolean)),
     }),
   },
 });
