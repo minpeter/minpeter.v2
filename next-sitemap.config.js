@@ -24,6 +24,73 @@ const lastModifiedLinePattern =
   /^lastModified:\s*['"]?(?<lastModified>[^'"\r\n]+)['"]?\s*$/mu;
 const COMMIT_PREFIX = "__COMMIT__";
 
+const PRODUCT_SOURCE_FILES = {
+  "/products": [
+    "shared/products.ts",
+    "app/[locale]/products/page.tsx",
+    "shared/i18n/ko.json",
+  ],
+  "/products/maru60": [
+    "shared/products.ts",
+    "shared/maru60-personal.ts",
+    "app/[locale]/products/[slug]/page.tsx",
+    "shared/i18n/ko.json",
+  ],
+  "/products/skateboard-stand": [
+    "shared/products.ts",
+    "shared/skateboard-stand.ts",
+    "app/[locale]/products/[slug]/page.tsx",
+    "shared/i18n/ko.json",
+  ],
+};
+
+/** @type {Map<string, string | undefined> | null} */
+let productLastmodCache = null;
+
+/**
+ * Derive product page lastmod from Git commit dates of backing catalog/page files.
+ * Returns undefined in shallow clones or non-git environments (never fakes build time).
+ * @param {string} basePath
+ * @returns {string | undefined}
+ */
+function getProductLastmod(basePath) {
+  const files = PRODUCT_SOURCE_FILES[basePath];
+  if (!files) {
+    return;
+  }
+  if (productLastmodCache === null) {
+    productLastmodCache = new Map();
+  }
+  if (productLastmodCache.has(basePath)) {
+    return productLastmodCache.get(basePath);
+  }
+  let resolved;
+  try {
+    const isShallow = execFileSync(
+      "git",
+      ["rev-parse", "--is-shallow-repository"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (isShallow === "false") {
+      const output = execFileSync(
+        "git",
+        ["log", "-1", "--format=%cI", "--", ...files],
+        { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+      ).trim();
+      if (output) {
+        const parsed = new Date(output);
+        if (!Number.isNaN(parsed.getTime())) {
+          resolved = parsed.toISOString();
+        }
+      }
+    }
+  } catch {
+    // Non-git directories omit product lastmod rather than failing sitemap generation.
+  }
+  productLastmodCache.set(basePath, resolved);
+  return resolved;
+}
+
 /**
  * Get priority based on path
  * @param {string} path
@@ -32,6 +99,9 @@ const COMMIT_PREFIX = "__COMMIT__";
 function getPriority(path) {
   if (homepagePaths.has(path)) {
     return 1;
+  }
+  if (path.includes("/products")) {
+    return 0.85;
   }
   if (path.includes("/blog")) {
     return 0.8;
@@ -361,7 +431,8 @@ const config = {
     return {
       alternateRefs: getAlternateRefs(basePath, getAvailableLocales(basePath)),
       changefreq: loc === "/" ? "daily" : "weekly",
-      lastmod: getBlogPostLastmod(basePath, locale),
+      lastmod:
+        getBlogPostLastmod(basePath, locale) ?? getProductLastmod(basePath),
       loc,
       priority: getPriority(loc),
     };

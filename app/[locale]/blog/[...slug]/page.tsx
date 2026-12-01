@@ -5,8 +5,10 @@ import { preload } from "react-dom";
 
 import ExternalRedirect from "@/components/external-redirect";
 import Header from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { MachineTranslationNotice } from "@/components/machine-translation-notice";
 import { PretendardFontLoader } from "@/components/pretendard-font-loader";
+import { buildBlogPostJsonLd } from "@/shared/product-schema";
 import { siteConfig } from "@/shared/site-config";
 import {
   getLocalizedPost,
@@ -19,6 +21,7 @@ import {
   createMetadata,
   createNotFoundMetadata,
   getLocalizedPath,
+  resolveLocale,
 } from "@/shared/utils/metadata";
 import { cn } from "@/shared/utils/tailwind";
 
@@ -64,6 +67,7 @@ export async function generateMetadata(
         ? new Date(page.data.lastModified).toISOString()
         : undefined,
       publishedTime: new Date(page.data.published).toISOString(),
+      tags: page.data.tags,
     },
     description: page.data.description,
     image: {
@@ -123,12 +127,29 @@ export async function PostBody({
   const blogMdxComponents = createBlogMdxComponents({
     tableLabel: t("mdx.table"),
   });
+  const resolvedLocale = resolveLocale(locale);
+  const slugPath = post.slugs.join("/");
+  const blogJsonLd = buildBlogPostJsonLd({
+    blogLabel: t("blogPageTitle"),
+    dateModified: post.data.lastModified
+      ? new Date(post.data.lastModified).toISOString()
+      : undefined,
+    datePublished: new Date(post.data.published).toISOString(),
+    description: post.data.description,
+    homeLabel: "minpeter",
+    imageUrl: getLocalizedPath(resolvedLocale, `/blog/og/${slugPath}`),
+    locale: resolvedLocale,
+    slugPath,
+    tags: post.data.tags,
+    title: post.data.title ?? siteConfig.title,
+  });
 
   return (
     <section
       className={cn(styles.stagger_container, styles.post, "blog-post-page")}
       data-testid="blog-post-shell"
     >
+      <JsonLd data={blogJsonLd} />
       {locale === "ko" ? <PretendardFontLoader /> : null}
       <Header
         description={formatDateLong(post.data.published)}

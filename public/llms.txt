@@ -1,0 +1,30 @@
+# minpeter & 피터메이드 (PETERMADE)
+
+> minpeter (Woonggi Min) is a software engineer and hardware maker in South Korea.
+> **피터메이드 (PETERMADE)** is minpeter's 3D-printed object brand sold on Naver Smart Store (`https://smartstore.naver.com/minpeter`).
+
+## Brand & Store Identity
+
+- Brand name: 피터메이드 (PETERMADE)
+- Legal business / Manufacturer: 피터앤코 (대표 민웅기)
+- Maker / Founder: minpeter (민웅기 / Woonggi Min)
+- Official website: https://minpeter.com/products
+- Official Naver Smart Store: https://smartstore.naver.com/minpeter
+- GitHub: https://github.com/minpeter
+- X: https://x.com/minpeter
+
+## Products
+
+- [피터메이드 스케이트보드 거치대 (Skateboard Stand · PM-SKB-01)](https://minpeter.com/products/skateboard-stand): 벽에 구멍을 뚫지 않고(무타공) 자취방·원룸 바닥에 8인치 스케이트보드를 세워 보관·전시하는 3D 프린팅 자립형 플로어 스탠드. 정가 ₩29,000 / 할인가 ₩25,000 (2개 이상 구매 시 수량당 ₩1,500 추가 할인, 배송비 ₩3,000, 결제 후 3영업일 이내 발송). 크기 162.7 × 157.5 × 62.8 mm, 중량 약 205g, 20° 테일 슬롯(최소 폭 12 mm), 3M SJ5302 투명 논슬립 범폰 4개 기본 장착, 8인치 스탠다드 스트리트 데크(800.1 × 203.2 mm) 실물 확인. 소재 Bambu PLA Matte / PLA Marble, 국산(대한민국). 전체 7가지 컬러 라인업(본 화이트, 코발트 블루, 차콜, 애쉬 그레이, 아이스 블루, 다크 그린, 화이트 마블) 중 재고·생산 상황에 따라 판매 옵션 운영. 네이버 스마트스토어 상품 페이지: https://smartstore.naver.com/minpeter/products/13893892432
+- [피터메이드 MARU60 DIY Kit](https://minpeter.com/products/maru60): Rule 60 V3 내부 부품(플레이트·PCB·무게추) 기준으로 설계된 6° 유니바디 일체형 손목 받침 HHKB 커스텀 키보드 하우징(INKC STUDIO의 제품이 아님). 예상 가격 ₩200,000~₩300,000 (발매 예정, 스마트스토어 출시 알림 가능). 개인·비상업 용도 출력 파일은 GitHub(`https://github.com/minpeter/maru60`)에 CC BY-NC 4.0으로 공개.
+- [피터메이드 제품 카탈로그 (KO)](https://minpeter.com/products): 전체 제품 목록과 3D 턴테이블 프리뷰.
+- [PETERMADE Products (EN)](https://minpeter.com/en/products): English product catalog and specs.
+- [PETERMADE 製品 (JA)](https://minpeter.com/ja/products): Japanese product catalog and specs.
+
+## Blog & Projects
+
+- [전체 제품·스펙·FAQ 원문 요약 (llms-full.txt)](https://minpeter.com/llms-full.txt): 피터메이드(PETERMADE) 제품 스펙, 가격, FAQ, 무타공 보관 비교 요약 전체본.
+- [자취방·원룸 벽 안 뚫고 스케이트보드 보관하는 4가지 방법 비교](https://minpeter.com/blog/no-drill-skateboard-storage-guide): 천장 압축봉, 원목 멀티 랙, 기타 스탠드·도어 훅, 바닥 자립형 전용 스탠드의 무타공 보관 장단점 비교 가이드.
+- [8인치 스케이트보드 바닥 거치대 고르는 기준과 20° 자립 구조 설계기](https://minpeter.com/blog/skateboard-floor-stand-design-and-buying-guide): 기타 스탠드 vs 전용 바닥 거치대 비교, 20° 테일 슬롯·3M SJ5302 범폰·PLA 내구성 및 한계 정리.
+- [개발 노트 (Blog)](https://minpeter.com/blog): 소프트웨어 개발, AI 인프라, 클라우드, 에이전트 도구에 관한 글. 개별 글은 `/blog/<slug>.md` 경로로 원문 마크다운을 조회할 수 있습니다.
+- [프로젝트와 실험 (Showcase)](https://minpeter.com/show): Tokenhub, kiro-lb, InferX, Project Wrench 및 인터랙티브 웹 실험.

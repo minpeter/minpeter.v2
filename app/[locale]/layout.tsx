@@ -53,6 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     metadataBase: rootMetadata.metadataBase,
+    verification: rootMetadata.verification,
   };
 }
 

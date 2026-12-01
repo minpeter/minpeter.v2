@@ -1,8 +1,12 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Suspense } from "react";
 
+import { JsonLd } from "@/components/json-ld";
 import { SiteNav } from "@/components/site-nav";
 import { Link } from "@/shared/i18n/navigation";
+import { buildHomeJsonLd } from "@/shared/product-schema";
+import { STORE_BRAND } from "@/shared/products";
+import { resolveLocale } from "@/shared/utils/metadata";
 
 import { RecentPosts } from "./recent-posts";
 
@@ -37,9 +41,15 @@ const SOCIAL_LINKS = [
     label: "LinkedIn",
     slug: "/in/minpeter",
   },
+  {
+    href: STORE_BRAND.smartStoreUrl,
+    label: "PETERMADE",
+    slug: "/minpeter",
+  },
 ] as const;
 
 export default function Page() {
+  const locale = resolveLocale(useLocale());
   const t = useTranslations();
 
   return (
@@ -47,6 +57,7 @@ export default function Page() {
       className="site-page home-page flex flex-1 flex-col pb-12"
       data-testid="home-page"
     >
+      <JsonLd data={buildHomeJsonLd(locale, t("home.introduction"))} />
       <header className="mb-16">
         <SiteNav
           className="mb-6"

@@ -45,3 +45,6 @@ playwright-report/
 
 # Isolated local preview builds (not other Amp files)
 /.amp/in/previews/
+
+# Local OpenAEO audit workspace (private store metrics and strategy notes)
+/aeo/

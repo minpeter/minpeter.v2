@@ -242,7 +242,17 @@
   "products": {
     "navigationLabel": "Products navigation",
     "title": "Products",
-    "description": "Objects I've designed and printed.",
+    "brandName": "PETERMADE (피터메이드)",
+    "catalogSeoTitle": "PETERMADE Products — Skateboard Stand & MARU60 DIY Kit | minpeter",
+    "description": "PETERMADE is minpeter's 3D-printed object brand, featuring a freestanding 8-inch skateboard stand and custom keyboard hardware on Naver Smart Store.",
+    "catalogHeading": "PETERMADE · 피터메이드",
+    "catalogIntro": "3D-printed objects designed and produced by minpeter. Freestanding no-drill skateboard storage and custom keyboard hardware available on Naver Smart Store.",
+    "catalogStoreLink": "PETERMADE Naver Smart Store (smartstore.naver.com/minpeter)",
+    "overviewLabel": "Overview",
+    "specsLabel": "Specifications",
+    "colorsLabel": "Color lineup",
+    "faqLabel": "FAQ",
+    "guidesLabel": "Guides",
     "spinLabel": "{product} reconstructed 3D render (not a photograph): move the pointer across it, drag on touch, or use the arrow keys to turn it 360°",
     "mediaLabel": "{product} renders",
     "viewSource": "View on GitHub",
@@ -255,10 +265,24 @@
     "upcoming": "Coming soon",
     "items": {
       "rule60": {
+        "seoTitle": "PETERMADE MARU60 DIY Kit — HHKB Housing with Integrated Wrist Rest | minpeter",
+        "displayName": "PETERMADE MARU60 DIY Kit",
         "variant": "HHKB housing · integrated wrist rest",
         "license": "CC BY-NC 4.0",
         "intro": "HHKB housing with integrated wrist rest for Rule 60 V3 internals.",
-        "description": "MARU60 DIY Kit — independent HHKB housing with integrated honeycomb wrist rest for Rule 60 V3 internals. Not an INKC STUDIO product.",
+        "description": "PETERMADE MARU60 DIY Kit — independent HHKB housing with integrated honeycomb wrist rest for Rule 60 V3 internals (KRW 200,000–300,000 expected, CC BY-NC 4.0 print files). Not an INKC STUDIO product.",
+        "overview": "A 6-degree unibody HHKB custom keyboard housing with an integrated wrist rest, designed by PETERMADE (minpeter) around Rule 60 V3 internals (plate, PCB, and weight). Print files are published on GitHub under CC BY-NC 4.0 for personal non-commercial builds, with a retail DIY kit upcoming on Naver Smart Store (smartstore.naver.com/minpeter).",
+        "colorAvailabilityNote": "Preview 7 retail housing colors (Bone White, Ash Gray, Charcoal, Ice Blue, Lilac Purple, Dark Green, White Marble) plus the personal Translucent PETG showcase configuration.",
+        "faq": {
+          "q1": "Which keyboard internals fit the MARU60 DIY Kit?",
+          "a1": "It is an independent housing designed for Rule 60 V3 internals (plate, PCB, and weight). It is not an INKC STUDIO product; v7.17 reflects the RP2350A PCB, plate, and recessed USB-C layout.",
+          "q2": "What is the expected price and how do I get launch alerts?",
+          "a2": "The expected retail range is KRW 200,000–300,000. You can follow PETERMADE on Naver Smart Store (smartstore.naver.com/minpeter) to receive launch notifications.",
+          "q3": "Can I download and 3D-print the files myself?",
+          "a3": "Yes. Print files are available on GitHub (github.com/minpeter/maru60) under CC BY-NC 4.0 for personal, non-commercial use only.",
+          "q4": "What should I check before printing the full housing?",
+          "a4": "The case uses 3 top dovetails and 5 sliding bottom dovetails. Printing tolerance fit coupons before committing to a full print is recommended."
+        },
         "details": {
           "size": "298.1 × 198.3 mm (top case · physical fit unverified)",
           "joints": "3× top dovetails · 5× sliding bottom dovetails",
@@ -269,10 +293,28 @@
         }
       },
       "skateboardStand": {
+        "seoTitle": "PETERMADE Skateboard Stand — Freestanding 8\" No-Drill Floor Stand | minpeter",
+        "displayName": "PETERMADE Skateboard Stand",
         "variant": "8\" freestanding stand",
         "license": "KRW 25,000",
-        "intro": "Freestanding 8\" skateboard stand.",
-        "description": "A 3D-printed freestanding stand that holds an 8-inch skateboard upright without wall mounts.",
+        "intro": "Freestanding 8\" no-drill skateboard floor stand.",
+        "description": "PETERMADE 8-inch freestanding skateboard floor stand (KRW 25,000). A 3D-printed no-drill stand with a 20° tail slot and four 3M SJ5302 anti-slip bumper pads, sold on Naver Smart Store.",
+        "overview": "A compact, no-drill freestanding skateboard floor stand designed and 3D-printed by PETERMADE (minpeter). Built for apartments and studios where drilling wall mounts is not an option, it holds a standard 8-inch street deck upright in a 162.7 × 157.5 × 62.8 mm footprint using a 20° tail slot (12 mm minimum width) and four 3M SJ5302 clear silicone bumper pads. Priced at KRW 25,000 on Naver Smart Store (smartstore.naver.com/minpeter).",
+        "colorAvailabilityNote": "The full lineup spans 7 finishes (Bone White, Cobalt Blue, Charcoal, Ash Gray, Ice Blue, Dark Green, White Marble in Bambu PLA Matte / PLA Marble). Because units are made in small batches, some colors may be temporarily out of stock; live availability is shown on Naver Smart Store.",
+        "faq": {
+          "q1": "Can I store a skateboard upright in an apartment without drilling into the wall?",
+          "a1": "Yes. The PETERMADE Skateboard Stand is a freestanding floor stand that requires zero wall holes or tension poles. It occupies 162.7 × 157.5 mm of floor space so you can park and grab your board effortlessly.",
+          "q2": "Which skateboard sizes fit the stand?",
+          "a2": "It is physically fit-tested on a standard 8-inch street deck (800.1 × 203.2 mm). Its 20° tail slot has a 12 mm minimum width; thicker longboards or unusual cruiser tails should be checked for tail thickness and balance before ordering.",
+          "q3": "Will it slide on or scratch hardwood floors?",
+          "a3": "Four recessed seats on the underside come fitted with 3M SJ5302 clear silicone bumper pads to grip smooth flooring and help prevent scratches.",
+          "q4": "How many colors exist and which ones are currently in stock?",
+          "a4": "The full colorway lineup includes 7 options: Bone White, Cobalt Blue, Charcoal, Ash Gray, Ice Blue, Dark Green, and White Marble. Live in-stock colors vary with small-batch production and are listed on smartstore.naver.com/minpeter.",
+          "q5": "How durable is the 3D-printed PLA stand and how should I care for it?",
+          "a5": "It is printed in Bambu PLA Matte or PLA Marble with internal rib reinforcement for daily skateboard storage. Because PLA softens at high temperatures, avoid leaving it in direct summer sunlight, inside hot cars, or next to heaters.",
+          "q6": "How much does it cost and where can I buy it?",
+          "a6": "It is KRW 25,000 and sold through PETERMADE's official Naver Smart Store (smartstore.naver.com/minpeter)."
+        },
         "details": {
           "size": "162.7 × 157.5 × 62.8 mm",
           "slot": "20° tail slot (12 mm+)",
@@ -438,7 +480,7 @@
       },
       "products": {
         "title": "Products",
-        "description": "Objects I've designed and printed."
+        "description": "PETERMADE — objects I've designed and printed."
       },
       "interactiveExperiments": {
         "title": "Projects and experiments",
