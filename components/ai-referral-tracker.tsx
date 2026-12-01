@@ -62,21 +62,23 @@ export function AiReferralTracker() {
     }
 
     const resolvedEngine = engine;
+    const landingPath = window.location.pathname;
+    const referrerUrl = document.referrer;
     let attempts = 0;
     let timerId: number | undefined;
 
     const trySend = () => {
       const { gtag } = window as GtagWindow;
       if (typeof gtag === "function") {
-        gtag("event", "ai_referral_landing", {
-          ai_engine: resolvedEngine,
-          landing_path: window.location.pathname,
-          referrer_url: document.referrer,
-        });
         try {
+          gtag("event", "ai_referral_landing", {
+            ai_engine: resolvedEngine,
+            landing_path: landingPath,
+            referrer_url: referrerUrl,
+          });
           sessionStorage.setItem(SESSION_KEY, "1");
         } catch {
-          // Ignore storage restrictions in privacy-hardened browsers.
+          // Ignore analytics and storage failures in privacy-hardened browsers.
         }
         return;
       }
