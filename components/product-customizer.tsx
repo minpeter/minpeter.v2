@@ -3,29 +3,25 @@
 import { Button } from "@ui-sdk/react/button";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { useTranslations } from "next-intl";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { KeycapThumbnail } from "@/components/keycap-thumbnail";
 import { ProductSpin } from "@/components/product-spin";
+import type {
+  HousingId,
+  KeycapId,
+  SelectionHousingId,
+  SelectionKeycapId,
+  ValidatedCombination,
+} from "@/shared/keyboard-customization";
 import {
   combinationToSpin,
   getValidatedCombination,
-  type HousingId,
   isPersonalConfiguration,
   isUnsupportedPersonalPair,
-  type KeycapId,
   SELECTION_HOUSING_OPTIONS,
   SELECTION_KEYCAP_OPTIONS,
-  type SelectionHousingId,
-  type SelectionKeycapId,
-  type ValidatedCombination,
 } from "@/shared/keyboard-customization";
 
 import retailSilhouettes from "@/shared/maru60-retail-silhouettes.json";

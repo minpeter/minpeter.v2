@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
-
-import { expect, test as it, type Locator, test } from "@playwright/test";
+import type { Locator } from "@playwright/test";
+import { expect, test as it, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 

@@ -3,7 +3,8 @@
 import { Button } from "@ui-sdk/react/button";
 import type { CSSProperties } from "react";
 import { Fragment, useCallback } from "react";
-import { generate, type ParseOptions, parse } from "sugar-high/core";
+import type { ParseOptions } from "sugar-high/core";
+import { generate, parse } from "sugar-high/core";
 import { tokenize } from "sugar-high/lang/javascript";
 
 import {

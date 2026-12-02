@@ -1,10 +1,5 @@
-import {
-  expect,
-  test as it,
-  type Locator,
-  type Page,
-  test,
-} from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import { expect, test as it, test } from "@playwright/test";
 
 const JAPANESE_POST_URL = /\/ja\/blog\/.+/u;
 const REQUEST_SCREEN_URL = /token-hub-requests\..+\.webp$/u;

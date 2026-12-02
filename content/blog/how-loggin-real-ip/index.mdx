@@ -37,7 +37,7 @@ categories: ""
 바로 클라우드플레어 프록시 서버의 아이피이고 그 다음 위에선 client ip 였던 RemoteAddr의 경우 클라우드플레어 다음 리버스프록시인 traefik의 아이피이다.
 
 위의 이미지와 아이피는 다르지만 다음과 같은 구조를 지닌다.  
-![](./images/Untitled-2024-02-13-1709.svg)
+![](./images/untitled-2024-02-13-1709.svg)
 
 X-Forwarded-For 헤더는 프록시를 하나 지날때 기존의 RemoteAddr 부분을 X-Forwarded-For 헤더에 append하고 본인인 프록시 서버의 IP가 RemoteAddr에 들어가는 형식이다.
 

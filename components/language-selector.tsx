@@ -3,7 +3,8 @@
 import { GlobeIcon } from "@radix-ui/react-icons";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/react/menu";
 import { useLocale, useTranslations } from "next-intl";
-import { type MouseEvent, type PointerEvent, useCallback, useRef } from "react";
+import type { MouseEvent, PointerEvent } from "react";
+import { useCallback, useRef } from "react";
 
 import { LOCALE_LABELS } from "@/shared/constants/locales";
 import { useHoverDropdown } from "@/shared/hooks/use-hover-dropdown";

@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
+import type { UploadResponse } from "./tmpf-api";
 import {
   API_SUFFIX,
   downloadFile,
   TMPF_API_BASE,
-  type UploadResponse,
   uploadFile,
 } from "./tmpf-api";
 

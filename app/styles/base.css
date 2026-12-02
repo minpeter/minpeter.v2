@@ -86,7 +86,12 @@
   @media (pointer: fine) {
     html {
       overflow-y: scroll;
-      overscroll-behavior: none;
+    }
+
+    @supports (overscroll-behavior: none) {
+      html {
+        overscroll-behavior: none;
+      }
     }
 
     @supports (scrollbar-gutter: stable) {

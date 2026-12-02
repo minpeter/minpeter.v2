@@ -19,11 +19,8 @@ import {
   HOUSING_OPTIONS,
   KEYCAP_OPTIONS,
 } from "@/shared/keyboard-customization";
-
-import {
-  ProductCustomizer,
-  type ProductCustomizerProps,
-} from "./product-customizer";
+import type { ProductCustomizerProps } from "./product-customizer";
+import { ProductCustomizer } from "./product-customizer";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(window.location.search),

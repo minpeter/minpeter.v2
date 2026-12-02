@@ -114,6 +114,11 @@
     z-index: 1;
   }
 
+  .project-screen:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
   .project-screen-fan:is(:hover, :has(:focus-visible)) .project-screen {
     transform: translate(
         var(--screen-x),
@@ -130,11 +135,6 @@
         calc(-62% + var(--screen-y) - var(--screen-rise) - 0.5rem)
       )
       rotate(calc(var(--screen-angle) * 0.65)) scale(1.025);
-  }
-
-  .project-screen:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
   }
 
   /* On phones under 480px, opening connection/setup details gives the expanded

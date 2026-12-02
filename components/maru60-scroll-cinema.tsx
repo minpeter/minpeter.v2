@@ -3,12 +3,11 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-
+import type { Maru60CinemaBeat } from "@/shared/maru60-cinema";
 import {
   getMaru60CinemaBeat,
   getMaru60CinemaFrameSrc,
   MARU60_SCROLL_SEQUENCE,
-  type Maru60CinemaBeat,
 } from "@/shared/maru60-cinema";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

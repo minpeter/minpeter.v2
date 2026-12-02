@@ -54,16 +54,16 @@
     line-height: 1.6;
   }
 
-  .blog-post-page [data-blog-body] > p:first-child {
-    margin-top: 0;
-  }
-
   .blog-post-page > header > div:last-child > p {
     margin-top: 0.75rem;
     font-family: var(--font-geist), Arial, sans-serif;
     font-size: 0.8125rem;
     line-height: 1.26;
     color: hsl(var(--muted-foreground));
+  }
+
+  .blog-post-page [data-blog-body] > p:first-child {
+    margin-top: 0;
   }
 
   .blog-post-page [data-blog-body] h2,
@@ -98,23 +98,23 @@
     text-underline-offset: 0.15rem;
   }
 
-  .blog-post-page [data-blog-body] a:hover {
-    color: hsl(var(--foreground));
-    text-decoration-color: transparent;
-  }
-
   .blog-post-page > section:last-child a {
     font-family: var(--font-geist), Arial, sans-serif;
     font-size: 0.8125rem;
     color: hsl(var(--muted-foreground));
   }
 
-  .blog-post-page > section:last-child a:hover {
-    color: hsl(var(--foreground));
-  }
-
   .blog-post-page > header > div:first-child a {
     color: hsl(var(--muted-foreground));
+  }
+
+  .blog-post-page [data-blog-body] a:hover {
+    color: hsl(var(--foreground));
+    text-decoration-color: transparent;
+  }
+
+  .blog-post-page > section:last-child a:hover {
+    color: hsl(var(--foreground));
   }
 
   .blog-post-page > header > div:first-child a:hover {

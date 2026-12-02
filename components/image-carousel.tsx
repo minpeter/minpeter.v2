@@ -1,7 +1,7 @@
 "use client";
 
+import type { CarouselController } from "@ui-sdk/react/carousel";
 import {
-  type CarouselController,
   CarouselIndicator,
   CarouselIndicatorGroup,
   createCarouselController,

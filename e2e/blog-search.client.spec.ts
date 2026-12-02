@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-
-import { expect, type Page, type Request, test } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const SEARCH_SETTLE_TIMEOUT_MS = 3000;
 const MULTI_WORD_QUERY = "cache components";

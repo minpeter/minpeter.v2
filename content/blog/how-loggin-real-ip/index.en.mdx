@@ -30,7 +30,7 @@ First, let's exclude `Cf-Connecting-Ip` since it only applies when using Cloudfl
 
 The first value is clearly the client IP. So what's the next value? It's the Cloudflare proxy server's IP, and the RemoteAddr (which was the client IP above) is the IP of traefik, the reverse proxy after Cloudflare.
 
-The IPs differ from the image above, but it has the following structure: ![](./images/Untitled-2024-02-13-1709.svg)
+The IPs differ from the image above, but it has the following structure: ![](./images/untitled-2024-02-13-1709.svg)
 
 The X-Forwarded-For header works by appending the existing RemoteAddr to the X-Forwarded-For header when passing through each proxy, with the proxy server's IP becoming the RemoteAddr.
 

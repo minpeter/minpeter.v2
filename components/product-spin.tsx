@@ -10,10 +10,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import {
-  ProductMediaSkeleton,
-  type ProductOutline,
-} from "@/components/product-media-skeleton";
+import type { ProductOutline } from "@/components/product-media-skeleton";
+import { ProductMediaSkeleton } from "@/components/product-media-skeleton";
 
 import { getSpinLoader } from "@/shared/product-spin-loader";
 import type { ProductSpin as ProductSpinData } from "@/shared/products";

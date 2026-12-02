@@ -2,12 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-
+import type { StandColorId, StandViewId } from "@/shared/skateboard-stand";
 import {
   STAND_COLOR_OPTIONS,
   STAND_VIEW_OPTIONS,
-  type StandColorId,
-  type StandViewId,
 } from "@/shared/skateboard-stand";
 
 interface StandSelection {

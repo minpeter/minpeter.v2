@@ -1,4 +1,5 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import { expect } from "@playwright/test";
 
 /** Save the real SVG viewport and pixels before the loading DOM disappears. */
 export async function captureSilhouette(shape: Locator) {

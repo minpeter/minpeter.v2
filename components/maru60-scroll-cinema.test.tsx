@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: Test suite defines local browser and WebGL mock classes.
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import type { AbstractIntlMessages } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";

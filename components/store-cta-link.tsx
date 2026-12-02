@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useCallback } from "react";
+import type { ReactNode } from "react";
+import { useCallback } from "react";
 
 interface GtagWindow extends Window {
   gtag?: (

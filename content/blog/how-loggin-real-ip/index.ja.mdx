@@ -31,7 +31,7 @@ machine_translated: true
 
 最初の値は明らかにclient ipです。では次の値は何でしょうか？それはCloudflareプロキシサーバーのIPであり、その次の上ではclient ipだったRemoteAddrの場合はCloudflareの次のリバースプロキシであるtraefikのIPです。
 
-上の画像とIPは異なりますが、以下のような構造を持っています。 ![](./images/Untitled-2024-02-13-1709.svg)
+上の画像とIPは異なりますが、以下のような構造を持っています。 ![](./images/untitled-2024-02-13-1709.svg)
 
 X-Forwarded-Forヘッダーはプロキシを一つ通過するたびに既存のRemoteAddr部分をX-Forwarded-Forヘッダーにappendし、自分であるプロキシサーバーのIPがRemoteAddrに入る形式です。
 

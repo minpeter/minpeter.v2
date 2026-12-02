@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createTranslator } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { Maru60ScrollCinema } from "@/components/maru60-scroll-cinema";
 import { ProductCustomizer } from "@/components/product-customizer";
@@ -15,17 +16,13 @@ import { StoreCtaLink } from "@/components/store-cta-link";
 import type { LocaleCode } from "@/shared/constants/locales";
 import { getCachedMessages } from "@/shared/i18n/messages-cache";
 import { Link } from "@/shared/i18n/navigation";
+import type { FaqEntry } from "@/shared/product-schema";
 import {
   buildProductDetailJsonLd,
-  type FaqEntry,
   getProductKeywords,
 } from "@/shared/product-schema";
-import {
-  getProduct,
-  PRODUCTS,
-  type Product,
-  STORE_BRAND,
-} from "@/shared/products";
+import type { Product } from "@/shared/products";
+import { getProduct, PRODUCTS, STORE_BRAND } from "@/shared/products";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
 import {
   createMetadata,

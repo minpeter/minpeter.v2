@@ -8,7 +8,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ui-sdk/react/dialog";
-import { Image, type ImageProps } from "fumadocs-core/framework";
+import type { ImageProps } from "fumadocs-core/framework";
+import { Image } from "fumadocs-core/framework";
 import { useTranslations } from "next-intl";
 import type { ImgHTMLAttributes } from "react";
 

@@ -3,25 +3,21 @@
 import { Button } from "@ui-sdk/react/button";
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { useTranslations } from "next-intl";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ProductSpin } from "@/components/product-spin";
 import { getSpinLoader } from "@/shared/product-spin-loader";
+import type {
+  StandColorId,
+  StandViewId,
+  ValidatedStandSet,
+} from "@/shared/skateboard-stand";
 import {
   getValidatedStandSet,
   STAND_COLOR_OPTIONS,
   STAND_VIEW_OPTIONS,
-  type StandColorId,
-  type StandViewId,
   standSetToSpin,
-  type ValidatedStandSet,
 } from "@/shared/skateboard-stand";
 import boardSilhouettes from "@/shared/skateboard-stand-board-silhouettes.json";
 import standSilhouettes from "@/shared/skateboard-stand-silhouettes.json";

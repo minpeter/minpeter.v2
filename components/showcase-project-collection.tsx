@@ -1,5 +1,6 @@
 import { GitHubLogoIcon, LockClosedIcon } from "@radix-ui/react-icons";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { cn } from "@/shared/utils/tailwind";

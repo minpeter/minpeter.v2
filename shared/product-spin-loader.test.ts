@@ -1,11 +1,10 @@
 // biome-ignore-all lint/performance/noAwaitInLoops: Controlled asynchronous scheduling is deliberately sequential.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
+import type { SpinLoaderConfig } from "./product-spin-loader";
 import {
   getFrameOrder,
   getSpinLoader,
   SpinLoader,
-  type SpinLoaderConfig,
 } from "./product-spin-loader";
 
 const FRAME_PATH = /\/(?<frame>\d+)\.webp$/u;
