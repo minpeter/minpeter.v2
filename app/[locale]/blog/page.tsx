@@ -3,7 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { SiteNav } from "@/components/site-nav";
-import { type AppLocale, getCachedPostsForLocale } from "@/shared/source";
+import type { AppLocale } from "@/shared/source";
+import { getCachedPostsForLocale } from "@/shared/source";
 import {
   createMetadata,
   createSectionImage,

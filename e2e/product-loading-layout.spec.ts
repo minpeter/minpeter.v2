@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
-
-import { expect, test as it, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test as it, test } from "@playwright/test";
 import en from "../shared/i18n/en.json" with { type: "json" };
 import ja from "../shared/i18n/ja.json" with { type: "json" };
 import spinOutlines from "../shared/maru60-retail-silhouettes.json" with {

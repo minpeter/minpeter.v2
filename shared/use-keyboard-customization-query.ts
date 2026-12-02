@@ -2,12 +2,13 @@
 
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
-
+import type {
+  SelectionHousingId,
+  SelectionKeycapId,
+} from "@/shared/keyboard-customization";
 import {
   SELECTION_HOUSING_OPTIONS,
   SELECTION_KEYCAP_OPTIONS,
-  type SelectionHousingId,
-  type SelectionKeycapId,
 } from "@/shared/keyboard-customization";
 
 interface CustomizationSelection {

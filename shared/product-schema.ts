@@ -1,9 +1,6 @@
 import type { LocaleCode } from "@/shared/constants/locales";
-import {
-  type Product,
-  SKATEBOARD_STAND_OFFER,
-  STORE_BRAND,
-} from "@/shared/products";
+import type { Product } from "@/shared/products";
+import { SKATEBOARD_STAND_OFFER, STORE_BRAND } from "@/shared/products";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
 import { getLocalizedPath } from "@/shared/utils/metadata";
 

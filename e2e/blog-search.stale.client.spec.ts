@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const BODY_ONLY_QUERY = "body-only-match";
 const NEWER_QUERY = "query-with-no-title-match";

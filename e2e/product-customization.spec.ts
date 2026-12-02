@@ -1,14 +1,7 @@
 // biome-ignore-all lint/performance/noAwaitInLoops: Each selection and history step verifies the preceding UI state.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-
-import {
-  expect,
-  test as it,
-  type Page,
-  type Request,
-  type TestInfo,
-  test,
-} from "@playwright/test";
+import type { Page, Request, TestInfo } from "@playwright/test";
+import { expect, test as it, test } from "@playwright/test";
 
 import en from "../shared/i18n/en.json" with { type: "json" };
 import ja from "../shared/i18n/ja.json" with { type: "json" };

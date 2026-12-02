@@ -2,7 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { PostRow } from "@/components/post-row";
 import { Link } from "@/shared/i18n/navigation";
-import { type AppLocale, getCachedPostsForLocale } from "@/shared/source";
+import type { AppLocale } from "@/shared/source";
+import { getCachedPostsForLocale } from "@/shared/source";
 
 const RECENT_POST_COUNT = 3;
 

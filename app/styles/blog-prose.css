@@ -666,6 +666,26 @@
     height: 1lh;
   }
 
+  &[data-line-numbers] .twoslash-meta-line {
+    padding-left: calc(var(--padding-left) + 7 * var(--spacing));
+  }
+
+  &[data-line-numbers] .line {
+    padding-left: calc(var(--padding-left) + 7 * var(--spacing));
+    counter-increment: line;
+  }
+
+  &[data-line-numbers] .line::after {
+    position: absolute;
+    color: color-mix(
+      in oklab,
+      var(--fd-counter-color, var(--color-fd-muted-foreground)) 60%,
+      transparent
+    );
+    content: counter(line);
+    @apply inset-y-0 left-0 w-7 text-right;
+  }
+
   &.has-focused .line:not(.focused) {
     filter: blur(2px);
     transition: filter 200ms;
@@ -715,26 +735,6 @@
   .highlighted-word {
     padding: 1px;
     @apply border -my-px border-fd-primary/30 bg-fd-primary/10 rounded-md font-medium;
-  }
-
-  &[data-line-numbers] .twoslash-meta-line {
-    padding-left: calc(var(--padding-left) + 7 * var(--spacing));
-  }
-
-  &[data-line-numbers] .line {
-    padding-left: calc(var(--padding-left) + 7 * var(--spacing));
-    counter-increment: line;
-  }
-
-  &[data-line-numbers] .line::after {
-    position: absolute;
-    color: color-mix(
-      in oklab,
-      var(--fd-counter-color, var(--color-fd-muted-foreground)) 60%,
-      transparent
-    );
-    content: counter(line);
-    @apply inset-y-0 left-0 w-7 text-right;
   }
 }
 
