@@ -7,7 +7,7 @@
     "prebuild": "node scripts/prune-stale-dev-types.mjs",
     "build": "next build",
     "postbuild": "next-sitemap",
-    "build:analyze": "node scripts/prune-stale-dev-types.mjs && ANALYZE=true next build",
+    "build:analyze": "node scripts/prune-stale-dev-types.mjs && next build --analyze",
     "build-storybook": "storybook build",
     "check": "run-p check:**",
     "check:knip": "knip",
@@ -26,7 +26,7 @@
     "test:e2e:instant": "node scripts/prune-stale-dev-types.mjs && EXPOSE_TESTING_API=1 next build && playwright test e2e/soft-nav.instant.spec.ts"
   },
   "dependencies": {
-    "@next/third-parties": "16.4.6",
+    "@next/third-parties": "16.5.0",
     "@radix-ui/react-icons": "^1.3.2",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@ui-sdk/core": "0.1.0-beta.20",
@@ -42,7 +42,7 @@
     "ky": "2.2.0",
     "lucide-react": "^1.84.0",
     "matter-js": "^0.20.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "next-intl": "^4.16.2",
     "nuqs": "^2.10.3",
     "react": "19.3.1",
@@ -54,8 +54,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@edge-runtime/vm": "^5.0.0",
-    "@next/bundle-analyzer": "16.4.6",
-    "@next/playwright": "16.4.6",
+    "@next/playwright": "16.5.0",
     "@playwright/test": "^1.65.1",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",

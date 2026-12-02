@@ -5,11 +5,12 @@ import { fileURLToPath } from "node:url";
 
 /**
  * `next dev` writes route types to `.next/dev/types`, which tsconfig must
- * include (Next re-adds the glob on every dev/build). Next's own type checker
- * skips that folder during builds, but `experimental.useTypeScriptCli` and
- * `pnpm check:types` run plain `tsc`, so types left by an old dev session
- * break on routes deleted since. Remove them unless a live `next dev` still
- * owns them (its `.next/dev/lock` records the server PID).
+ * include (Next re-adds the glob on every dev/build). Plain `tsc` (`pnpm
+ * check:types`, and `next build` via default `useTypeScriptCli`) checks that
+ * folder, so types left by an old dev session break on routes deleted since.
+ * Next 16.5 also prunes stale dev types in `next build` and `next typegen`;
+ * keeping this hook guards bare `tsc` runs unless a live `next dev` still
+ * owns `.next/dev/types` (its `.next/dev/lock` records the server PID).
  *
  * @param {string} root project directory
  * @returns {boolean} whether stale types were removed

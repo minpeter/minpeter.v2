@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const ENVIRONMENT_KEYS = [
-  "ANALYZE",
   "NEXT_PUBLIC_VERCEL_ENV",
   "NODE_ENV",
   "PORT",
@@ -35,19 +34,6 @@ describe("environment configuration", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
-  });
-
-  it.each([
-    { expected: false, value: undefined },
-    { expected: false, value: "false" },
-    { expected: false, value: "TRUE" },
-    { expected: true, value: "true" },
-  ])("parses ANALYZE=$value as $expected", async ({ expected, value }) => {
-    const overrides = value === undefined ? {} : { ANALYZE: value };
-
-    const { env } = await loadEnvironment(overrides);
-
-    expect(env.ANALYZE).toBe(expected);
   });
 
   it("prefers PUBLIC_BASE_URL over environment-derived URLs", async () => {

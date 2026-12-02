@@ -1,4 +1,3 @@
-import bundleAnalyzer from "@next/bundle-analyzer";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -29,7 +28,6 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-icons",
       "react-icons",
     ],
-    useTypeScriptCli: true,
   },
   headers: () => [
     {
@@ -117,9 +115,6 @@ const nextConfig: NextConfig = {
 };
 
 const withMDX = createMDX();
-const withBundleAnalyzer = bundleAnalyzer({
-  enabled: process.env.ANALYZE === "true",
-});
 const withNextIntl = createNextIntlPlugin({
   experimental: {
     createMessagesDeclaration: "./shared/i18n/ko.json",
@@ -127,4 +122,4 @@ const withNextIntl = createNextIntlPlugin({
   requestConfig: "./shared/i18n/request.ts",
 });
 
-export default withBundleAnalyzer(withMDX(withNextIntl(nextConfig)));
+export default withMDX(withNextIntl(nextConfig));

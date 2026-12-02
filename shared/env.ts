@@ -14,12 +14,6 @@ export const env = createEnv({
     NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
   },
   server: {
-    // Build-time flags
-    ANALYZE: z
-      .string()
-      .default("false")
-      .transform((val) => val === "true"),
-
     NODE_ENV: z.enum(["development", "production", "test"]),
     PORT: z.coerce.number().default(3000),
 
