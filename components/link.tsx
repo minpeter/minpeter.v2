@@ -1,4 +1,5 @@
 import { ArrowTopLeftIcon } from "@radix-ui/react-icons";
+import type { ComponentProps } from "react";
 
 import { Link } from "@/shared/i18n/navigation";
 
@@ -15,7 +16,7 @@ export function Backlink({
   ariaLabel?: string;
   onNavigate?: (e: React.MouseEvent) => void;
   /** Forwarded to next-intl Link (Next.js Partial Prefetching). */
-  prefetch?: boolean | null;
+  prefetch?: ComponentProps<typeof Link>["prefetch"];
 }) {
   const resolvedAriaLabel =
     text.trim().length === 0 ? (ariaLabel ?? "Back") : undefined;
