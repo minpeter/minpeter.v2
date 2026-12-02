@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
-import type * as fumadocsPage from "fumadocs-ui/page";
 import { NextIntlClientProvider } from "next-intl";
 import type * as intlServer from "next-intl/server";
 import { describe, expect, it, vi } from "vitest";
@@ -48,16 +47,6 @@ vi.mock(import("@/components/language-selector"), () => ({
 vi.mock(import("@/shared/styles/stagger-fade-in.module.css"), () => ({
   default: new Proxy({}, { get: (_, key) => key }),
 }));
-
-vi.mock(
-  import("fumadocs-ui/page"),
-  () =>
-    ({
-      DocsBody: ({ children }: { children: React.ReactNode }) => (
-        <div>{children}</div>
-      ),
-    }) as unknown as Partial<typeof fumadocsPage>
-);
 
 vi.mock(
   import("../mdx-components"),

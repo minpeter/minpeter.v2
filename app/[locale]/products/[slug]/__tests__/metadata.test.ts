@@ -48,7 +48,27 @@ describe("app/[locale]/products/[slug]/page.tsx generateMetadata", () => {
     mockLocale = "en";
     const metadata = await metadataFor("maru60");
 
-    expect(metadata.title).toBe("minpeter | Maru60");
+    expect(metadata.title).toBe("products.items.rule60.seoTitle");
     expect(metadata.description).toBe("products.items.rule60.description");
+    expect(metadata.keywords).toContain("PETERMADE");
+    expect(metadata.keywords).not.toContain("k8s");
+  });
+
+  it("returns Skateboard Stand metadata with its OG preview image", async () => {
+    mockLocale = "ko";
+    const metadata = await metadataFor("skateboard-stand");
+
+    expect(metadata.title).toBe("products.items.skateboardStand.seoTitle");
+    expect(metadata.description).toBe(
+      "products.items.skateboardStand.description"
+    );
+    expect(metadata.keywords).toContain("피터메이드");
+    expect(metadata.keywords).not.toContain("k8s");
+    expect(metadata.openGraph).toMatchObject({
+      images: {
+        alt: "products.items.skateboardStand.displayName",
+        url: "/assets/products/skateboard-stand/og.png",
+      },
+    });
   });
 });

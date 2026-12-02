@@ -35,6 +35,12 @@ const middlewareConfigs = vi
 describe("Proxy", () => {
   it("should exclude", () => {
     expect(shouldExclude("/robots.txt")).toBeTruthy();
+    expect(shouldExclude("/llms.txt")).toBeTruthy();
+    expect(shouldExclude("/llms-full.txt")).toBeTruthy();
+    expect(shouldExclude("/e7a4b9c2d1f8403e9a5c7b2d6f1e8a34.txt")).toBeTruthy();
+    expect(
+      shouldExclude("/naver025f52a0ef0dd226840aebf74746b8bd.html")
+    ).toBeTruthy();
     expect(shouldExclude("/favicon.ico")).toBeTruthy();
     expect(shouldExclude("/_next/static")).toBeTruthy();
     expect(shouldExclude("/_next/image")).toBeTruthy();

@@ -6,8 +6,7 @@
 }
 
 /* Package-manager code blocks need accessible contrast on tab controls and captions. */
-[data-radix-tabs-trigger][data-state="inactive"],
-[role="tab"][data-state="inactive"],
+[data-slot="tabs-tab"]:not([data-selected]),
 figure figcaption.flex-1.truncate {
   color: hsl(var(--foreground) / 84%) !important;
 }

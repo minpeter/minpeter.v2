@@ -1,7 +1,8 @@
+@layer ui-sdk;
+
 @import "tailwindcss";
 
-@import "fumadocs-ui/css/neutral.css";
-@import "fumadocs-ui/css/preset.css";
+@import "./styles/blog-prose.css";
 
 /* Site styles, split by surface. Import order is source order: the base layer
    is emitted before the page-level rules that build on it. */

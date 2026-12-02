@@ -1,5 +1,6 @@
+import type { Viewport } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 
@@ -7,12 +8,13 @@ import { LanguageSelector } from "@/components/language-selector";
 import { StoreThemeColor } from "@/components/store-theme-color";
 import { Link } from "@/shared/i18n/navigation";
 
-export default async function ProductsLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const t = await getTranslations("products");
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
+
+export default function ProductsLayout({ children }: { children: ReactNode }) {
+  const t = useTranslations("products");
 
   return (
     // `dark` scopes Tailwind dark variants; data-store switches the page tokens (products.css).

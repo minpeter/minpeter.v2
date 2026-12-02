@@ -45,7 +45,7 @@ const messages = {
         title: "프로젝트와 실험",
       },
       products: {
-        description: "직접 설계하고 출력한 물건들.",
+        description: "피터메이드(PETERMADE) — 직접 설계하고 출력한 물건들.",
         title: "제품",
       },
       resume: {

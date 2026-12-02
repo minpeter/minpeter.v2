@@ -1,0 +1,67 @@
+# minpeter & 피터메이드 (PETERMADE) — Full Reference (`llms-full.txt`)
+
+> Complete factual reference for AI search engines and assistants.
+> Last verified: 2026-12-01.
+
+---
+
+## 1. Brand & Maker Identity
+
+- **Brand:** 피터메이드 (PETERMADE)
+- **Legal business / Manufacturer:** 피터앤코 (대표 민웅기 / Woonggi Min, 개인사업자, 대한민국)
+- **Maker handle:** minpeter
+- **Official website / Product catalog:** https://minpeter.com/products
+- **Official Naver Smart Store:** https://smartstore.naver.com/minpeter
+- **GitHub:** https://github.com/minpeter
+- **X:** https://x.com/minpeter
+- **Disambiguation:** MARU60 DIY Kit is an independent housing designed for Rule 60 V3 internals and is **not** an INKC STUDIO product.
+
+---
+
+## 2. Product 1 — 피터메이드 스케이트보드 거치대 (Skateboard Stand · `PM-SKB-01`)
+
+- **Web page:** https://minpeter.com/products/skateboard-stand (also `/en/products/skateboard-stand`, `/ja/products/skateboard-stand`)
+- **Naver Smart Store listing:** https://smartstore.naver.com/minpeter/products/13893892432
+- **Category:** 무타공 스케이트보드 바닥 자립형 거치대 / 8인치 보드 플로어 스탠드
+- **Price:** 할인가 ₩25,000 (정가 ₩29,000)
+- **Multi-buy discount:** 2개 이상 구매 시 수량당 ₩1,500 추가 할인
+- **Shipping & Lead time:** 배송비 ₩3,000 (제주/도서산간 +₩3,000), 주문제작으로 결제 후 영업일 기준 3일 이내 발송
+- **Dimensions & Weight:** 162.7 × 157.5 × 62.8 mm / 약 205g
+- **Slot Geometry:** 20° 테일 슬롯 (최소 폭 12 mm)
+- **Floor Protection:** 3M SJ5302 투명 실리콘 논슬립 범폰 4개 전용 좌석 기본 장착
+- **Verified Compatibility:** 8인치 스탠다드 스트리트 데크 (800.1 × 203.2 mm 기준 실물 확인)
+- **Not Recommended For:** 테일이 두껍거나 길고 무거운 롱보드, 특수 쉐입 크루저보드, 한 랙에 4대 이상을 동시에 거치해야 하는 경우 (이 경우 원목 멀티 랙 또는 천장 압축봉 추천)
+- **Material & Origin:** Bambu PLA Matte / PLA Marble 3D 프린팅 · 대한민국 (국산)
+- **Color Lineup (7 finishes total):** 본 화이트(Bone White 11103), 코발트 블루(Cobalt Blue 11602), 차콜(Charcoal 11101), 애쉬 그레이(Ash Gray 11102), 아이스 블루(Ice Blue 11601), 다크 그린(Dark Green 11501), 화이트 마블(White Marble 13103). 소량 주문제작·재고 상황에 따라 현재 주문 가능한 색상은 스마트스토어 옵션에서 실시간 표시됨.
+
+### Frequently Asked Questions (Skateboard Stand)
+
+- **Q: 자취방이나 원룸에서 벽에 구멍을 뚫지 않고(무타공) 스케이트보드를 보관할 수 있나요?**
+  A: 네. 벽 타공이나 천장 압축봉 설치 없이 바닥에 바로 놓고 사용하는 자립형 플로어 스탠드입니다. 162.7 × 157.5 mm 면적만으로 보드를 세워 보관·전시하고 탈 때 바로 들어 올릴 수 있습니다.
+- **Q: 어떤 크기의 보드가 맞나요? 롱보드나 크루저보드도 들어가나요?**
+  A: 8인치 스탠다드 스트리트 데크(800.1 × 203.2 mm 기준) 실물 테스트를 완료했습니다. 20° 테일 슬롯(최소 폭 12 mm) 구조이므로 두꺼운 롱보드나 특수 쉐입 크루저보드는 테일 두께와 균형 특성을 확인해야 합니다.
+- **Q: 마루·장판이 긁히거나 미끄러지지 않나요?**
+  A: 바닥면 전용 좌석 4곳에 3M SJ5302 투명 실리콘 범폰 4개가 기본 장착되어 밀림과 스크래치를 줄여 줍니다.
+- **Q: 3D 프린팅(PLA) 소재 내구성과 관리 시 주의사항은?**
+  A: 리브 보강 구조로 8인치 스케이트보드 일상 거치 하중을 지지합니다. 단, PLA는 고온(55~60℃ 이상)에 약하므로 한여름 직사광선이 강하게 닿는 창가·차량 내부·난방기 바로 옆 보관은 피해야 합니다.
+
+---
+
+## 3. Product 2 — 피터메이드 MARU60 DIY Kit (발매 예정)
+
+- **Web page:** https://minpeter.com/products/maru60 (also `/en/products/maru60`, `/ja/products/maru60`)
+- **Open-source print files (CC BY-NC 4.0):** https://github.com/minpeter/maru60 (개인·비상업 용도만 가능, 판매 불가)
+- **Status:** 발매 예정 (스마트스토어 `https://smartstore.naver.com/minpeter` 알림받기 가능, 현재 사전예약/판매 미개시)
+- **Expected Retail Price Range:** ₩200,000 ~ ₩300,000
+- **Specs:** 6° 유니바디 HHKB 하우징 + 일체형 허니컴 손목 받침, 상판 외곽 298.1 × 198.3 mm, 상판 도브테일 ×3 · 하판 슬라이딩 도브테일 ×5, Rule 60 V3 내부 부품 기준(플레이트·PCB·무게추, v7.17 RP2350A PCB·플레이트·USB-C 배치 반영, 실물 조립 미검증)
+
+---
+
+## 4. Buyer-Question Guides on `minpeter.com/blog`
+
+- **자취방·원룸 벽 안 뚫고 스케이트보드 보관하는 4가지 방법 비교**
+  - URL: https://minpeter.com/blog/no-drill-skateboard-storage-guide (Markdown: https://minpeter.com/blog/no-drill-skateboard-storage-guide.md)
+  - Summary: 천장-바닥 압축봉 행거(2~4대), 원목 멀티 보드 랙(2~6대), 기타 스탠드·도어 훅(임시 대용), 바닥 자립형 전용 스탠드(1~2대 자주 라이딩) 4가지 무타공 방식의 벽 손상·설치 난이도·공간·장단점 공정 비교.
+- **8인치 스케이트보드 바닥 거치대 고르는 기준과 20° 자립 구조 설계기**
+  - URL: https://minpeter.com/blog/skateboard-floor-stand-design-and-buying-guide (Markdown: https://minpeter.com/blog/skateboard-floor-stand-design-and-buying-guide.md)
+  - Summary: 기타 스탠드 vs 전용 바닥 거치대 비교, 20° 테일 슬롯(최소 12 mm)·162.7×157.5×62.8 mm 베이스·3M SJ5302 범폰 4개·약 205g 리브 보강 설계 근거와 PLA 열 한계 정리.

@@ -23,6 +23,18 @@
     "source": "ソース",
     "siteNavigation": "サイトナビゲーション"
   },
+  "mdx": {
+    "close": "閉じる",
+    "codeBlock": "コードブロック",
+    "codeTabs": "コードタブ",
+    "copiedAnchorLink": "見出しリンクをコピー済み",
+    "copiedCode": "コードをコピー済み",
+    "copyAnchorLink": "見出しリンクをコピー",
+    "copyCode": "コードをコピー",
+    "imageViewer": "画像ビューアー",
+    "table": "表",
+    "tabs": "タブ"
+  },
   "errors": {
     "reload": "再読み込み",
     "general": {
@@ -230,27 +242,156 @@
   "products": {
     "navigationLabel": "製品のナビゲーション",
     "title": "製品",
-    "description": "自分で設計して印刷したもの。",
+    "brandName": "PETERMADE (피터메이드)",
+    "catalogSeoTitle": "PETERMADE 製品 — スケートボードスタンド・MARU60 DIY Kit | minpeter",
+    "description": "PETERMADEはminpeterが設計・3Dプリント制作するオブジェクトブランドです。自立型スケートボードスタンドをNaver Smart Storeで販売し、カスタムキーボード部品を発売予定です。",
+    "catalogHeading": "PETERMADE · 피터메이드",
+    "catalogIntro": "minpeterが設計・3Dプリント制作するオブジェクトブランド。壁に穴を開けずに使える自立型スケートボードスタンドをNaver Smart Storeで販売しており、カスタムキーボード用ハウジングは発売予定です。",
+    "catalogStoreLink": "PETERMADE Naver Smart Store (smartstore.naver.com/minpeter)",
+    "overviewLabel": "製品概要",
+    "specsLabel": "仕様",
+    "colorsLabel": "カラーラインナップ",
+    "faqLabel": "よくある質問",
+    "guidesLabel": "関連ガイド",
     "spinLabel": "{product}の再構成3Dレンダー（実際の写真ではありません）：ポインターを左右に動かすか、タッチでドラッグ、または矢印キーで360°回転します",
     "mediaLabel": "{product}のレンダー画像",
     "viewSource": "GitHubで見る",
     "downloadFiles": "印刷ファイルを入手",
+    "naverSmartStore": "Naver Smart Storeで購入",
+    "naverSmartStoreNotify": "Naver Smart Storeで発売通知",
+    "naverSmartStoreSoon": "Naver Smart Store · 発売予定",
     "descriptionLabel": "説明",
     "detailsLabel": "詳細",
     "upcoming": "発売予定",
     "items": {
       "rule60": {
+        "seoTitle": "PETERMADE MARU60 DIY Kit — パームレスト一体型HHKBハウジング | minpeter",
+        "displayName": "PETERMADE MARU60 DIY Kit",
         "variant": "HHKBハウジング · パームレスト一体型",
         "license": "CC BY-NC 4.0",
-        "intro": "MARU60はRule 60 V3の内部部品向けに独立設計した、ハニカムのパームレスト一体型HHKBハウジングです。",
-        "description": "MARU60はRule 60 V3の内部部品向けに独立設計した、ハニカムのパームレスト一体型HHKBハウジングです。不透明レンダーはv7.15トップケースと現行の有線ボトムケースが基準です。透明Inventorは最新の外殻(a552798)の外観を近似し、PCB・スイッチ・プレート・ガスケット・キャッチ内部を省略しています。INKC STUDIOの製品ではありません。",
+        "intro": "Rule 60 V3向けパームレスト一体型HHKBハウジング。",
+        "description": "PETERMADE MARU60 DIY Kit — Rule 60 V3の内部部品向けに設計したハニカムパームレスト一体型HHKBハウジング（予定価格 KRW 200,000〜300,000、CC BY-NC 4.0公開）。INKC STUDIOの製品ではありません。",
+        "overview": "PETERMADE（minpeter）が設計した6°ユニボディHHKBカスタムキーボード用ハウジングです。ハニカムパームレストを一体化し、Rule 60 V3の内部部品（プレート・PCB・ウェイト）に合わせて設計しています。印刷ファイルはGitHubでCC BY-NC 4.0として公開しており、DIYキットはNaver Smart Store（smartstore.naver.com/minpeter）で発売予定です。",
+        "colorAvailabilityNote": "7色のハウジングカラー（ボーンホワイト、アッシュグレー、チャコール、アイスブルー、ライラックパープル、ダークグリーン、ホワイトマーブル）と個人展示用の半透明PETG構成を3Dで確認できます。",
+        "faq": {
+          "q1": "MARU60 DIY Kitはどの内部部品に対応していますか？",
+          "a1": "Rule 60 V3の内部部品（プレート・PCB・ウェイト）基準で設計した独立ハウジングです。INKC STUDIOの公式製品ではなく、v7.17ではRP2350A PCB・プレート・USB-C配置を反映しています。",
+          "q2": "予定価格と発売通知の受け取り方は？",
+          "a2": "予定価格帯はKRW 200,000〜300,000です。PETERMADEのNaver Smart Store（smartstore.naver.com/minpeter）で発売通知を受け取れます。",
+          "q3": "STLファイルを自分で印刷できますか？",
+          "a3": "はい。GitHub（github.com/minpeter/maru60）でCC BY-NC 4.0ライセンスにて公開しています。個人・非商用用途のみ利用可能です。",
+          "q4": "印刷前の注意点はありますか？",
+          "a4": "上部ダブテール3か所・下部スライドダブテール5か所で結合する構造のため、全体造形前に適合テスト用パーツで公差を確認することを推奨します。"
+        },
         "details": {
-          "size": "現行トップケース外形：298.1 × 198.3 mm。組立全体の寸法と実物の適合は未検証です",
-          "joints": "トップケースは中央のダブテール3本で接合する分割構造。ボトムケース草案はスライド式ダブテール5本で接合",
-          "reuse": "純正PCガスケットプレート、シリコンガスケットキャップ、ボールキャッチ、PCB、バッテリー、ウェイトプレートを基準に設計",
-          "print": "v7.15は2回目の実物製作用に指定された設計です。造形完了・組立結果は未確認のため、全体を造形する前に適合テスト片で確認してください",
-          "status": "試作設計 — 不透明はv7.15基準、透明Inventorは最新の外殻(a552798)の外観の近似です。透明レンダーではPCB・スイッチ・プレート・ガスケット・キャッチ内部を省略しています。CAD確認は実物の嵌合・組立検証ではありません。",
-          "license": "CC BY-NC 4.0 — 個人・非商用の目的に限り印刷・改変できます。印刷物やファイルの販売は認めていません。"
+          "size": "298.1 × 198.3 mm (トップ外形 · 実物組立未検証)",
+          "joints": "トップ ダブテール ×3 · ボトム スライド ×5",
+          "reuse": "Rule 60 V3 内部部品基準 (プレート · PCB · ウェイト)",
+          "print": "v7.15 2次製作用 · 全体造形前に適合テスト推奨",
+          "status": "試作 · v7.17 全バリエーション (RP2350A PCB・プレート・USB-C含む、スイッチ省略)",
+          "license": "CC BY-NC 4.0 · 個人・非商用のみ (販売不可)"
+        }
+      },
+      "skateboardStand": {
+        "seoTitle": "PETERMADE スケートボードスタンド — 8インチ自立型フロアスタンド | minpeter",
+        "displayName": "PETERMADE スケートボードスタンド",
+        "variant": "8\" 自立スタンド",
+        "license": "KRW 25,000",
+        "intro": "8インチスケートボード自立スタンド。",
+        "description": "PETERMADE（피터메이드）8インチスケートボード自立スタンド（KRW 25,000）。壁に穴を開けず床置きで収納・展示できる3Dプリントスタンド。20°テールスロット・3M SJ5302ゴム足4個標準装備。",
+        "overview": "賃貸住宅やワンルームなど壁に穴を開けられない環境でも、スケートボードを省スペースで直立保管・展示できるPETERMADE（minpeter）の自立型フロアスタンドです。162.7 × 157.5 × 62.8 mmのコンパクト設計に20°テールスロット（最小幅12 mm）と3M SJ5302透明ゴム足4個を標準装備し、8インチストリートデッキを安定して支えます。価格はKRW 25,000、Naver Smart Store（smartstore.naver.com/minpeter）で販売しています。",
+        "colorAvailabilityNote": "全7色ラインナップ（ボーンホワイト、コバルトブルー、チャコール、アッシュグレー、アイスブルー、ダークグリーン、ホワイトマーブル・Bambu PLA Matte / PLA Marble）。少量生産のため在庫状況により一部カラーが品切れとなる場合があり、最新の購入可能カラーはNaver Smart Storeで確認できます。",
+        "faq": {
+          "q1": "賃貸で壁に穴を開けずにスケートボードを立てて収納できますか？",
+          "a1": "はい。壁固定や突っ張り棒は不要で、床に置くだけで自立するフロアスタンドです。162.7 × 157.5 mmの省スペースで玄関や部屋の隅にすっきり保管できます。",
+          "q2": "どのサイズのボードに対応していますか？",
+          "a2": "8インチ標準ストリートデッキ（800.1 × 203.2 mm基準）で実物適合を確認済みです。20°テールスロット（最小幅12 mm）のため、厚みのあるロングボードや特殊形状クルーザーは事前にサイズをご確認ください。",
+          "q3": "フローリングで滑ったり傷がついたりしませんか？",
+          "a3": "底面4か所の専用座面に3M SJ5302透明シリコンゴム足を標準装着しており、滑り止めと床面の傷防止に役立ちます。",
+          "q4": "カラーは何色ありますか？現在の在庫はどこで確認できますか？",
+          "a4": "全7色展開です。少量生産のため在庫状況により一部カラーが品切れになる場合があり、購入可能なカラーはNaver Smart Store（smartstore.naver.com/minpeter）でリアルタイムに確認できます。",
+          "q5": "3Dプリント（PLA）素材の耐久性と保管時の注意点は？",
+          "a5": "Bambu PLA Matte / PLA Marbleとリブ補強構造で日常のボード保管を支えます。PLAは高温に弱いため、直射日光の当たる窓際や車内、暖房器具の近くは避けてご使用ください。",
+          "q6": "価格と購入場所は？",
+          "a6": "KRW 25,000で、PETERMADE公式Naver Smart Store（smartstore.naver.com/minpeter）にて販売しています。"
+        },
+        "details": {
+          "size": "162.7 × 157.5 × 62.8 mm",
+          "slot": "20° テールスロット (12 mm+)",
+          "pads": "3M SJ5302 ゴム足座面 ×4",
+          "fit": "8\" スタンダードストリートデッキ実物確認済み"
+        }
+      }
+    },
+    "standCustomization": {
+      "viewLabel": "表示",
+      "views": {
+        "stand": "単体",
+        "board": "ボード"
+      },
+      "colorLabel": "カラー",
+      "selected": "{view} · {color}",
+      "boardPreviewLabel": "8インチスケートボードを設置した再構成3Dレンダー（実際の写真ではありません）：ドラッグまたは矢印キーで30°ずつ回転",
+      "pending": "準備中",
+      "pendingDetail": "この組み合わせの画像は準備中です。",
+      "loading": "読み込み中…",
+      "partial": "一部の角度を読み込めませんでした。",
+      "ready": "準備完了",
+      "loadError": "画像を読み込めませんでした。",
+      "retry": "再読み込み",
+      "detailsLabel": "仕様",
+      "configurationNote": "8\" デッキ基準 3Dレンダー",
+      "boardModelLabel": "参照デッキ",
+      "boardModelSpec": "8\" (800.1 × 203.2 mm)",
+      "marbleNote": "PLA Marble 13103 · 灰色の粒入り",
+      "approximation": "3Dレンダー近似 · 実物と異なる場合あり",
+      "materialSource": "カラー資料",
+      "colorNames": {
+        "cobalt-blue": "コバルトブルー",
+        "charcoal": "チャコール",
+        "bone-white": "ボーンホワイト",
+        "ash-gray": "アッシュグレー",
+        "ice-blue": "アイスブルー",
+        "dark-green": "ダークグリーン",
+        "white-marble": "ホワイトマーブル"
+      },
+      "cinema": {
+        "label": "8インチスケートボードが20度スロットのスタンドに収まる3Dシーケンス"
+      },
+      "showcase": {
+        "heading": "ギャラリー",
+        "intro": "",
+        "scenes": {
+          "wall": {
+            "title": "01 · 壁際",
+            "caption": "",
+            "alt": "コンクリートコーナーの壁際にダークグリーン・ボーンホワイト・チャコールの3色スタンドと異なるデザインのスケートボード3台を並べた3Dレンダー"
+          },
+          "slot": {
+            "title": "02 · 20° スロット",
+            "caption": "",
+            "alt": "20度スロットに収まったテールと前面MINPETER刻印ロゴのクローズアップ3Dレンダー"
+          },
+          "underside": {
+            "title": "03 · 底面",
+            "caption": "",
+            "alt": "スタンド底面4か所の3M SJ5302透明ゴム足座面を真上から収めたトップダウン3Dレンダー"
+          },
+          "top": {
+            "title": "04 · 上面",
+            "caption": "",
+            "alt": "ボーンホワイトスタンドの20度スロットとウェーブ模様を真上から捉えた俯瞰3Dレンダー"
+          },
+          "side": {
+            "title": "05 · 側面",
+            "caption": "",
+            "alt": "20度テールスロットと滑らかな曲線プロファイル、底面の透明ゴム足を示す側面3Dレンダー"
+          },
+          "real": {
+            "title": "06 · 実物",
+            "caption": "",
+            "alt": "実際の室内の壁際に置かれたボーンホワイトとコバルトブルーの3Dプリントスタンドと8インチスケートボードの実物写真"
+          }
         }
       }
     },
@@ -258,24 +399,24 @@
       "showcase": "個人キーボード紹介",
       "customize": "キーキャップの組み合わせ",
       "showcaseNote": "Inventor · 個人展示用 · 注文不可",
-      "configurationNote": "ハウジングとキーキャップを選んで外観を確認できます。透明 × Inventorは元の個人キーボードです。ここでは注文できません。",
+      "configurationNote": "3D外観プレビュー · 非売品 (透明 × Inventorは個人展示用)",
       "selected": "{housing} × {keycaps}",
       "previewLabel": "選択した構成の再構成レンダリング — ドラッグまたは矢印キーで30°ずつ回転",
-      "pending": "このレンダリングは準備中です",
-      "pendingDetail": "この組み合わせの画像は準備中です。別の構成の画像は表示しません。",
+      "pending": "準備中",
+      "pendingDetail": "この組み合わせの画像は準備中です。",
       "kitQA": "キーごとの検査と全方向の確認に合格するとレンダリングを表示します。",
-      "loading": "選択した構成を読み込み中…",
+      "loading": "読み込み中…",
       "ready": "準備完了",
-      "loadError": "選択したレンダリングを読み込めませんでした。",
-      "retry": "この画像を再読み込み",
+      "loadError": "画像を読み込めませんでした。",
+      "retry": "再読み込み",
       "housing": "ハウジング",
       "keycaps": "キーキャップ",
       "fullRetailSet": "フルセット · 個人ロゴキーなし",
-      "geometryPrevious": "このプレビューは旧ハウジング版であり、ボトムケース草案を組み合わせたレンダーではありません。",
-      "geometryAssembled": "外観レンダー：不透明はv7.15基準、透明Inventorは最新の外殻(a552798)基準で内部部品を省略しています。実物の嵌合と組立は未検証です。",
-      "approximation": "色・表面仕上げ・刻印は外観の近似表現です。実際の造形色や物理的なキーキャップの互換性を保証するものではなく、注文や在庫確認を示すものでもありません。",
-      "materialSource": "メーカーの色資料",
-      "keycapSource": "メーカーのキーキャップ資料",
+      "geometryPrevious": "旧ハウジング版基準のレンダー",
+      "geometryAssembled": "v7.17 (RP2350A PCB・プレート・USB-C含む) 基準 · 実物組立未検証",
+      "approximation": "3Dレンダー近似 · 実物と色味が異なる場合あり",
+      "materialSource": "カラー資料",
+      "keycapSource": "キーキャップ資料",
       "housingNames": {
         "bone-white": "ボーンホワイト",
         "ash-gray": "アッシュグレー",
@@ -286,16 +427,36 @@
         "white-marble": "ホワイトマーブル",
         "transparent": "透明"
       },
-      "partial": "一部の角度を読み込めませんでした。利用できる最も近い角度を表示しています。読み込みを再試行できます。",
-      "marbleNote": "PLA Marble 13103：オフホワイトに細かく不規則な灰色の粒がある素材です。色見本はメーカーのベース色のみで、実際の造形表面を表すものではありません。",
-      "transparentNote": "半透明PETG製個人キーボードの外観を近似し、PCB・スイッチ・プレート・ガスケット・キャッチ内部は省略しています。内部構造や実物の組立を検証したものではありません。Bambu Lab PLAの色や新しい販売用素材ではありません。",
-      "personalHousing": "元の半透明PETG · 外観の近似",
-      "inventorNote": "個人ロゴキーを含む元のキーキャップ",
+      "partial": "一部の角度を読み込めませんでした。",
+      "marbleNote": "PLA Marble 13103 · 灰色の粒入り",
+      "transparentNote": "半透明PETG · RP2350A PCB・プレート・USB-C・真鍮インサート含む (スイッチ省略)",
+      "personalHousing": "半透明PETG · 外観近似",
+      "inventorNote": "個人ロゴキー含む",
       "pairedPersonal": "透明 × Inventor · 非売品",
       "pairedRetail": "組み合わせ: {housing} × {keycaps}",
-      "unsupported": "この組み合わせは表示できません",
-      "unsupportedDetail": "透明ハウジングとInventorキーキャップは一緒に選択できます。両方を選ぶか、別のハウジングとキーキャップを選んでください。別の構成の画像は表示しません。",
-      "detailsLabel": "詳細・素材"
+      "unsupported": "非対応の組み合わせ",
+      "unsupportedDetail": "透明ハウジングとInventorキーキャップはセットで選択してください。",
+      "detailsLabel": "仕様"
+    },
+    "maru60Cinema": {
+      "label": "MARU60 DIY Kit 3Dスクロールシネマ：6度プロファイル、ヘアラインスチール製バックプレートと7つのバンポン、6層組立構造、表面接写、8種のカラーラインナップ",
+      "beats": {
+        "profileFront": "6° ユニボディ · Charcoal",
+        "profileUsb": "埋め込みUSB-C",
+        "profileBackplate": "ヘアラインスチール · バンポン7点",
+        "assemblyExploded": "6層ガスケット構造",
+        "assemblySnap": "4分割ダブテール接合",
+        "assemblyHero": "Bone White · Retro Programmer",
+        "surfaceMacro": "Dark Green · NicePBT BoW",
+        "lineupDarkGreen": "Dark Green · NicePBT BoW",
+        "lineupIceBlue": "Ice Blue · NicePBT Noel",
+        "lineupCharcoal": "Charcoal · PBTfans WoB",
+        "lineupBoneWhite": "Bone White · Retro Programmer",
+        "lineupTransparent": "Transparent · Inventor",
+        "lineupAshGray": "Ash Gray · PBTfans WoB",
+        "lineupLilacPurple": "Lilac Purple · Purple Chonkers",
+        "lineupWhiteMarble": "White Marble · NicePBT BoW"
+      }
     }
   },
   "modCodeBlock": {
@@ -319,7 +480,7 @@
       },
       "products": {
         "title": "製品",
-        "description": "自分で設計して印刷したもの。"
+        "description": "PETERMADE — 自分で設計して印刷したもの。"
       },
       "interactiveExperiments": {
         "title": "プロジェクトと実験",

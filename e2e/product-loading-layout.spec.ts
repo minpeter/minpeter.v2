@@ -144,12 +144,7 @@ for (const viewport of [
           await route.abort();
         }
       );
-      await page
-        .locator("label")
-        .filter({
-          has: page.locator('input[name="housing"][value="charcoal"]'),
-        })
-        .click();
+      await page.locator('button[role="radio"][value="charcoal"]').click();
       // A short landscape viewport can scroll the lazy preview offscreen when
       // focusing options. Bring it back before testing request completion.
       await page.getByTestId("product-spin").scrollIntoViewIfNeeded();
@@ -196,12 +191,7 @@ for (const viewport of [
       );
       phases.retried = await layout(page);
       expect(await layout(page)).toEqual(before);
-      await page
-        .locator("label")
-        .filter({
-          has: page.locator('input[name="housing"][value="transparent"]'),
-        })
-        .click();
+      await page.locator('button[role="radio"][value="transparent"]').click();
       await expect(page.getByTestId("product-customizer")).toHaveAttribute(
         "data-configuration",
         "personal"
@@ -258,8 +248,8 @@ for (const width of [390, 1023, 1024, 1440]) {
     await expect
       .poll(() => page.evaluate(() => window.scrollY))
       .toBeGreaterThan(0);
-    const radio = page.locator('input[name="housing"][value="charcoal"]');
-    await page.locator("label").filter({ has: radio }).click();
+    const radio = page.locator('button[role="radio"][value="charcoal"]');
+    await radio.click();
     await expect(status).toHaveText(englishLabels.loading);
     await expect(radio).toBeFocused();
     const during = await layout(page);
@@ -328,10 +318,7 @@ for (const width of [390, 1440]) {
         settled += 1;
       }
     );
-    await page
-      .locator("label")
-      .filter({ has: page.locator('input[name="housing"][value="charcoal"]') })
-      .click();
+    await page.locator('button[role="radio"][value="charcoal"]').click();
     await expect(status).toHaveText(englishLabels.loading);
     const outline = page.getByTestId("product-spin-loading");
     await expect(outline).toBeVisible();
@@ -344,10 +331,7 @@ for (const width of [390, 1440]) {
       fullPage: true,
       path: testInfo.outputPath("angle90-loading.png"),
     });
-    await page
-      .locator("label")
-      .filter({ has: page.locator('input[name="housing"][value="ash-gray"]') })
-      .click();
+    await page.locator('button[role="radio"][value="ash-gray"]').click();
     await expect(status).toHaveText(englishLabels.ready);
     await expect(outline).toHaveCount(0);
     release();
@@ -405,7 +389,7 @@ for (const frame of Array.from({ length: 12 }, (_, index) => index)) {
           await route.continue();
         }
       );
-      await page.locator('label[title="PBTfans WoB"]').click();
+      await page.locator('button[role="radio"][title="PBTfans WoB"]').click();
       const loading = page.getByTestId("product-spin-loading");
       await expect(loading).toBeVisible();
       // Keycaps are below the fold on mobile. The loader intentionally pauses
@@ -460,10 +444,7 @@ for (const width of [390, 1440]) {
         await route.continue();
       }
     );
-    await page
-      .locator("label")
-      .filter({ has: page.locator('input[name="housing"][value="charcoal"]') })
-      .click();
+    await page.locator('button[role="radio"][value="charcoal"]').click();
     await spin.scrollIntoViewIfNeeded();
     await expect(spin).toHaveAttribute("data-ready-count", "11", {
       timeout: 15_000,
@@ -527,12 +508,7 @@ for (const scenario of [
         await held;
         await route.continue();
       });
-      await page
-        .locator("label")
-        .filter({
-          has: page.locator('input[name="housing"][value="charcoal"]'),
-        })
-        .click();
+      await page.locator('button[role="radio"][value="charcoal"]').click();
       await expect(page.getByTestId("product-spin-loading")).toBeVisible();
       await page.setViewportSize({ height: 900, width: scenario.to });
       await spin.scrollIntoViewIfNeeded();
@@ -605,10 +581,7 @@ test("offscreen selected render cancels pending work and resumes the same outlin
       }
     }
   });
-  await page
-    .locator("label")
-    .filter({ has: page.locator('input[name="housing"][value="charcoal"]') })
-    .click();
+  await page.locator('button[role="radio"][value="charcoal"]').click();
   await spin.scrollIntoViewIfNeeded();
   await expect(page.getByTestId("product-spin-loading")).toBeVisible();
   await expect.poll(() => started).toBeGreaterThan(0);
@@ -650,10 +623,7 @@ test("missing selected frame uses terminal partial fallback and exact-angle retr
   await page.route("**/charcoal--nicepbt-bow-retail/frame_000.webp*", (route) =>
     route.abort()
   );
-  await page
-    .locator("label")
-    .filter({ has: page.locator('input[name="housing"][value="charcoal"]') })
-    .click();
+  await page.locator('button[role="radio"][value="charcoal"]').click();
   const status = page.locator(".store-custom-preview").getByRole("status");
   await expect(status).toHaveText(englishLabels.partial, { timeout: 15_000 });
   await expect(spin.locator("canvas")).toBeVisible();
@@ -684,7 +654,7 @@ for (const width of [390, 768, 1440, 1920]) {
     await page.setViewportSize({ height: 1000, width });
     await page.goto("/en/products/maru60");
     await expect(
-      page.getByRole("heading", { level: 1, name: "MARU60" })
+      page.getByRole("heading", { level: 1, name: "MARU60 DIY KIT" })
     ).toBeVisible();
     await expect(
       page.getByTestId("product-spin").filter({ visible: true })
@@ -721,10 +691,10 @@ test("borderless detail keeps the product sticky while the page scrolls through 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en/products/maru60");
   await expect(
-    page.getByRole("heading", { level: 1, name: "MARU60" })
+    page.getByRole("heading", { level: 1, name: "MARU60 DIY KIT" })
   ).toBeVisible();
-  await expect(page.locator(".store-product-intro")).toContainText(
-    "Rule 60 V3"
+  await expect(page.locator(".store-product-heading")).toContainText(
+    "HHKB housing · integrated wrist rest"
   );
   await expect(page.getByTestId("product-spin")).toHaveAttribute(
     "data-ready-count",
@@ -745,9 +715,11 @@ test("borderless detail keeps the product sticky while the page scrolls through 
     fullPage: true,
     path: testInfo.outputPath("refined-detail-full.png"),
   });
-  await page.evaluate(() => window.scrollTo({ behavior: "instant", top: 180 }));
+  // Expand specs so the minimal sidebar exceeds stage height and exercises sticky pinning.
+  await page.locator(".store-custom-details summary").click();
+  await page.evaluate(() => window.scrollTo({ behavior: "instant", top: 240 }));
   const first = await page.locator(".store-custom-visual").boundingBox();
-  await page.evaluate(() => window.scrollTo({ behavior: "instant", top: 300 }));
+  await page.evaluate(() => window.scrollTo({ behavior: "instant", top: 360 }));
   const second = await page.locator(".store-custom-visual").boundingBox();
   expect(first?.y).toBe(24);
   expect(second?.y).toBe(24);

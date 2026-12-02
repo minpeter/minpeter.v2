@@ -46,9 +46,9 @@
   --muted-foreground: 240 5% 64.9%;
   --accent: 240 3.7% 15.9%;
   --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 72% 52%;
   --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
+  --input: 240 5% 28%;
   --ring: 240 4.9% 83.9%;
 }
 
@@ -75,23 +75,25 @@
     @apply bg-secondary text-secondary-foreground;
   }
 
-  /* Reserve the scrollbar track; older engines without scrollbar-gutter always show it. */
   html {
-    overflow-y: scroll;
     scroll-behavior: smooth;
   }
 
-  /* Suppress desktop rubber-banding; preserve touch pull-to-refresh. */
+  /* Reserve the scrollbar track and suppress rubber-banding on desktop pointer
+     devices only; touch browsers use overlay scrollbars and `overflow-y: scroll`
+     on `html` can break `position: sticky` on iOS WebKit when `scrollbar-gutter`
+     is unsupported. */
   @media (pointer: fine) {
     html {
+      overflow-y: scroll;
       overscroll-behavior: none;
     }
-  }
 
-  @supports (scrollbar-gutter: stable) {
-    html {
-      overflow-y: visible;
-      scrollbar-gutter: stable;
+    @supports (scrollbar-gutter: stable) {
+      html {
+        overflow-y: visible;
+        scrollbar-gutter: stable;
+      }
     }
   }
 

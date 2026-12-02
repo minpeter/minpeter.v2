@@ -8,7 +8,11 @@ const exclusions = ["/_next/", "/.", "/api/"];
 const publicAssetPrefixes = ["/assets/", "/fonts/"];
 const metadataImageSuffixes = ["/opengraph-image", "/twitter-image"];
 const publicAssetPaths = new Set([
+  "/e7a4b9c2d1f8403e9a5c7b2d6f1e8a34.txt",
   "/favicon.ico",
+  "/llms-full.txt",
+  "/llms.txt",
+  "/naver025f52a0ef0dd226840aebf74746b8bd.html",
   "/naver2d846b9f797451003a82b4505217b4c0.html",
   "/og-image.png",
   "/robots.txt",

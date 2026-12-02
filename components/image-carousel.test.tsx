@@ -5,21 +5,29 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ImageCarousel } from "./image-carousel";
 
-const emblaApi = vi.hoisted(() => ({
-  canScrollNext: vi.fn<() => boolean>(() => true),
-  canScrollPrev: vi.fn<() => boolean>(() => true),
-  off: vi.fn<() => void>(),
-  on: vi.fn<() => void>(),
-  scrollNext: vi.fn<() => void>(),
-  scrollPrev: vi.fn<() => void>(),
-  scrollTo: vi.fn<(index: number) => void>(),
-  selectedScrollSnap: vi.fn<() => number>(() => 0),
+const controller = vi.hoisted(() => ({
+  next: vi.fn<() => boolean>(() => true),
+  previous: vi.fn<() => boolean>(() => true),
 }));
 
-// @ts-expect-error -- the mock only implements the Embla surface used here.
-vi.mock(import("embla-carousel-react"), () => ({
-  default: () => [() => undefined, emblaApi],
-}));
+vi.mock(import("@ui-sdk/react/carousel"), async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    createCarouselController: () =>
+      new Proxy(actual.createCarouselController(), {
+        get(target, prop, receiver) {
+          if (prop === "next") {
+            return controller.next;
+          }
+          if (prop === "previous") {
+            return controller.previous;
+          }
+          return Reflect.get(target, prop, receiver);
+        },
+      }),
+  };
+});
 
 const EXTERNAL_IMAGE_URL = "https://images.example.com/gallery/photo.jpg";
 const IMAGES = [EXTERNAL_IMAGE_URL, `${EXTERNAL_IMAGE_URL}?slide=2`];
@@ -72,8 +80,8 @@ describe(ImageCarousel, () => {
 
     fireEvent.wheel(carousel, { deltaX: 48, deltaY: 2 });
 
-    expect(emblaApi.scrollNext).toHaveBeenCalledOnce();
-    expect(emblaApi.scrollPrev).not.toHaveBeenCalled();
+    expect(controller.next).toHaveBeenCalledOnce();
+    expect(controller.previous).not.toHaveBeenCalled();
   });
 
   it("moves to the previous slide with a reverse horizontal wheel gesture", () => {
@@ -82,8 +90,8 @@ describe(ImageCarousel, () => {
 
     fireEvent.wheel(carousel, { deltaX: -48, deltaY: 2 });
 
-    expect(emblaApi.scrollPrev).toHaveBeenCalledOnce();
-    expect(emblaApi.scrollNext).not.toHaveBeenCalled();
+    expect(controller.previous).toHaveBeenCalledOnce();
+    expect(controller.next).not.toHaveBeenCalled();
   });
 
   it("does not intercept ordinary vertical scrolling", () => {
@@ -99,8 +107,8 @@ describe(ImageCarousel, () => {
     fireEvent(carousel, wheelEvent);
 
     expect(wheelEvent.defaultPrevented).toBeFalsy();
-    expect(emblaApi.scrollNext).not.toHaveBeenCalled();
-    expect(emblaApi.scrollPrev).not.toHaveBeenCalled();
+    expect(controller.next).not.toHaveBeenCalled();
+    expect(controller.previous).not.toHaveBeenCalled();
   });
 
   it("uses shift plus vertical wheel as horizontal navigation", () => {
@@ -116,7 +124,7 @@ describe(ImageCarousel, () => {
     fireEvent(carousel, wheelEvent);
 
     expect(wheelEvent.defaultPrevented).toBeTruthy();
-    expect(emblaApi.scrollNext).toHaveBeenCalledOnce();
+    expect(controller.next).toHaveBeenCalledOnce();
   });
 
   it("advances only once during a single wheel gesture", () => {
@@ -126,6 +134,6 @@ describe(ImageCarousel, () => {
     fireEvent.wheel(carousel, { deltaX: 48, deltaY: 0 });
     fireEvent.wheel(carousel, { deltaX: 48, deltaY: 0 });
 
-    expect(emblaApi.scrollNext).toHaveBeenCalledOnce();
+    expect(controller.next).toHaveBeenCalledOnce();
   });
 });

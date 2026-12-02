@@ -4,7 +4,6 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { FumadocsI18nProvider } from "@/components/fumadocs-i18n-provider";
 import { ViewTransition } from "@/components/view-transition";
 import { getCachedMessages } from "@/shared/i18n/messages-cache";
 import { routing } from "@/shared/i18n/routing";
@@ -54,6 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     metadataBase: rootMetadata.metadataBase,
+    verification: rootMetadata.verification,
   };
 }
 
@@ -73,9 +73,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <RootDocument lang={locale}>
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <FumadocsI18nProvider locale={locale}>
-          <ViewTransition>{children}</ViewTransition>
-        </FumadocsI18nProvider>
+        <ViewTransition>{children}</ViewTransition>
       </NextIntlClientProvider>
     </RootDocument>
   );

@@ -1,12 +1,13 @@
 "use client";
 
+import { Input, InputClear, InputGroup } from "@ui-sdk/react/input";
 import type { SortedResult } from "fumadocs-core/search";
 import { useDocsSearch } from "fumadocs-core/search/client";
 import { fetchClient } from "fumadocs-core/search/client/fetch";
 import { Loader2, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { debounce, parseAsString, useQueryState } from "nuqs";
-import type { ChangeEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   useCallback,
   useDeferredValue,
@@ -136,18 +137,8 @@ export function BlogList({
   const hasSearchError =
     !searchQuery.isLoading && currentSearchOutcome?.kind === "error";
 
-  const handleQueryChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      const nextInputQuery = limitBlogQuery(event.target.value);
-      setInputQuery(nextInputQuery);
-    },
-    []
-  );
-  const inputRef = useRef<HTMLInputElement>(null);
-  const handleQueryClear = useCallback(() => {
-    setInputQuery("");
-    // The clear button unmounts with the query; keep focus in the field.
-    inputRef.current?.focus();
+  const handleQueryChange = useCallback((value: string) => {
+    setInputQuery(limitBlogQuery(value));
   }, []);
 
   const filteredPosts = useMemo(() => {
@@ -177,19 +168,18 @@ export function BlogList({
 
   return (
     <>
-      <div className="fieldnotes-search">
+      <InputGroup className="fieldnotes-search">
         <label className="sr-only" htmlFor="blog-search">
           {t("searchPlaceholder")}
         </label>
         <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-        <input
+        <Input
           autoComplete="off"
           className="placeholder:text-muted-foreground w-full bg-transparent px-10 py-4 text-sm focus:outline-none"
           data-testid="blog-search"
           id="blog-search"
-          onChange={handleQueryChange}
+          onValueChange={handleQueryChange}
           placeholder={t("searchPlaceholder")}
-          ref={inputRef}
           type="text"
           value={inputQuery}
         />
@@ -198,18 +188,16 @@ export function BlogList({
             {isSearching ? (
               <Loader2 className="text-muted-foreground h-4 w-4 animate-spin" />
             ) : (
-              <button
+              <InputClear
                 aria-label={t("common.clearSearch")}
                 className="tap-target text-muted-foreground hover:text-foreground focus-visible:ring-ring flex h-4 w-4 items-center justify-center rounded focus-visible:ring-2 focus-visible:outline-none"
-                onClick={handleQueryClear}
-                type="button"
               >
-                <X className="h-4 w-4" />
-              </button>
+                <X aria-hidden="true" className="h-4 w-4" />
+              </InputClear>
             )}
           </div>
         ) : null}
-      </div>
+      </InputGroup>
       {hasSearchError ? (
         <p
           className="text-muted-foreground mt-3 px-1 text-sm [overflow-wrap:anywhere] [word-break:keep-all]"

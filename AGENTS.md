@@ -32,6 +32,7 @@
 - `--font-sans` (the default under `<main>`) is the serif stack; pages opt into the UI sans via `.site-page` / `--font-body`. The poem page and parts of the post page rely on the serif default.
 - Theme follows the OS until the visitor uses the footer toggle (`shared/theme-init.ts`). `THEME_BOOTSTRAP_SCRIPT` is rendered inline in `<head>` (`app/root-document.tsx`) so the class is set before first paint. It is the only inline `<script>` authored directly in `RootDocument`; analytics integrations manage their own scripts. React logs a dev error if it has to create this inline script on the client, such as when the `[locale]` root layout remounts. Keep language switching a full document navigation and do not add cross-locale `<Link>`s.
 - Dates: one format everywhere, `formatDateLong` (`25. 09. 28.`).
+- Interactive UI primitives: built on `@ui-sdk/core` and `@ui-sdk/react` (import from component entries like `@ui-sdk/react/menu`, `@ui-sdk/react/tabs`, `@ui-sdk/react/dialog`, `@ui-sdk/react/radio`, `@ui-sdk/react/input`, `@ui-sdk/react/carousel`; declare `@layer ui-sdk;` above `@import "tailwindcss"` in `app/globals.css`). Blog MDX components live in `components/mdx/` with self-owned prose/Shiki styles in `app/styles/blog-prose.css` (no `fumadocs-ui`). Read `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` and `node_modules/@ui-sdk/react/docs/llms.txt` before building new interactive controls.
 
 ## Cache Components
 - `cacheComponents: true` and `partialPrefetching: true` in `next.config.mts` (stable top-level).

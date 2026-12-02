@@ -4,18 +4,17 @@ import {
   personalManifestToSpin,
   validatedPersonalManifest,
 } from "./maru60-personal";
+import { getDefaultStandSpin } from "./skateboard-stand";
 
-/** Message key under `products.items`. */
-type ProductKey = "rule60";
-
-/** Message key under `products.items.<key>.details`, in display order. */
-type ProductDetail =
+/** Message keys under `products.items.<key>.details`, per product. */
+type Rule60Detail =
   | "joints"
   | "license"
   | "print"
   | "reuse"
   | "size"
   | "status";
+type SkateboardStandDetail = "fit" | "pads" | "size" | "slot";
 
 /**
  * Reconstructed 3D turntable renders (not photographs): `frameCount` transparent WebP frames served from
@@ -41,33 +40,75 @@ export interface ProductSpin {
  */
 interface ProductPreview {
   image: string;
-  video: { animatedImage: string; player: string; url: string };
+  video?: { animatedImage: string; player: string; url: string };
 }
 
-export interface Product {
-  details: readonly ProductDetail[];
-  /** Where the print files live. */
-  downloadHref: string;
-  key: ProductKey;
+interface ProductStoreChannel {
+  /** Leave omitted while the Naver Smart Store listing is in preparation. */
+  href?: string;
+  /** "notify" links to the store home for pre-launch alerts; default ("buy") links to a live listing. */
+  intent?: "buy" | "notify";
+  kind: "naver-smart-store";
+}
+
+interface ProductBase {
+  /** Where the print files live (omitted for closed-source retail products). */
+  downloadHref?: string;
   name: string;
   preview?: ProductPreview;
   slug: string;
-  sourceHref: string;
+  /** Public source repository (omitted for closed-source retail products). */
+  sourceHref?: string;
   spin: ProductSpin;
+  /** External sales channel (e.g. Naver Smart Store) for commercial listings. */
+  storeChannel?: ProductStoreChannel;
   /** Expected price range in KRW before launch; shown with a "coming soon" label. */
   upcomingPrice?: { max: number; min: number };
 }
 
+export type Product =
+  | (ProductBase & {
+      customizer: "maru60";
+      details: readonly Rule60Detail[];
+      key: "rule60";
+    })
+  | (ProductBase & {
+      customizer: "skateboard-stand";
+      details: readonly SkateboardStandDetail[];
+      key: "skateboardStand";
+    });
+
+export const STORE_BRAND = {
+  alternateNames: ["피터메이드", "PETERMADE", "minpeter"],
+  legalName: "피터앤코",
+  name: "피터메이드",
+  nameEn: "PETERMADE",
+  siteUrl: "https://minpeter.com",
+  smartStoreUrl: "https://smartstore.naver.com/minpeter",
+} as const;
+
+/** Canonical retail metadata used by structured data (keep in sync with store/copy when prices change). */
+export const SKATEBOARD_STAND_OFFER = {
+  availability: "https://schema.org/InStock",
+  canonicalStoreUrl:
+    "https://smartstore.naver.com/minpeter/products/13893892432",
+  currency: "KRW",
+  listPriceKrw: 29_000,
+  priceKrw: 25_000,
+  shippingKrw: 3000,
+  sku: "PM-SKB-01",
+  weightGrams: 205,
+} as const;
+
 /** Display order on `/products`; add a product here plus `products.items.<key>` messages. */
 export const PRODUCTS: readonly Product[] = [
   {
+    customizer: "maru60",
     details: ["size", "joints", "reuse", "print", "status", "license"],
     // Historical assets stay stable; the former page slug permanently redirects to maru60.
-    // PR #1 contains the current top case and the unprinted bottom-case draft.
-    downloadHref:
-      "https://github.com/minpeter/maru60/tree/hhkb-topcase-wrist-rest/models",
+    downloadHref: "https://github.com/minpeter/maru60/tree/main/models",
     key: "rule60",
-    name: "Maru60",
+    name: "MARU60 DIY Kit",
     preview: {
       image: "/assets/products/rule60-hhkb-unibody/og.png",
       video: {
@@ -77,7 +118,7 @@ export const PRODUCTS: readonly Product[] = [
       },
     },
     slug: "maru60",
-    sourceHref: "https://github.com/minpeter/maru60/pull/1",
+    sourceHref: "https://github.com/minpeter/maru60",
     spin: validatedPersonalManifest
       ? personalManifestToSpin(validatedPersonalManifest)
       : {
@@ -88,7 +129,30 @@ export const PRODUCTS: readonly Product[] = [
           poster: rule60SpinPoster,
           width: 1024,
         },
+    // Naver Smart Store home marketing link (reduces external-traffic shopping fee to 1%)
+    // so visitors can follow ("알림받기") ahead of launch.
+    storeChannel: {
+      href: "https://mkt.shopping.naver.com/link/6b053b42f072e06bc99b55b0",
+      intent: "notify",
+      kind: "naver-smart-store",
+    },
     upcomingPrice: { max: 300_000, min: 200_000 },
+  },
+  {
+    customizer: "skateboard-stand",
+    details: ["size", "slot", "pads", "fit"],
+    key: "skateboardStand",
+    name: "Skateboard Stand",
+    preview: {
+      image: "/assets/products/skateboard-stand/og.png",
+    },
+    slug: "skateboard-stand",
+    spin: getDefaultStandSpin(),
+    // Naver Smart Store product marketing link (reduces external-traffic shopping fee to 1%).
+    storeChannel: {
+      href: "https://mkt.shopping.naver.com/link/6b0558f9d54ba872e8db5259",
+      kind: "naver-smart-store",
+    },
   },
 ];
 
