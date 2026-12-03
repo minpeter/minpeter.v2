@@ -44,7 +44,7 @@
 - Prefer no `instant = false`; interactive islands are client components under Suspense.
 - Blog list: server shell renders post list; client `BlogList` only owns search (`?q=`).
 - Content `"use cache"`: `getCachedPostsForLocale` in `shared/source.ts`, i18n messages (`shared/i18n/messages-cache.ts`), RSS/OG with `cacheLife`. **Never** put full MDX post trees in `"use cache"` (Flight stream corruption in dev).
-- Per-link prefetch (`prefetch={true}`): reserved for `home → /blog` (cached blog index) and small, fixed-count links to statically prerendered routes (`ensureStatic = "navigation"`): home recent posts (3), post prev/next (2), and products grid cards (2). Default links already warm the App Shell under Partial Prefetching — do not spray `prefetch={true}` on unbounded lists like `/blog`.
+- Per-link prefetch (`prefetch={true}`): reserved for `home → /blog` (cached blog index) and small, fixed-count links to statically prerendered routes (`ensureStatic = "navigation"`): home recent posts (3), post prev/next (2), and products grid (small, fixed catalog). Default links already warm the App Shell under Partial Prefetching — do not spray `prefetch={true}` on unbounded lists like `/blog`.
 - OG routes use `"use cache"` + `cacheLife("days")` instead of `revalidate`/`dynamic`.
 
 ## Instant soft-nav e2e (`@next/playwright`)
