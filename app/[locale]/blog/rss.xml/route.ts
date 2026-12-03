@@ -25,7 +25,7 @@ async function generateRssFeed(locale: Locale): Promise<string> {
   const posts = getLocalizedPosts(locale);
 
   const sortedPosts = posts
-    .filter((post) => !post.data.draft)
+    .filter((post) => !(post.data.draft || post.data.hidden))
     .toSorted(
       (a, b) => b.data.published.getTime() - a.data.published.getTime()
     );

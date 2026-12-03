@@ -21,6 +21,7 @@ type BlogFrontmatter = PageData & {
   drafted?: Date;
   lastModified?: Date;
   external_url?: string;
+  hidden: boolean;
   lang: string[];
   machine_translated: boolean;
   tags?: string[];
@@ -93,6 +94,7 @@ export interface postMetadataType {
   draft: boolean;
   drafted?: Date;
   external_url?: string;
+  hidden?: boolean;
   lang: string[];
   published: Date;
   title: string;
@@ -105,6 +107,7 @@ function getPostMetadata(post: NonNullable<blogType>): postMetadataType {
     draft: post.data.draft,
     drafted: post.data.drafted,
     external_url: post.data.external_url,
+    hidden: post.data.hidden,
     lang: post.data.lang.length ? post.data.lang : [routing.defaultLocale],
     published: post.data.published,
     title: post.data.title ?? "",
@@ -128,8 +131,8 @@ export async function getCachedPostsForLocale(
   "use cache";
   cacheLife("days");
 
-  const posts = getPostsMetadata(blog.getPages(locale)).filter((post) =>
-    post.lang.includes(locale)
+  const posts = getPostsMetadata(blog.getPages(locale)).filter(
+    (post) => !post.hidden && post.lang.includes(locale)
   );
   // `"use cache"` requires async; source tree reads are sync.
   return await Promise.resolve(posts);

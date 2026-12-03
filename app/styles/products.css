@@ -252,6 +252,11 @@ body:has(
     font-size: 0.875rem;
     line-height: 1.7;
     color: hsl(var(--foreground) / 0.75);
+    overflow-wrap: break-word;
+  }
+
+  .store-prose:lang(ko) {
+    word-break: keep-all;
   }
 
   .store-details {
@@ -862,13 +867,18 @@ body:has(
   }
 
   .store-aeo-link {
-    color: hsl(var(--foreground));
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    color: hsl(var(--foreground) / 0.78);
+    text-transform: none;
+    text-decoration: none;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.5);
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
   }
 
   .store-aeo-link:hover {
-    color: hsl(var(--foreground) / 0.75);
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--foreground) / 0.85);
   }
 
   .store-aeo-link:focus-visible {

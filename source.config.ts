@@ -28,6 +28,7 @@ export const { docs, meta } = defineDocs({
           return parseFrontmatterDate(value, context);
         }),
       external_url: z.url({ protocol: /^https?$/u }).optional(),
+      hidden: z.boolean().optional().default(false),
       lang: z
         .array(z.enum(routing.locales))
         .optional()

@@ -1,6 +1,7 @@
 interface PostNavItem {
   data: {
     external_url?: string;
+    hidden?: boolean;
     published: Date;
   };
   slugs: string[];
@@ -11,7 +12,7 @@ export function getAdjacentPosts<T extends PostNavItem>(
   currentPostPath: string
 ): { nextPost: T | null; previousPost: T | null } {
   const sortedPosts = posts
-    .filter((item) => !item.data.external_url)
+    .filter((item) => !(item.data.external_url || item.data.hidden))
     .toSorted(
       (a, b) => b.data.published.getTime() - a.data.published.getTime()
     );
