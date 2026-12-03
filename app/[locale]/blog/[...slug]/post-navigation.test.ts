@@ -69,6 +69,10 @@ describe(getAdjacentPosts, () => {
       nextPost: withHidden[0],
       previousPost: null,
     });
+    expect(getAdjacentPosts(withHidden, "oldest")).toStrictEqual({
+      nextPost: null,
+      previousPost: withHidden[2],
+    });
     expect(getAdjacentPosts(withHidden, "aeo-guide")).toStrictEqual({
       nextPost: null,
       previousPost: null,
