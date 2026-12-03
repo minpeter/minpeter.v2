@@ -18,7 +18,17 @@ type Search = (
   options: SearchOptions
 ) => Promise<SortedResult[]>;
 
-const searchApi = createFromSource(blog);
+const searchSource: typeof blog =
+  typeof blog.getPages === "function"
+    ? Object.assign(Object.create(blog) as typeof blog, {
+        getPages: ((language?: string) =>
+          blog
+            .getPages(language)
+            .filter((page) => !page.data.hidden)) as typeof blog.getPages,
+      })
+    : blog;
+
+const searchApi = createFromSource(searchSource);
 
 function getSearchLimit(url: URL): number {
   const requestedLimit = Number(url.searchParams.get("limit"));

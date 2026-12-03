@@ -5,13 +5,14 @@ import { getAdjacentPosts } from "./post-navigation";
 function makePost(
   slug: string,
   published: string,
-  external_url?: string
+  external_url?: string,
+  hidden?: boolean
 ): {
-  data: { external_url?: string; published: Date };
+  data: { external_url?: string; hidden?: boolean; published: Date };
   slugs: string[];
 } {
   return {
-    data: { external_url, published: new Date(published) },
+    data: { external_url, hidden, published: new Date(published) },
     slugs: [slug],
   };
 }
@@ -55,6 +56,23 @@ describe(getAdjacentPosts, () => {
 
     expect(previousPost).toBeNull();
     expect(nextPost?.slugs).toStrictEqual(["oldest"]);
+  });
+
+  it("excludes hidden posts from navigation", () => {
+    const withHidden = [
+      makePost("oldest", "2023-01-01"),
+      makePost("aeo-guide", "2024-06-01", undefined, true),
+      makePost("newest", "2025-01-01"),
+    ];
+
+    expect(getAdjacentPosts(withHidden, "newest")).toStrictEqual({
+      nextPost: withHidden[0],
+      previousPost: null,
+    });
+    expect(getAdjacentPosts(withHidden, "aeo-guide")).toStrictEqual({
+      nextPost: null,
+      previousPost: null,
+    });
   });
 
   it("returns nulls when the current post is not in the list", () => {
