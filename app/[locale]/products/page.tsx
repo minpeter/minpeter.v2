@@ -9,9 +9,14 @@ import { getCachedMessages } from "@/shared/i18n/messages-cache";
 import { Link } from "@/shared/i18n/navigation";
 import {
   buildProductsCatalogJsonLd,
+  getBrandFaqs,
   getCatalogKeywords,
 } from "@/shared/product-schema";
-import { PRODUCTS, STORE_BRAND } from "@/shared/products";
+import {
+  buildTrackedSmartStoreUrl,
+  PRODUCTS,
+  STORE_BRAND,
+} from "@/shared/products";
 import {
   createMetadata,
   createSectionImage,
@@ -43,8 +48,10 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
   const firstSpin = PRODUCTS[0]?.spin;
   const firstFrame = firstSpin?.frameSources?.[firstSpin.defaultFrame];
 
+  const brandFaqs = getBrandFaqs(locale);
   const catalogJsonLd = buildProductsCatalogJsonLd({
     description: t("products.description"),
+    faqs: brandFaqs,
     homeLabel: "minpeter",
     items: PRODUCTS.map((product) => ({
       description: t(`products.items.${product.key}.description`),
@@ -97,8 +104,11 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
           <p className="store-label">
             <a
               className="store-aeo-link"
-              href={STORE_BRAND.smartStoreUrl}
-              rel="noreferrer"
+              href={buildTrackedSmartStoreUrl(
+                STORE_BRAND.smartStoreUrl,
+                "catalog-store-link"
+              )}
+              rel="noopener"
               target="_blank"
             >
               {t("products.catalogStoreLink")}
@@ -126,6 +136,17 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
             </div>
           ))}
         </dl>
+        <div className="store-aeo-faq">
+          <h2 className="store-label">{t("products.faqLabel")}</h2>
+          <div className="store-aeo-faq-list">
+            {brandFaqs.map((faq) => (
+              <details className="store-aeo-faq-item" key={faq.question}>
+                <summary className="store-prose">{faq.question}</summary>
+                <p className="store-prose">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );

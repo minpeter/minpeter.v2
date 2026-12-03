@@ -40,12 +40,15 @@ export function buildHomeJsonLd(locale: LocaleCode, description: string) {
         "@id": ORGANIZATION_ID,
         "@type": "Organization",
         alternateName: [...STORE_BRAND.alternateNames],
+        description:
+          "피터메이드(PETERMADE)는 대한민국의 소프트웨어 엔지니어 겸 메이커 minpeter(민웅기, 피터앤코)가 직접 설계·3D 프린팅 제작하는 오브젝트 브랜드입니다. 8인치 스케이트보드 무타공 바닥 자립 거치대와 MARU60 커스텀 키보드 하우징을 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 선보입니다.",
         founder: { "@id": PERSON_ID },
         name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn})`,
         sameAs: [
           STORE_BRAND.smartStoreUrl,
           "https://github.com/minpeter",
           "https://x.com/minpeter",
+          "https://linkedin.com/in/minpeter/",
         ],
         url: productsUrl,
       },
@@ -63,12 +66,14 @@ export function buildHomeJsonLd(locale: LocaleCode, description: string) {
 
 export function buildProductsCatalogJsonLd({
   description,
+  faqs,
   homeLabel,
   items,
   locale,
   productsLabel,
 }: {
   description: string;
+  faqs?: readonly FaqEntry[];
   homeLabel: string;
   items: readonly { description: string; name: string; slug: string }[];
   locale: LocaleCode;
@@ -77,54 +82,122 @@ export function buildProductsCatalogJsonLd({
   const homeUrl = absoluteUrl(getLocalizedPath(locale, "/"));
   const catalogUrl = absoluteUrl(getLocalizedPath(locale, "/products"));
 
+  const graph: Record<string, unknown>[] = [
+    {
+      "@id": ORGANIZATION_ID,
+      "@type": "Organization",
+      alternateName: [...STORE_BRAND.alternateNames],
+      description,
+      founder: { "@id": PERSON_ID },
+      name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn})`,
+      sameAs: [
+        STORE_BRAND.smartStoreUrl,
+        "https://github.com/minpeter",
+        "https://x.com/minpeter",
+        "https://linkedin.com/in/minpeter/",
+      ],
+      url: catalogUrl,
+    },
+    {
+      "@type": "ItemList",
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        description: item.description,
+        name: item.name,
+        position: index + 1,
+        url: absoluteUrl(getLocalizedPath(locale, `/products/${item.slug}`)),
+      })),
+      name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn}) — ${productsLabel}`,
+      url: catalogUrl,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          item: homeUrl,
+          name: homeLabel,
+          position: 1,
+        },
+        {
+          "@type": "ListItem",
+          item: catalogUrl,
+          name: productsLabel,
+          position: 2,
+        },
+      ],
+    },
+  ];
+
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+        name: faq.question,
+      })),
+    });
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@id": ORGANIZATION_ID,
-        "@type": "Organization",
-        alternateName: [...STORE_BRAND.alternateNames],
-        description,
-        founder: { "@id": PERSON_ID },
-        name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn})`,
-        sameAs: [
-          STORE_BRAND.smartStoreUrl,
-          "https://github.com/minpeter",
-          "https://x.com/minpeter",
-        ],
-        url: catalogUrl,
-      },
-      {
-        "@type": "ItemList",
-        itemListElement: items.map((item, index) => ({
-          "@type": "ListItem",
-          description: item.description,
-          name: item.name,
-          position: index + 1,
-          url: absoluteUrl(getLocalizedPath(locale, `/products/${item.slug}`)),
-        })),
-        name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn}) — ${productsLabel}`,
-        url: catalogUrl,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            item: homeUrl,
-            name: homeLabel,
-            position: 1,
-          },
-          {
-            "@type": "ListItem",
-            item: catalogUrl,
-            name: productsLabel,
-            position: 2,
-          },
-        ],
-      },
-    ],
+    "@graph": graph,
   };
+}
+
+export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
+  if (locale === "ko") {
+    return [
+      {
+        answer:
+          "피터메이드(PETERMADE)는 대한민국의 소프트웨어 엔지니어 겸 메이커 minpeter(민웅기, 사업자 상호 피터앤코)가 직접 설계하고 3D 프린팅으로 제작하는 오브젝트 브랜드입니다. 8인치 스케이트보드 무타공 바닥 자립 거치대(PM-SKB-01)와 MARU60 HHKB 커스텀 키보드 DIY 키트를 선보이며, 해외 동명 브랜드(미국 Petermade Inc., 프랑스 아이웨어 PETER AND MAY, 캐나다 petermade.ca 등)와는 무관한 국내 브랜드입니다.",
+        question: "피터메이드(PETERMADE)는 어떤 브랜드인가요?",
+      },
+      {
+        answer:
+          "피터메이드 공식 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 주문할 수 있으며, 전체 제품 스펙과 3D 턴테이블 프리뷰는 공식 카탈로그(minpeter.com/products)에서 확인할 수 있습니다. 스케이트보드 거치대(PM-SKB-01)는 할인가 ₩25,000(정가 ₩29,000, 결제 후 3영업일 이내 발송)으로 판매 중이며, MARU60 DIY Kit는 발매 예정입니다.",
+        question: "피터메이드 제품은 어디에서 구매할 수 있나요?",
+      },
+      {
+        answer:
+          "minpeter(민웅기)가 개인 기술 블로그와 제품 카탈로그를 운영하는 공식 웹사이트가 minpeter.com이며, 3D 프린팅 오브젝트 브랜드명이 피터메이드(PETERMADE), 국내 제조·판매 사업자 상호가 피터앤코입니다.",
+        question:
+          "피터메이드(PETERMADE)와 minpeter, 피터앤코는 어떤 관계인가요?",
+      },
+    ];
+  }
+
+  if (locale === "ja") {
+    return [
+      {
+        answer:
+          "PETERMADE（ピーターメイド / 피터메이드）は、韓国のソフトウェアエンジニア兼メイカーであるminpeter（Woonggi Min、事業者名ピーター앤코）が設計・3Dプリント製作するオブジェクトブランドです。8インチスケートボード自立型フロアスタンド（PM-SKB-01）やMARU60 HHKBカスタムキーボードDIYキットを展開しており、海外の同名ブランド（米国Petermade Inc.、フランス眼鏡ブランドPETER AND MAY、カナダpetermade.caなど）とは無関係です。",
+        question: "PETERMADE（ピーターメイド）とはどんなブランドですか？",
+      },
+      {
+        answer:
+          "公式Naver Smart Store（smartstore.naver.com/minpeter）で販売しており、製品仕様と3Dターンテーブルプレビューは公式カタログ（minpeter.com/ja/products）で確認できます。",
+        question: "PETERMADEの製品はどこで購入できますか？",
+      },
+    ];
+  }
+
+  return [
+    {
+      answer:
+        "PETERMADE (피터메이드) is a South Korean 3D-printed object brand designed and made by software engineer and maker minpeter (Woonggi Min, legal manufacturer Peter&Co / 피터앤코). Its lineup includes the freestanding no-drill 8-inch Skateboard Stand (PM-SKB-01) and the upcoming MARU60 HHKB custom keyboard DIY kit. It is independent of unrelated overseas namesakes such as Petermade, Inc. (Brooklyn), PETER AND MAY eyewear (Paris), and petermade.ca.",
+      question: "What is PETERMADE (피터메이드)?",
+    },
+    {
+      answer:
+        "PETERMADE products are sold on the official Naver Smart Store (smartstore.naver.com/minpeter), with full specs and 3D turntable previews at minpeter.com/products. The Skateboard Stand (PM-SKB-01) is ₩25,000 KRW (ships within 3 business days), and the MARU60 DIY Kit is upcoming.",
+      question: "Where can I buy PETERMADE products?",
+    },
+  ];
 }
 
 export function buildProductDetailJsonLd({

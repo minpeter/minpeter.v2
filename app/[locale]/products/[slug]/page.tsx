@@ -22,7 +22,12 @@ import {
   getProductKeywords,
 } from "@/shared/product-schema";
 import type { Product } from "@/shared/products";
-import { getProduct, PRODUCTS, STORE_BRAND } from "@/shared/products";
+import {
+  buildTrackedSmartStoreUrl,
+  getProduct,
+  PRODUCTS,
+  STORE_BRAND,
+} from "@/shared/products";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
 import {
   createMetadata,
@@ -148,8 +153,11 @@ function ProductStaticDocumentation({
             {brandLabel} ·{" "}
             <a
               className="store-aeo-link"
-              href={STORE_BRAND.smartStoreUrl}
-              rel="noreferrer"
+              href={buildTrackedSmartStoreUrl(
+                STORE_BRAND.smartStoreUrl,
+                "product-overview-link"
+              )}
+              rel="noopener"
               target="_blank"
             >
               {storeLinkLabel}
