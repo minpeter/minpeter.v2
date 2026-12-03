@@ -86,6 +86,14 @@ jobs:
           cache: true
           require-lockfile: true
 
+      - name: Cache Next.js build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache/turbopack
+          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'components/**', 'shared/**', 'content/**', 'public/**', 'types/**', 'proxy.ts', 'instrumentation.ts', 'instrumentation-client.ts', 'next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Build production site
         run: pnpm build
 
@@ -128,6 +136,14 @@ jobs:
           runtime: node@26
           cache: true
           require-lockfile: true
+
+      - name: Cache Next.js E2E build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache/turbopack
+          key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'components/**', 'shared/**', 'content/**', 'public/**', 'types/**', 'proxy.ts', 'instrumentation.ts', 'instrumentation-client.ts', 'next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Install browsers and system dependencies
         run: pnpm exec playwright install --with-deps chromium chrome

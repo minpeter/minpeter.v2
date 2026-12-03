@@ -38,6 +38,7 @@ export async function RecentPosts() {
             <PostRow
               draftLabel={t("draft")}
               post={post}
+              prefetch
               showDescription
               testId="home-post-link"
             />

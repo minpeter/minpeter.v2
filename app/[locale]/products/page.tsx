@@ -71,6 +71,7 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
             data-testid={`product-link-${product.slug}`}
             href={`/products/${product.slug}`}
             key={product.slug}
+            prefetch
           >
             {/* Hovering scrubs the turntable; the link itself carries the name. */}
             <ProductSpin

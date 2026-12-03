@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { ViewTransition } from "@/components/view-transition";
@@ -17,11 +18,14 @@ const transitionName = (part: "date" | "title", url: string) =>
 export function PostRow({
   draftLabel,
   post,
+  prefetch,
   showDescription = false,
   testId = "blog-post-link",
 }: {
   draftLabel: string;
   post: postMetadataType;
+  /** Optional per-link prefetch override (keep default on long lists). */
+  prefetch?: ComponentProps<typeof Link>["prefetch"];
   /** Adds the post's one-line summary; meant for short lists. */
   showDescription?: boolean;
   /** The blog index owns the default id; other lists name their own rows. */
@@ -72,7 +76,12 @@ export function PostRow({
   }
 
   return (
-    <Link className="post-row" data-testid={testId} href={post.url as Route}>
+    <Link
+      className="post-row"
+      data-testid={testId}
+      href={post.url as Route}
+      prefetch={prefetch}
+    >
       <span className="post-row-text">
         <ViewTransition name={transitionName("title", post.url)}>
           {title}
