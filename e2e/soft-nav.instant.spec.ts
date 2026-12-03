@@ -48,3 +48,29 @@ test.describe("instant soft-nav: show → tech-stack-ball", () => {
     });
   });
 });
+
+test.describe("instant soft-nav: home → recent post", () => {
+  it("recent post content commits under instant()", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.locator('a[data-testid="home-post-link"]').first();
+    await expect(trigger).toBeVisible({ timeout: 20_000 });
+
+    await instant(page, async () => {
+      await trigger.click();
+      await expect(page.getByTestId("blog-post-content")).toBeVisible();
+    });
+  });
+});
+
+test.describe("instant soft-nav: products → detail", () => {
+  it("product detail commits under instant()", async ({ page }) => {
+    await page.goto("/products");
+    const trigger = page.getByTestId("product-link-maru60");
+    await expect(trigger).toBeVisible({ timeout: 20_000 });
+
+    await instant(page, async () => {
+      await trigger.click();
+      await expect(page.getByTestId("product-detail")).toBeVisible();
+    });
+  });
+});

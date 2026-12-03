@@ -77,6 +77,7 @@ export function PostFooter({
           <NavLink
             className="text-primary hover:bg-secondary focus-visible:ring-ring max-w-[45%] truncate rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-3"
             href={previousPost.url as Route}
+            prefetch
             transitionTypes={["slide-back"]}
           >
             ← {previousPost.data.title}
@@ -89,6 +90,7 @@ export function PostFooter({
           <NavLink
             className="text-primary hover:bg-secondary focus-visible:ring-ring max-w-[45%] truncate rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-3"
             href={nextPost.url as Route}
+            prefetch
             transitionTypes={["slide-forward"]}
           >
             {nextPost.data.title} →

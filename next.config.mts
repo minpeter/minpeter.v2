@@ -78,14 +78,6 @@ const nextConfig: NextConfig = {
   ],
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        hostname: "user-images.githubusercontent.com",
-        pathname: "/**/*",
-        port: "",
-        protocol: "https",
-      },
-    ],
   },
   logging: {
     browserToTerminal: "error",
