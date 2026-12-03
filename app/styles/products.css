@@ -252,8 +252,11 @@ body:has(
     font-size: 0.875rem;
     line-height: 1.7;
     color: hsl(var(--foreground) / 0.75);
-    word-break: keep-all;
     overflow-wrap: break-word;
+  }
+
+  .store-prose:lang(ko) {
+    word-break: keep-all;
   }
 
   .store-details {
