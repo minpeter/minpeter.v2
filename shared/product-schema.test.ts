@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import { matchAiReferrerEngine } from "@/components/ai-referral-tracker";
+import {
+  detectAiTrafficSource,
+  matchAiReferrerEngine,
+  matchAiUtmSource,
+} from "@/components/ai-referral-tracker";
 import {
   buildBlogPostJsonLd,
   buildHomeJsonLd,
   buildProductDetailJsonLd,
   buildProductsCatalogJsonLd,
+  getBrandFaqs,
   getCatalogKeywords,
   getProductKeywords,
 } from "./product-schema";
 import { getProduct, STORE_BRAND } from "./products";
+import { buildTrackedSmartStoreUrl } from "./smartstore-url";
 
 describe("PETERMADE product JSON-LD & AEO metadata", () => {
   it("bridges minpeter and PETERMADE (피터메이드) with Smart Store sameAs on home and catalog", () => {
@@ -26,6 +32,7 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
 
     const catalog = buildProductsCatalogJsonLd({
       description: "desc",
+      faqs: getBrandFaqs("ko"),
       homeLabel: "minpeter",
       items: [
         {
@@ -41,6 +48,7 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
       expect.arrayContaining([
         expect.objectContaining({ "@type": "ItemList" }),
         expect.objectContaining({ "@type": "BreadcrumbList" }),
+        expect.objectContaining({ "@type": "FAQPage" }),
       ])
     );
   });
@@ -192,5 +200,57 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
     );
     expect(matchAiReferrerEngine("https://google.com/")).toBeNull();
     expect(matchAiReferrerEngine("not a url")).toBeNull();
+  });
+
+  it("falls back to utm_source when AI engines strip document.referrer", () => {
+    expect(matchAiUtmSource("?utm_source=chatgpt.com")).toBe("chatgpt");
+    expect(matchAiUtmSource("?utm_source=perplexity")).toBe("perplexity");
+    expect(matchAiUtmSource("?utm_source=claude.ai&foo=1")).toBe("claude");
+    expect(matchAiUtmSource("?utm_source=gemini")).toBe("gemini");
+    expect(matchAiUtmSource("?utm_source=partner.openai")).toBeNull();
+    expect(matchAiUtmSource("?utm_source=sub.chatgpt.com")).toBe("chatgpt");
+    expect(matchAiUtmSource("?utm_source=google")).toBeNull();
+
+    expect(
+      detectAiTrafficSource({
+        referrer: "",
+        search: "?utm_source=chatgpt.com",
+      })
+    ).toEqual({
+      engine: "chatgpt",
+      signal: "chatgpt.com",
+      source: "utm_source",
+    });
+
+    expect(
+      detectAiTrafficSource({
+        referrer: "https://www.perplexity.ai/search/abc",
+        search: "?utm_source=chatgpt.com",
+      })
+    ).toEqual({
+      engine: "perplexity",
+      signal: "https://www.perplexity.ai/search/abc",
+      source: "referrer",
+    });
+  });
+
+  it("appends Naver Smart Store NT tracking params without mutating canonical URLs", () => {
+    const tracked = buildTrackedSmartStoreUrl(
+      "https://mkt.shopping.naver.com/link/6b0558f9d54ba872e8db5259",
+      "skateboard-stand-buy"
+    );
+    const parsed = new URL(tracked);
+    expect(parsed.origin + parsed.pathname).toBe(
+      "https://mkt.shopping.naver.com/link/6b0558f9d54ba872e8db5259"
+    );
+    expect(parsed.searchParams.get("nt_source")).toBe("minpeter.com");
+    expect(parsed.searchParams.get("nt_medium")).toBe("website");
+    expect(parsed.searchParams.get("nt_detail")).toBe("skateboard-stand-buy");
+
+    const preserved = buildTrackedSmartStoreUrl(
+      "https://smartstore.naver.com/minpeter?nt_source=custom",
+      "catalog-store-link"
+    );
+    expect(new URL(preserved).searchParams.get("nt_source")).toBe("custom");
   });
 });

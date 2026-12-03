@@ -24,6 +24,7 @@ import {
 import type { Product } from "@/shared/products";
 import { getProduct, PRODUCTS, STORE_BRAND } from "@/shared/products";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
+import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
 import {
   createMetadata,
   createNotFoundMetadata,
@@ -148,8 +149,11 @@ function ProductStaticDocumentation({
             {brandLabel} ·{" "}
             <a
               className="store-aeo-link"
-              href={STORE_BRAND.smartStoreUrl}
-              rel="noreferrer"
+              href={buildTrackedSmartStoreUrl(
+                STORE_BRAND.smartStoreUrl,
+                "product-overview-link"
+              )}
+              rel="noopener"
               target="_blank"
             >
               {storeLinkLabel}

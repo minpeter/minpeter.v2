@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { useCallback } from "react";
 
+import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
+
 interface GtagWindow extends Window {
   gtag?: (
     command: "event",
@@ -24,12 +26,17 @@ export function StoreCtaLink({
   intent,
   productSlug,
 }: StoreCtaLinkProps) {
+  const trackedHref = buildTrackedSmartStoreUrl(
+    href,
+    `${productSlug}-${intent}`
+  );
+
   const handleClick = useCallback(() => {
     const win = window as GtagWindow;
     const params = {
       brand: "petermade",
       intent,
-      link_url: href,
+      link_url: trackedHref,
       product_slug: productSlug,
     };
     if (typeof win.gtag === "function") {
@@ -38,7 +45,7 @@ export function StoreCtaLink({
     }
     win.dataLayer = win.dataLayer ?? [];
     win.dataLayer.push(["event", "smartstore_cta_click", params]);
-  }, [href, intent, productSlug]);
+  }, [intent, productSlug, trackedHref]);
 
   return (
     <a
@@ -46,9 +53,9 @@ export function StoreCtaLink({
       data-primary
       data-store-cta
       data-testid="product-store-cta"
-      href={href}
+      href={trackedHref}
       onClick={handleClick}
-      rel="noreferrer"
+      rel="noopener"
       target="_blank"
     >
       {children}
