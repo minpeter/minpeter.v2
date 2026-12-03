@@ -80,7 +80,8 @@ export function matchAiUtmSource(search: string): string | null {
     for (const candidate of AI_UTM_SOURCES) {
       if (
         normalized === candidate.token ||
-        normalized.endsWith(`.${candidate.token}`)
+        (candidate.token.includes(".") &&
+          normalized.endsWith(`.${candidate.token}`))
       ) {
         return candidate.engine;
       }
@@ -142,7 +143,7 @@ export function AiReferralTracker() {
 
     const resolved = attribution;
     const landingPath = window.location.pathname;
-    const referrerUrl = document.referrer || `utm_source=${resolved.signal}`;
+    const referrerUrl = document.referrer;
     let attempts = 0;
     let timerId: number | undefined;
 
@@ -155,6 +156,9 @@ export function AiReferralTracker() {
             attribution_source: resolved.source,
             landing_path: landingPath,
             referrer_url: referrerUrl,
+            ...(resolved.source === "utm_source"
+              ? { utm_source: resolved.signal }
+              : {}),
           });
           sessionStorage.setItem(SESSION_KEY, "1");
         } catch {

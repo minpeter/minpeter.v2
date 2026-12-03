@@ -16,6 +16,16 @@ export interface FaqEntry {
 const absoluteUrl = (path: string) =>
   new URL(path, CANONICAL_ORIGIN).toString();
 
+const getBrandDescription = (locale: LocaleCode): string => {
+  if (locale === "ko") {
+    return "피터메이드(PETERMADE)는 대한민국의 소프트웨어 엔지니어 겸 메이커 minpeter(민웅기, 피터앤코)가 직접 설계·3D 프린팅 제작하는 오브젝트 브랜드입니다. 8인치 스케이트보드 무타공 바닥 자립 거치대와 MARU60 커스텀 키보드 하우징을 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 선보입니다.";
+  }
+  if (locale === "ja") {
+    return "PETERMADE（ピーターメイド / 피터메이드）は、韓国のソフトウェアエンジニア兼メイカー minpeter（Woonggi Min・ピーター앤코）が設計・3Dプリント製作するオブジェクトブランドです。8インチスケートボード自立型フロアスタンドやMARU60カスタムキーボードハウジングをNaver Smart Store（smartstore.naver.com/minpeter）で展開しています。";
+  }
+  return "PETERMADE (피터메이드) is a South Korean 3D-printed object brand designed and made by software engineer and maker minpeter (Woonggi Min, Peter&Co), offering the freestanding 8-inch Skateboard Stand and upcoming MARU60 custom keyboard housing on Naver Smart Store (smartstore.naver.com/minpeter).";
+};
+
 export function buildHomeJsonLd(locale: LocaleCode, description: string) {
   const homeUrl = absoluteUrl(getLocalizedPath(locale, "/"));
   const productsUrl = absoluteUrl(getLocalizedPath(locale, "/products"));
@@ -40,15 +50,13 @@ export function buildHomeJsonLd(locale: LocaleCode, description: string) {
         "@id": ORGANIZATION_ID,
         "@type": "Organization",
         alternateName: [...STORE_BRAND.alternateNames],
-        description:
-          "피터메이드(PETERMADE)는 대한민국의 소프트웨어 엔지니어 겸 메이커 minpeter(민웅기, 피터앤코)가 직접 설계·3D 프린팅 제작하는 오브젝트 브랜드입니다. 8인치 스케이트보드 무타공 바닥 자립 거치대와 MARU60 커스텀 키보드 하우징을 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 선보입니다.",
+        description: getBrandDescription(locale),
         founder: { "@id": PERSON_ID },
         name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn})`,
         sameAs: [
           STORE_BRAND.smartStoreUrl,
           "https://github.com/minpeter",
           "https://x.com/minpeter",
-          "https://linkedin.com/in/minpeter/",
         ],
         url: productsUrl,
       },
@@ -94,7 +102,6 @@ export function buildProductsCatalogJsonLd({
         STORE_BRAND.smartStoreUrl,
         "https://github.com/minpeter",
         "https://x.com/minpeter",
-        "https://linkedin.com/in/minpeter/",
       ],
       url: catalogUrl,
     },
@@ -150,6 +157,9 @@ export function buildProductsCatalogJsonLd({
 }
 
 export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
+  const standPrice = `₩${SKATEBOARD_STAND_OFFER.priceKrw.toLocaleString("en-US")}`;
+  const standListPrice = `₩${SKATEBOARD_STAND_OFFER.listPriceKrw.toLocaleString("en-US")}`;
+
   if (locale === "ko") {
     return [
       {
@@ -158,8 +168,7 @@ export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
         question: "피터메이드(PETERMADE)는 어떤 브랜드인가요?",
       },
       {
-        answer:
-          "피터메이드 공식 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 주문할 수 있으며, 전체 제품 스펙과 3D 턴테이블 프리뷰는 공식 카탈로그(minpeter.com/products)에서 확인할 수 있습니다. 스케이트보드 거치대(PM-SKB-01)는 할인가 ₩25,000(정가 ₩29,000, 결제 후 3영업일 이내 발송)으로 판매 중이며, MARU60 DIY Kit는 발매 예정입니다.",
+        answer: `피터메이드 공식 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 주문할 수 있으며, 전체 제품 스펙과 3D 턴테이블 프리뷰는 공식 카탈로그(minpeter.com/products)에서 확인할 수 있습니다. 스케이트보드 거치대(${SKATEBOARD_STAND_OFFER.sku})는 할인가 ${standPrice}(정가 ${standListPrice}, 결제 후 3영업일 이내 발송)으로 판매 중이며, MARU60 DIY Kit는 발매 예정입니다.`,
         question: "피터메이드 제품은 어디에서 구매할 수 있나요?",
       },
       {
@@ -193,8 +202,7 @@ export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
       question: "What is PETERMADE (피터메이드)?",
     },
     {
-      answer:
-        "PETERMADE products are sold on the official Naver Smart Store (smartstore.naver.com/minpeter), with full specs and 3D turntable previews at minpeter.com/products. The Skateboard Stand (PM-SKB-01) is ₩25,000 KRW (ships within 3 business days), and the MARU60 DIY Kit is upcoming.",
+      answer: `PETERMADE products are sold on the official Naver Smart Store (smartstore.naver.com/minpeter), with full specs and 3D turntable previews at minpeter.com/products. The Skateboard Stand (${SKATEBOARD_STAND_OFFER.sku}) is ${standPrice} KRW (ships within 3 business days), and the MARU60 DIY Kit is upcoming.`,
       question: "Where can I buy PETERMADE products?",
     },
   ];

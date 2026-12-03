@@ -22,13 +22,9 @@ import {
   getProductKeywords,
 } from "@/shared/product-schema";
 import type { Product } from "@/shared/products";
-import {
-  buildTrackedSmartStoreUrl,
-  getProduct,
-  PRODUCTS,
-  STORE_BRAND,
-} from "@/shared/products";
+import { getProduct, PRODUCTS, STORE_BRAND } from "@/shared/products";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
+import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
 import {
   createMetadata,
   createNotFoundMetadata,

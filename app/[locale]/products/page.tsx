@@ -12,11 +12,8 @@ import {
   getBrandFaqs,
   getCatalogKeywords,
 } from "@/shared/product-schema";
-import {
-  buildTrackedSmartStoreUrl,
-  PRODUCTS,
-  STORE_BRAND,
-} from "@/shared/products";
+import { PRODUCTS, STORE_BRAND } from "@/shared/products";
+import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
 import {
   createMetadata,
   createSectionImage,

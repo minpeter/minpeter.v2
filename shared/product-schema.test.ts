@@ -14,7 +14,8 @@ import {
   getCatalogKeywords,
   getProductKeywords,
 } from "./product-schema";
-import { buildTrackedSmartStoreUrl, getProduct, STORE_BRAND } from "./products";
+import { getProduct, STORE_BRAND } from "./products";
+import { buildTrackedSmartStoreUrl } from "./smartstore-url";
 
 describe("PETERMADE product JSON-LD & AEO metadata", () => {
   it("bridges minpeter and PETERMADE (피터메이드) with Smart Store sameAs on home and catalog", () => {
@@ -206,6 +207,8 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
     expect(matchAiUtmSource("?utm_source=perplexity")).toBe("perplexity");
     expect(matchAiUtmSource("?utm_source=claude.ai&foo=1")).toBe("claude");
     expect(matchAiUtmSource("?utm_source=gemini")).toBe("gemini");
+    expect(matchAiUtmSource("?utm_source=partner.openai")).toBeNull();
+    expect(matchAiUtmSource("?utm_source=sub.chatgpt.com")).toBe("chatgpt");
     expect(matchAiUtmSource("?utm_source=google")).toBeNull();
 
     expect(

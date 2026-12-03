@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useCallback } from "react";
 
-import { buildTrackedSmartStoreUrl } from "@/shared/products";
+import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
 
 interface GtagWindow extends Window {
   gtag?: (
