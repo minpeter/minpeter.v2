@@ -72,7 +72,17 @@
     "statusTitle": "Coming soon.",
     "statusDescription": "For now, this site is a better record of what I'm working on.",
     "homeLabel": "Back home",
-    "metadataDescription": "Work history and background — coming soon."
+    "metadataDescription": "Work history and background — coming soon.",
+    "card": {
+      "sectionLabel": "3D business card",
+      "stageLabel": "minpeter 3D business card — drag or use arrow keys to orbit, or press Space to flip",
+      "primaryName": "Woonggi Min",
+      "secondaryName": "민웅기",
+      "role": "Software Engineer · PETERMADE",
+      "location": "Seoul, Korea",
+      "focus": "AI Infra · Agents · Objects",
+      "linksLabel": "Contact and work links"
+    }
   },
   "showcase": {
     "navigationLabel": "Showcase navigation",
