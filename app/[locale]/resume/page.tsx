@@ -153,11 +153,11 @@ export default async function Page() {
         ))}
       </div>
 
-      <section className="resume-message">
+      <div className="resume-message">
         <Link className="resume-home-link tap-target" href="/">
           {t("resume.homeLabel")} <span aria-hidden="true">→</span>
         </Link>
-      </section>
+      </div>
     </section>
   );
 }
