@@ -72,7 +72,17 @@
     "statusTitle": "곧 공개합니다.",
     "statusDescription": "그동안은 이 사이트에서 제가 무엇을 하고 있는지 더 잘 확인할 수 있습니다.",
     "homeLabel": "홈으로",
-    "metadataDescription": "경력과 활동 이력 — 곧 공개합니다."
+    "metadataDescription": "경력과 활동 이력 — 곧 공개합니다.",
+    "card": {
+      "sectionLabel": "3D 명함",
+      "stageLabel": "minpeter 3D 명함 — 드래그하거나 화살표 키로 회전하고, 스페이스 키로 뒤집을 수 있습니다",
+      "primaryName": "민웅기",
+      "secondaryName": "Woonggi Min",
+      "role": "소프트웨어 엔지니어 · 피터메이드",
+      "location": "서울, 대한민국",
+      "focus": "AI 인프라 · 에이전트 · 오브젝트",
+      "linksLabel": "연락처 및 활동 링크"
+    }
   },
   "showcase": {
     "navigationLabel": "쇼케이스 탐색",

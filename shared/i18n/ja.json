@@ -72,7 +72,17 @@
     "statusTitle": "近日公開。",
     "statusDescription": "それまでは、このサイトで今取り組んでいることをご覧いただけます。",
     "homeLabel": "ホームへ",
-    "metadataDescription": "経歴とプロフィール — 近日公開。"
+    "metadataDescription": "経歴とプロフィール — 近日公開。",
+    "card": {
+      "sectionLabel": "3D名刺",
+      "stageLabel": "minpeter 3D名刺 — ドラッグまたは矢印キーで回転し、スペースキーで裏返せます",
+      "primaryName": "Woonggi Min",
+      "secondaryName": "민웅기",
+      "role": "ソフトウェアエンジニア · PETERMADE",
+      "location": "ソウル, 韓国",
+      "focus": "AIインフラ · エージェント · オブジェクト",
+      "linksLabel": "連絡先と制作リンク"
+    }
   },
   "showcase": {
     "navigationLabel": "ショーケースのナビゲーション",

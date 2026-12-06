@@ -1,3 +1,4 @@
+import { BusinessCard3DSkeleton } from "@/components/business-card-3d-skeleton";
 import { SiteIntroSkeleton, SiteNavSkeleton } from "@/components/site-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -8,6 +9,8 @@ export default function Loading() {
         <SiteNavSkeleton />
         <SiteIntroSkeleton />
       </header>
+
+      <BusinessCard3DSkeleton />
 
       <section className="resume-message">
         <Skeleton className="mb-3 h-4 w-28 rounded-sm" />
