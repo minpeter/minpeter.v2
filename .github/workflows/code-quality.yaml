@@ -3,9 +3,15 @@ name: Code Quality
 on:
   pull_request:
     types: [ opened, synchronize, reopened ]
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
   push:
     branches:
       - main
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
 
 permissions:
   contents: read
@@ -86,16 +92,25 @@ jobs:
           cache: true
           require-lockfile: true
 
-      - name: Cache Next.js build
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore Next.js build cache
+        id: cache-nextjs-build
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .next/cache/turbopack
-          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'components/**', 'shared/**', 'content/**', 'public/**', 'types/**', 'proxy.ts', 'instrumentation.ts', 'instrumentation-client.ts', 'next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json', 'package.json') }}
+          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-
+            ${{ runner.os }}-nextjs-build-
 
       - name: Build production site
         run: pnpm build
+
+      - name: Save Next.js build cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.cache-nextjs-build.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache/turbopack
+          key: ${{ runner.os }}-nextjs-build-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json') }}
 
   test:
     name: Test
@@ -137,13 +152,15 @@ jobs:
           cache: true
           require-lockfile: true
 
-      - name: Cache Next.js E2E build
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore Next.js E2E build cache
+        id: cache-nextjs-e2e
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .next/cache/turbopack
-          key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('app/**', 'components/**', 'shared/**', 'content/**', 'public/**', 'types/**', 'proxy.ts', 'instrumentation.ts', 'instrumentation-client.ts', 'next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json', 'package.json') }}
+          key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-
+            ${{ runner.os }}-nextjs-e2e-
 
       - name: Install browsers and system dependencies
         run: pnpm exec playwright install --with-deps chromium chrome
@@ -162,6 +179,13 @@ jobs:
           e2e/product-loading-layout.spec.ts
           e2e/product-skeleton.spec.ts
           e2e/product-redirects.spec.ts
+
+      - name: Save Next.js E2E build cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.cache-nextjs-e2e.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache/turbopack
+          key: ${{ runner.os }}-nextjs-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.mts', 'source.config.ts', 'postcss.config.mjs', 'tsconfig.json') }}
 
       - name: Preserve browser screenshots for visual review
         if: ${{ !cancelled() }}
