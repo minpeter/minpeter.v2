@@ -159,11 +159,11 @@
   .dark,
   :root:has(
     [data-store]:not(
-        [style*="display: none"],
-        [style*="display:none"],
-        [style*="display: none"] *,
-        [style*="display:none"] *
-      )
+      [style*="display: none"],
+      [style*="display:none"],
+      [style*="display: none"] *,
+      [style*="display:none"] *
+    )
   ) {
     @apply theme-dark;
   }
