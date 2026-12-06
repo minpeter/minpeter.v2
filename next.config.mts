@@ -31,6 +31,17 @@ const nextConfig: NextConfig = {
   },
   headers: () => [
     {
+      // Apex HSTS for minpeter.com and every subdomain. Rollout step 4: 7 days; raise to
+      // two years only after the stability checks in homelab/public-https/RUNBOOK.md. No preload.
+      headers: [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=604800; includeSubDomains",
+        },
+      ],
+      source: "/:path*",
+    },
+    {
       headers: [
         {
           key: "Cache-Control",
@@ -90,7 +101,25 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactCompiler: true,
-  redirects: () => productRedirects,
+  redirects: () => [
+    ...productRedirects,
+    // Vercel answers bare directory paths of the deployment (/api, /_next, /assets, /fonts and their
+    // sub-folders) with an auto-generated "Files within /x/" index, before rewrites run. Redirect
+    // (307, never cached) every dot-free path under those names instead; real files and
+    // /api/search, /_next/image keep working.
+    ...["/api", "/_next", "/_next/static"].map((source) => ({
+      destination: "/",
+      permanent: false,
+      source,
+    })),
+    { destination: "/", permanent: false, source: "/_next/static/:id([^/.]+)" },
+    {
+      destination: "/",
+      permanent: false,
+      source: "/:top(assets|fonts)/:path*/:leaf([^/.]+)",
+    },
+    { destination: "/", permanent: false, source: "/:top(assets|fonts)" },
+  ],
   rewrites: () => [
     {
       destination: "/:locale/blog/llms.md/:path*",
