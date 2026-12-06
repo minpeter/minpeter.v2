@@ -111,6 +111,116 @@ afterEach(() => {
   cleanup();
 });
 
+function createFakeWebGlContext() {
+  const drawArrays = vi.fn();
+  const deleteProgram = vi.fn();
+  const deleteBuffer = vi.fn();
+  const deleteTexture = vi.fn();
+  const texImage2D = vi.fn();
+  const isContextLost = vi.fn(() => false);
+  const gl = {
+    ARRAY_BUFFER: 0x88_92,
+    CLAMP_TO_EDGE: 0x81_2f,
+    COLOR_BUFFER_BIT: 0x40_00,
+    COMPILE_STATUS: 0x8b_81,
+    FLOAT: 0x14_06,
+    FRAGMENT_SHADER: 0x8b_30,
+    LINEAR: 0x26_01,
+    LINEAR_MIPMAP_LINEAR: 0x27_03,
+    LINK_STATUS: 0x8b_82,
+    RGBA: 0x19_08,
+    STATIC_DRAW: 0x88_e4,
+    TEXTURE0: 0x84_c0,
+    TEXTURE_2D: 0x0d_e1,
+    TEXTURE_MAG_FILTER: 0x28_00,
+    TEXTURE_MIN_FILTER: 0x28_01,
+    TEXTURE_WRAP_S: 0x28_02,
+    TEXTURE_WRAP_T: 0x28_03,
+    TRIANGLES: 0x00_04,
+    UNSIGNED_BYTE: 0x14_01,
+    VERTEX_SHADER: 0x8b_31,
+    activeTexture: vi.fn(),
+    attachShader: vi.fn(),
+    bindBuffer: vi.fn(),
+    bindTexture: vi.fn(),
+    bufferData: vi.fn(),
+    clear: vi.fn(),
+    clearColor: vi.fn(),
+    compileShader: vi.fn(),
+    createBuffer: vi.fn(() => ({})),
+    createProgram: vi.fn(() => ({})),
+    createShader: vi.fn(() => ({})),
+    createTexture: vi.fn(() => ({})),
+    deleteBuffer,
+    deleteProgram,
+    deleteShader: vi.fn(),
+    deleteTexture,
+    drawArrays,
+    enableVertexAttribArray: vi.fn(),
+    generateMipmap: vi.fn(),
+    getAttribLocation: vi.fn(() => 0),
+    getProgramParameter: vi.fn(() => true),
+    getShaderParameter: vi.fn(() => true),
+    getUniformLocation: vi.fn(() => ({})),
+    isContextLost,
+    linkProgram: vi.fn(),
+    shaderSource: vi.fn(),
+    texImage2D,
+    texParameteri: vi.fn(),
+    uniform1f: vi.fn(),
+    uniform1i: vi.fn(),
+    uniform2f: vi.fn(),
+    uniform4f: vi.fn(),
+    useProgram: vi.fn(),
+    vertexAttribPointer: vi.fn(),
+    viewport: vi.fn(),
+  } as unknown as WebGLRenderingContext;
+
+  return {
+    deleteBuffer,
+    deleteProgram,
+    deleteTexture,
+    drawArrays,
+    gl,
+    isContextLost,
+    texImage2D,
+  };
+}
+
+function createFake2dContext() {
+  const pixelData = new Uint8ClampedArray(512 * 512 * 4);
+  return {
+    clearRect: vi.fn(),
+    fill: vi.fn(),
+    fillStyle: "",
+    filter: "none",
+    getImageData: vi.fn(() => ({ data: pixelData })),
+    restore: vi.fn(),
+    save: vi.fn(),
+    scale: vi.fn(),
+    setTransform: vi.fn(),
+    translate: vi.fn(),
+  } as unknown as CanvasRenderingContext2D;
+}
+
+function installFakePath2D() {
+  const hadPath2D = "Path2D" in globalThis;
+  const previousPath2D = globalFlags.Path2D;
+  globalFlags.Path2D = class FakePath2D {
+    path: string;
+    constructor(path = "") {
+      this.path = path;
+    }
+  };
+  return () => {
+    if (hadPath2D) {
+      globalFlags.Path2D = previousPath2D;
+    } else {
+      Reflect.deleteProperty(globalFlags, "Path2D");
+    }
+  };
+}
+
 function renderCard() {
   return render(
     <NextIntlClientProvider locale="ko" messages={{}}>
@@ -143,79 +253,44 @@ describe("BusinessCard3D", () => {
   });
 
   it("drives a WebGL metallic logo shader lifecycle when a WebGL context is available", () => {
-    const drawArrays = vi.fn();
-    const deleteProgram = vi.fn();
-    const deleteBuffer = vi.fn();
-    const deleteTexture = vi.fn();
-    const fakeGl = {
-      ARRAY_BUFFER: 0x88_92,
-      CLAMP_TO_EDGE: 0x81_2f,
-      COLOR_BUFFER_BIT: 0x40_00,
-      COMPILE_STATUS: 0x8b_81,
-      FLOAT: 0x14_06,
-      FRAGMENT_SHADER: 0x8b_30,
-      LINEAR: 0x26_01,
-      LINEAR_MIPMAP_LINEAR: 0x27_03,
-      LINK_STATUS: 0x8b_82,
-      RGBA: 0x19_08,
-      STATIC_DRAW: 0x88_e4,
-      TEXTURE0: 0x84_c0,
-      TEXTURE_2D: 0x0d_e1,
-      TEXTURE_MAG_FILTER: 0x28_00,
-      TEXTURE_MIN_FILTER: 0x28_01,
-      TEXTURE_WRAP_S: 0x28_02,
-      TEXTURE_WRAP_T: 0x28_03,
-      TRIANGLES: 0x00_04,
-      UNSIGNED_BYTE: 0x14_01,
-      VERTEX_SHADER: 0x8b_31,
-      activeTexture: vi.fn(),
-      attachShader: vi.fn(),
-      bindBuffer: vi.fn(),
-      bindTexture: vi.fn(),
-      bufferData: vi.fn(),
-      clear: vi.fn(),
-      clearColor: vi.fn(),
-      compileShader: vi.fn(),
-      createBuffer: vi.fn(() => ({})),
-      createProgram: vi.fn(() => ({})),
-      createShader: vi.fn(() => ({})),
-      createTexture: vi.fn(() => ({})),
+    const {
       deleteBuffer,
       deleteProgram,
-      deleteShader: vi.fn(),
       deleteTexture,
       drawArrays,
-      enableVertexAttribArray: vi.fn(),
-      generateMipmap: vi.fn(),
-      getAttribLocation: vi.fn(() => 0),
-      getProgramParameter: vi.fn(() => true),
-      getShaderParameter: vi.fn(() => true),
-      getUniformLocation: vi.fn(() => ({})),
-      isContextLost: vi.fn(() => false),
-      linkProgram: vi.fn(),
-      shaderSource: vi.fn(),
-      texImage2D: vi.fn(),
-      texParameteri: vi.fn(),
-      uniform1f: vi.fn(),
-      uniform1i: vi.fn(),
-      uniform2f: vi.fn(),
-      uniform4f: vi.fn(),
-      useProgram: vi.fn(),
-      vertexAttribPointer: vi.fn(),
-      viewport: vi.fn(),
-    } as unknown as WebGLRenderingContext;
+      gl: fakeGl,
+      texImage2D,
+    } = createFakeWebGlContext();
+    const fake2d = createFake2dContext();
+    const restorePath2D = installFakePath2D();
 
     const getContextSpy = vi
       .spyOn(HTMLCanvasElement.prototype, "getContext")
-      .mockImplementation(((contextId: string) =>
-        contextId === "webgl"
-          ? fakeGl
-          : null) as typeof HTMLCanvasElement.prototype.getContext);
+      .mockImplementation(((contextId: string) => {
+        if (contextId === "webgl") {
+          return fakeGl;
+        }
+        if (contextId === "2d") {
+          return fake2d;
+        }
+        return null;
+      }) as typeof HTMLCanvasElement.prototype.getContext);
 
     try {
       const { unmount } = renderCard();
       const stage = screen.getByTestId("resume-card-stage");
       expect(stage.dataset.webgl).toBe("ready");
+      expect(texImage2D).toHaveBeenCalledWith(
+        fakeGl.TEXTURE_2D,
+        0,
+        fakeGl.RGBA,
+        512,
+        512,
+        0,
+        fakeGl.RGBA,
+        fakeGl.UNSIGNED_BYTE,
+        expect.any(Uint8Array)
+      );
       expect(drawArrays).toHaveBeenCalled();
 
       unmount();
@@ -224,6 +299,86 @@ describe("BusinessCard3D", () => {
       expect(deleteProgram).toHaveBeenCalledTimes(1);
     } finally {
       getContextSpy.mockRestore();
+      restorePath2D();
+    }
+  });
+
+  it("keeps the SVG foil fallback when bevel map rasterization is unavailable", () => {
+    const { drawArrays, gl: fakeGl, texImage2D } = createFakeWebGlContext();
+    const getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockImplementation(((contextId: string) =>
+        contextId === "webgl"
+          ? fakeGl
+          : null) as typeof HTMLCanvasElement.prototype.getContext);
+
+    try {
+      renderCard();
+      const stage = screen.getByTestId("resume-card-stage");
+      expect(stage.dataset.webgl).toBeUndefined();
+      expect(texImage2D).not.toHaveBeenCalled();
+      expect(drawArrays).not.toHaveBeenCalled();
+    } finally {
+      getContextSpy.mockRestore();
+    }
+  });
+
+  it("clears data-webgl on webglcontextlost and restores cleanly on webglcontextrestored", () => {
+    const {
+      deleteBuffer,
+      deleteProgram,
+      deleteTexture,
+      drawArrays,
+      gl: fakeGl,
+      isContextLost,
+    } = createFakeWebGlContext();
+    const fake2d = createFake2dContext();
+    const restorePath2D = installFakePath2D();
+
+    const getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockImplementation(((contextId: string) => {
+        if (contextId === "webgl") {
+          return fakeGl;
+        }
+        if (contextId === "2d") {
+          return fake2d;
+        }
+        return null;
+      }) as typeof HTMLCanvasElement.prototype.getContext);
+
+    try {
+      const { unmount } = renderCard();
+      const stage = screen.getByTestId("resume-card-stage");
+      const canvas = screen.getByTestId("resume-holo-front");
+
+      expect(stage.dataset.webgl).toBe("ready");
+      const initialDraws = drawArrays.mock.calls.length;
+
+      isContextLost.mockReturnValue(true);
+      const lostEvent = new Event("webglcontextlost", { cancelable: true });
+      act(() => {
+        canvas.dispatchEvent(lostEvent);
+      });
+
+      expect(lostEvent.defaultPrevented).toBe(true);
+      expect(stage.dataset.webgl).toBeUndefined();
+
+      isContextLost.mockReturnValue(false);
+      act(() => {
+        canvas.dispatchEvent(new Event("webglcontextrestored"));
+      });
+
+      expect(stage.dataset.webgl).toBe("ready");
+      expect(drawArrays.mock.calls.length).toBeGreaterThan(initialDraws);
+
+      unmount();
+      expect(deleteTexture).toHaveBeenCalledTimes(1);
+      expect(deleteBuffer).toHaveBeenCalledTimes(1);
+      expect(deleteProgram).toHaveBeenCalledTimes(1);
+    } finally {
+      getContextSpy.mockRestore();
+      restorePath2D();
     }
   });
 
@@ -387,6 +542,47 @@ describe("BusinessCard3D", () => {
     }
   });
 
+  it("flips to the opposite face after keyboard arrow rotation past 90 degrees", () => {
+    const { clock, restore } = installMockRaf();
+    try {
+      renderCard();
+
+      const stage = screen.getByTestId("resume-card-stage");
+      const control = screen.getByTestId("resume-card-control");
+      control.focus();
+
+      for (let i = 0; i < 4; i += 1) {
+        fireEvent.keyDown(control, { key: "ArrowRight" });
+      }
+      clock.stepFrames(90);
+      expect(stage.dataset.side).toBe("back");
+      expect(stage.style.getPropertyValue("--ry")).toBe("120.00deg");
+
+      fireEvent.click(control);
+      clock.stepFrames(90);
+      expect(stage.dataset.side).toBe("front");
+      expect(stage.style.getPropertyValue("--ry")).toBe("352.00deg");
+
+      fireEvent.keyDown(control, { key: "Escape" });
+      clock.stepFrames(90);
+      expect(stage.dataset.side).toBe("front");
+
+      for (let i = 0; i < 4; i += 1) {
+        fireEvent.keyDown(control, { key: "ArrowLeft" });
+      }
+      clock.stepFrames(90);
+      expect(stage.dataset.side).toBe("back");
+      expect(stage.style.getPropertyValue("--ry")).toBe("-120.00deg");
+
+      fireEvent.click(control);
+      clock.stepFrames(90);
+      expect(stage.dataset.side).toBe("front");
+      expect(stage.style.getPropertyValue("--ry")).toBe("-8.00deg");
+    } finally {
+      restore();
+    }
+  });
+
   it("removes resting tilt and snaps immediately when prefers-reduced-motion is enabled", () => {
     reducedMotionMatches = true;
     renderCard();
@@ -437,5 +633,9 @@ describe("BusinessCard3D", () => {
   it("renders a card-only skeleton on the resume loading route", () => {
     const { container } = render(<ResumeLoading />);
     expect(container.querySelector("[aria-busy='true']")).not.toBeNull();
+    const cardSkeleton = screen.getByTestId("resume-card-skeleton");
+    expect(cardSkeleton).toBeDefined();
+    expect(cardSkeleton.querySelector("[data-slot='skeleton']")).not.toBeNull();
+    expect(cardSkeleton.querySelector("button, a")).toBeNull();
   });
 });

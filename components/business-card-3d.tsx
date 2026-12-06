@@ -11,7 +11,6 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/shared/i18n/navigation";
 
 import styles from "./business-card-3d.module.css";
@@ -515,18 +514,46 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
       );
     };
 
+    const mountHolo = () => {
+      frontHoloRef.current?.dispose();
+      const nextHolo = createHoloRenderer(frontCanvas);
+      frontHoloRef.current = nextHolo;
+      if (nextHolo) {
+        stage.dataset.webgl = "ready";
+      } else {
+        delete stage.dataset.webgl;
+      }
+    };
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      frontHoloRef.current?.dispose();
+      frontHoloRef.current = null;
+      delete stage.dataset.webgl;
+    };
+
+    const onContextRestored = () => {
+      syncRects();
+      mountHolo();
+      writeStagePose(
+        stage,
+        motionRef.current,
+        frontHoloRef.current,
+        brandRectRef.current,
+        getReducedMotion()
+      );
+    };
+
     syncRects();
-    const frontHolo = createHoloRenderer(frontCanvas);
-    frontHoloRef.current = frontHolo;
-    if (frontHolo) {
-      stage.dataset.webgl = "ready";
-    }
+    mountHolo();
+    frontCanvas.addEventListener("webglcontextlost", onContextLost);
+    frontCanvas.addEventListener("webglcontextrestored", onContextRestored);
     writeStagePose(
       stage,
       motionRef.current,
       frontHoloRef.current,
       brandRectRef.current,
-      false
+      getReducedMotion()
     );
 
     let resizeObserver: ResizeObserver | null = null;
@@ -539,7 +566,7 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
             motionRef.current,
             frontHoloRef.current,
             brandRectRef.current,
-            false
+            getReducedMotion()
           );
         }
       });
@@ -547,8 +574,13 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
     }
 
     return () => {
+      frontCanvas.removeEventListener("webglcontextlost", onContextLost);
+      frontCanvas.removeEventListener(
+        "webglcontextrestored",
+        onContextRestored
+      );
       resizeObserver?.disconnect();
-      frontHolo?.dispose();
+      frontHoloRef.current?.dispose();
       frontHoloRef.current = null;
       delete stage.dataset.webgl;
     };
@@ -689,7 +721,10 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
   }, [reducedMotion]);
 
   const flipCard = useCallback(() => {
-    halfTurnsRef.current += 1;
+    const currentHalfTurn = Math.round(
+      (halfTurnsRef.current * 180 + yawOffsetRef.current) / 180
+    );
+    halfTurnsRef.current = currentHalfTurn + 1;
     yawOffsetRef.current = 0;
     pitchOffsetRef.current = 0;
     const nextSide = sideFromHalfTurns(halfTurnsRef.current);
@@ -1029,15 +1064,5 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
         </div>
       </div>
     </section>
-  );
-}
-
-export function BusinessCard3DSkeleton() {
-  return (
-    <div className={styles.wrapper}>
-      <div className={styles.stage}>
-        <Skeleton className={styles.cardSlot} />
-      </div>
-    </div>
   );
 }

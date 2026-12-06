@@ -73,13 +73,16 @@ vec3 evalStudioChrome(vec3 refl) {
   float baseGrad = smoothstep(-0.55, 0.45, studioAxis);
   vec3 env = mix(midTitanium, brushedSilver, baseGrad);
 
-  float horizonDip = exp(-pow((studioAxis + 0.05) * 5.0, 2.0));
+  float horizonTerm = (studioAxis + 0.05) * 5.0;
+  float horizonDip = exp(-(horizonTerm * horizonTerm));
   env = mix(env, deepSteel, horizonDip * 0.88);
 
-  float keyRibbon = exp(-pow((studioAxis - 0.23) * 5.6, 2.0));
+  float keyTerm = (studioAxis - 0.23) * 5.6;
+  float keyRibbon = exp(-(keyTerm * keyTerm));
   env = mix(env, brightChrome, keyRibbon * 0.95);
 
-  float secondaryRibbon = exp(-pow((studioAxis + 0.33) * 6.4, 2.0));
+  float secondaryTerm = (studioAxis + 0.33) * 6.4;
+  float secondaryRibbon = exp(-(secondaryTerm * secondaryTerm));
   env = mix(env, vec3(0.86, 0.90, 0.96), secondaryRibbon * 0.64);
 
   return env;
@@ -171,7 +174,8 @@ void main() {
   vec3 brushTangent = normalize(vec3(0.883 * cy, 0.469 * cp, -0.883 * sy));
   vec3 brushBitangent = normalize(cross(worldNormal, brushTangent));
 
-  float anisoBand = exp(-pow(dot(brushBitangent, halfKey), 2.0) * 18.0)
+  float bitangentHalf = dot(brushBitangent, halfKey);
+  float anisoBand = exp(-(bitangentHalf * bitangentHalf) * 18.0)
                   * max(0.0, dot(worldNormal, keyLight));
   float sharpSpec = pow(max(0.0, dot(worldNormal, halfKey)), 88.0);
   float rimSpec = pow(max(0.0, dot(worldNormal, halfFill)), 32.0);
@@ -275,7 +279,10 @@ function rasterizeLogoBevelMap(): Uint8Array | null {
   return packed;
 }
 
-function createLogoTexture(gl: WebGLRenderingContext): WebGLTexture | null {
+function createLogoTexture(
+  gl: WebGLRenderingContext,
+  bevelPixels: Uint8Array
+): WebGLTexture | null {
   const texture = gl.createTexture();
   if (!texture) {
     return null;
@@ -283,42 +290,24 @@ function createLogoTexture(gl: WebGLRenderingContext): WebGLTexture | null {
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-  const bevelPixels = rasterizeLogoBevelMap();
-  if (bevelPixels) {
-    gl.texImage2D(
-      gl.TEXTURE_2D,
-      0,
-      gl.RGBA,
-      TEX_SIZE,
-      TEX_SIZE,
-      0,
-      gl.RGBA,
-      gl.UNSIGNED_BYTE,
-      bevelPixels
-    );
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(
-      gl.TEXTURE_2D,
-      gl.TEXTURE_MIN_FILTER,
-      gl.LINEAR_MIPMAP_LINEAR
-    );
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  } else {
-    gl.texImage2D(
-      gl.TEXTURE_2D,
-      0,
-      gl.RGBA,
-      1,
-      1,
-      0,
-      gl.RGBA,
-      gl.UNSIGNED_BYTE,
-      new Uint8Array([255, 255, 255, 255])
-    );
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  }
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    TEX_SIZE,
+    TEX_SIZE,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    bevelPixels
+  );
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(
+    gl.TEXTURE_2D,
+    gl.TEXTURE_MIN_FILTER,
+    gl.LINEAR_MIPMAP_LINEAR
+  );
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
   return texture;
 }
@@ -340,7 +329,12 @@ export function createHoloRenderer(
     return null;
   }
 
-  if (!gl) {
+  if (!gl || gl.isContextLost()) {
+    return null;
+  }
+
+  const bevelPixels = rasterizeLogoBevelMap();
+  if (!bevelPixels) {
     return null;
   }
 
@@ -382,13 +376,18 @@ export function createHoloRenderer(
     return null;
   }
 
-  const logoTexture = createLogoTexture(gl);
+  const logoTexture = createLogoTexture(gl, bevelPixels);
   if (!logoTexture) {
     gl.deleteProgram(program);
     return null;
   }
 
   const quadBuffer = gl.createBuffer();
+  if (!quadBuffer) {
+    gl.deleteTexture(logoTexture);
+    gl.deleteProgram(program);
+    return null;
+  }
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
   gl.bufferData(
     gl.ARRAY_BUFFER,
@@ -413,9 +412,11 @@ export function createHoloRenderer(
         return;
       }
       disposed = true;
-      gl.deleteTexture(logoTexture);
-      gl.deleteBuffer(quadBuffer);
-      gl.deleteProgram(program);
+      if (!gl.isContextLost()) {
+        gl.deleteTexture(logoTexture);
+        gl.deleteBuffer(quadBuffer);
+        gl.deleteProgram(program);
+      }
     },
     render(uniforms: MetalLogoUniforms) {
       if (disposed || gl.isContextLost()) {

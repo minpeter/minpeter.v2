@@ -32,19 +32,20 @@
   perspective: 1050px;
 }
 
-.cardSlot {
+.cardSlot,
+.cardSkeleton {
   position: relative;
   width: min(100%, 23rem);
   aspect-ratio: 9 / 5;
-  touch-action: none;
-  cursor: grab;
   border-radius: 0.125rem;
 }
 
-@supports (user-select: none) {
-  .cardSlot {
-    user-select: none;
-  }
+.cardSlot {
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  /* biome-ignore lint/suspicious/useBaseline: -webkit-user-select covers WebKit/Safari while unprefixed user-select covers standard browsers. */
+  user-select: none;
 }
 
 .stage[data-dragging] .cardSlot {

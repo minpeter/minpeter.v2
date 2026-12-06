@@ -1,4 +1,4 @@
-import { BusinessCard3DSkeleton } from "@/components/business-card-3d";
+import { BusinessCard3DSkeleton } from "@/components/business-card-3d-skeleton";
 import { SiteIntroSkeleton, SiteNavSkeleton } from "@/components/site-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 
