@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/site-nav";
 import { Link } from "@/shared/i18n/navigation";
 import { buildHomeJsonLd } from "@/shared/product-schema";
 import { STORE_BRAND } from "@/shared/products";
+import { SOCIAL_LINKS } from "@/shared/social-links";
 import { resolveLocale } from "@/shared/utils/metadata";
 
 import { RecentPosts } from "./recent-posts";
@@ -33,14 +34,8 @@ const SECTIONS = [
   },
 ] as const;
 
-const SOCIAL_LINKS = [
-  { href: "https://github.com/minpeter", label: "GitHub", slug: "/minpeter" },
-  { href: "https://x.com/minpeter", label: "X", slug: "/minpeter" },
-  {
-    href: "https://linkedin.com/in/minpeter/",
-    label: "LinkedIn",
-    slug: "/in/minpeter",
-  },
+const HOME_SOCIAL_LINKS = [
+  ...SOCIAL_LINKS,
   {
     href: STORE_BRAND.smartStoreUrl,
     label: "PETERMADE",
@@ -102,7 +97,7 @@ export default function Page() {
           {t("home.socialTitle")}
         </h2>
         <nav aria-label={t("home.socialLabel")} className="home-social-links">
-          {SOCIAL_LINKS.map(({ href, label, slug }) => (
+          {HOME_SOCIAL_LINKS.map(({ href, label, slug }) => (
             <a
               className="home-social-link tap-target"
               href={href}
