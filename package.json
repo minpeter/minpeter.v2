@@ -17,7 +17,6 @@
     "dev": "portless minpeter next dev",
     "fmt": "ultracite fix",
     "indexnow": "node scripts/notify-indexnow.mjs",
-    "postinstall": "fumadocs-mdx",
     "knip": "knip",
     "preview": "NEXT_PREVIEW=1 pnpm build && node scripts/preview.mjs",
     "storybook": "storybook dev -p 6006",

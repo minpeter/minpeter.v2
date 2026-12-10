@@ -10,62 +10,81 @@ vi.mock("next/cache", () => ({
   cacheLife: vi.fn(),
 }));
 
-vi.mock("fumadocs-mdx:collections/server", () => ({
-  docs: [
-    {
-      description: "Visible post summary",
-      draft: false,
-      hidden: false,
-      info: {
-        fullPath: "content/blog/visible-post/index.mdx",
-        path: "visible-post/index.mdx",
-      },
-      lang: ["ko"],
-      machine_translated: false,
-      published: new Date("2026-12-01T00:00:00Z"),
-      title: "Visible Post",
-    },
-    {
-      description: "Hidden AEO guide summary",
-      draft: false,
-      hidden: true,
-      info: {
-        fullPath: "content/blog/hidden-guide/index.mdx",
-        path: "hidden-guide/index.mdx",
-      },
-      lang: ["ko"],
-      machine_translated: false,
-      published: new Date("2026-12-02T00:00:00Z"),
-      title: "Hidden Guide",
-    },
-    {
-      description: "Visible English post summary",
-      draft: false,
-      hidden: false,
-      info: {
-        fullPath: "content/blog/visible-post/index.en.mdx",
-        path: "visible-post/index.en.mdx",
-      },
-      lang: ["en"],
-      machine_translated: false,
-      published: new Date("2026-12-01T00:00:00Z"),
-      title: "Visible English Post",
-    },
-    {
-      description: "Hidden English guide summary",
-      draft: false,
-      hidden: true,
-      info: {
-        fullPath: "content/blog/hidden-guide/index.en.mdx",
-        path: "hidden-guide/index.en.mdx",
-      },
-      lang: ["en"],
-      machine_translated: false,
-      published: new Date("2026-12-02T00:00:00Z"),
-      title: "Hidden English Guide",
-    },
-  ],
-  meta: [],
+vi.mock("fumadocs-mdx/macro", () => ({
+  defineDocs: () => ({
+    toFumadocsSource: () => ({
+      files: [
+        {
+          data: {
+            description: "Visible post summary",
+            draft: false,
+            hidden: false,
+            info: {
+              fullPath: "content/blog/visible-post/index.mdx",
+              path: "visible-post/index.mdx",
+            },
+            lang: ["ko"],
+            machine_translated: false,
+            published: new Date("2026-12-01T00:00:00Z"),
+            title: "Visible Post",
+          },
+          path: "visible-post/index.mdx",
+          type: "page",
+        },
+        {
+          data: {
+            description: "Hidden AEO guide summary",
+            draft: false,
+            hidden: true,
+            info: {
+              fullPath: "content/blog/hidden-guide/index.mdx",
+              path: "hidden-guide/index.mdx",
+            },
+            lang: ["ko"],
+            machine_translated: false,
+            published: new Date("2026-12-02T00:00:00Z"),
+            title: "Hidden Guide",
+          },
+          path: "hidden-guide/index.mdx",
+          type: "page",
+        },
+        {
+          data: {
+            description: "Visible English post summary",
+            draft: false,
+            hidden: false,
+            info: {
+              fullPath: "content/blog/visible-post/index.en.mdx",
+              path: "visible-post/index.en.mdx",
+            },
+            lang: ["en"],
+            machine_translated: false,
+            published: new Date("2026-12-01T00:00:00Z"),
+            title: "Visible English Post",
+          },
+          path: "visible-post/index.en.mdx",
+          type: "page",
+        },
+        {
+          data: {
+            description: "Hidden English guide summary",
+            draft: false,
+            hidden: true,
+            info: {
+              fullPath: "content/blog/hidden-guide/index.en.mdx",
+              path: "hidden-guide/index.en.mdx",
+            },
+            lang: ["en"],
+            machine_translated: false,
+            published: new Date("2026-12-02T00:00:00Z"),
+            title: "Hidden English Guide",
+          },
+          path: "hidden-guide/index.en.mdx",
+          type: "page",
+        },
+      ],
+    }),
+  }),
 }));
 
 describe("hidden blog posts", () => {

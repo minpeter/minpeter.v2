@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ZodType } from "zod";
 
-import { docs } from "../../source.config";
-
-const schema = docs.schema as ZodType;
+import { blogFrontmatterSchema } from "../blog-frontmatter-schema";
 
 const baseFrontmatter = {
   description: "description",
@@ -11,15 +8,17 @@ const baseFrontmatter = {
   title: "title",
 };
 
-describe("source.config blog frontmatter schema", () => {
+describe("blogFrontmatterSchema", () => {
   it("accepts frontmatter without external_url", () => {
-    expect(schema.safeParse(baseFrontmatter).success).toBeTruthy();
+    expect(
+      blogFrontmatterSchema.safeParse(baseFrontmatter).success
+    ).toBeTruthy();
   });
 
   it.each(["https://example.com/post", "http://example.com/post"])(
     "accepts http(s) external_url %s",
     (externalUrl) => {
-      const result = schema.safeParse({
+      const result = blogFrontmatterSchema.safeParse({
         ...baseFrontmatter,
         external_url: externalUrl,
       });
@@ -36,7 +35,7 @@ describe("source.config blog frontmatter schema", () => {
     "ftp://example.com/post",
     "file:///etc/passwd",
   ])("rejects non-http(s) external_url %s", (externalUrl) => {
-    const result = schema.safeParse({
+    const result = blogFrontmatterSchema.safeParse({
       ...baseFrontmatter,
       external_url: externalUrl,
     });

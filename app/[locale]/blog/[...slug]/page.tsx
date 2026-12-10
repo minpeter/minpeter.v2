@@ -125,7 +125,7 @@ export async function PostBody({
     );
   }
 
-  const MDX = post.data.body;
+  const { body: MDX, toc } = await post.data.load();
   const blogMdxComponents = createBlogMdxComponents({
     tableLabel: t("mdx.table"),
   });
@@ -167,7 +167,7 @@ export async function PostBody({
         />
       ) : null}
 
-      <PostToc toc={post.data.toc} />
+      <PostToc toc={toc} />
       <div className="prose flex-1">
         <div
           className="[&_a]:[overflow-wrap:anywhere] [&_code]:[overflow-wrap:anywhere] [&_kbd]:[overflow-wrap:anywhere] [&_samp]:[overflow-wrap:anywhere]"
