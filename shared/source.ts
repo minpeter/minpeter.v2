@@ -1,41 +1,23 @@
-import { docs, meta } from "fumadocs-mdx:collections/server";
-import type { MetaData, PageData } from "fumadocs-core/source";
 import { loader } from "fumadocs-core/source";
-import type {
-  DocCollectionEntry,
-  MetaCollectionEntry,
-} from "fumadocs-mdx/runtime/server";
-import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
+import { defineDocs } from "fumadocs-mdx/macro";
 import { cacheLife } from "next/cache";
 
+import { blogFrontmatterSchema } from "./blog-frontmatter-schema";
 import { decodeSlugs } from "./decode-slugs";
 import { getTranslatedLocales, isTranslated } from "./i18n/post-locales";
 import { routing } from "./i18n/routing";
 
 export type AppLocale = (typeof routing.locales)[number];
 
-type BlogFrontmatter = PageData & {
-  ai_generated_by?: string;
-  draft: boolean;
-  published: Date;
-  drafted?: Date;
-  lastModified?: Date;
-  external_url?: string;
-  hidden: boolean;
-  lang: string[];
-  machine_translated: boolean;
-  tags?: string[];
-};
+const blogDocs = defineDocs({
+  dir: "content/blog",
+  docs: {
+    lastModified: true,
+    schema: blogFrontmatterSchema,
+  },
+});
 
-type BlogPageData = DocCollectionEntry<"blog", BlogFrontmatter>;
-type BlogMetaData = MetaCollectionEntry<MetaData>;
-
-const blogSource = toFumadocsSource<BlogPageData, BlogMetaData>(
-  docs as BlogPageData[],
-  meta as BlogMetaData[]
-);
-
-const blogLoader = loader(blogSource, {
+const blogLoader = loader(blogDocs.toFumadocsSource(), {
   baseUrl: "/blog",
   i18n: {
     defaultLanguage: "ko",

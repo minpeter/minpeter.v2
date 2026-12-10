@@ -12,7 +12,8 @@ export async function getLLMText(
     const rawContent = await page.data.getText("processed");
     processedContent = rawContent.trim();
   } else {
-    const content = page.data.structuredData?.contents || "";
+    const structuredData = await page.data.structuredData();
+    const content = structuredData?.contents || "";
     processedContent =
       typeof content === "string" ? content : JSON.stringify(content, null, 2);
   }

@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { parseFrontmatterDate } from "./frontmatter-date";
 
-// Mirrors the published/drafted field transforms in source.config.ts.
+// Mirrors the published/drafted field transforms in shared/blog-frontmatter-schema.ts.
 const publishedSchema = z.string().or(z.date()).transform(parseFrontmatterDate);
 
 const draftedSchema = z
