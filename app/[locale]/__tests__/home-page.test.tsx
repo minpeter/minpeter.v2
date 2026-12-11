@@ -40,6 +40,11 @@ const messages = {
         description: "기술 메모와 튜토리얼, 소프트웨어를 만들며 배운 것들.",
         title: "개발 노트",
       },
+      events: {
+        description:
+          "서울과 샌프란시스코에서 운영·공동주최한 밋업, 해커톤, 컨퍼런스.",
+        title: "이벤트",
+      },
       interactiveExperiments: {
         description: "AI 인프라, 에이전트 도구, 작은 인터랙티브 실험.",
         title: "프로젝트와 실험",

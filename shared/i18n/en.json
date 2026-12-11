@@ -80,6 +80,97 @@
       "linksLabel": "Contact and work links"
     }
   },
+  "events": {
+    "navigationLabel": "Events navigation",
+    "kicker": "Events",
+    "metadataDescription": "Developer meetups, hackathons, and conferences hosted or co-organized in Seoul and San Francisco.",
+    "lumaProfile": "Luma profile",
+    "filterLabel": "Filter by role",
+    "filters": {
+      "all": "All",
+      "created": "Created",
+      "co-host": "Co-host",
+      "speaker": "Speaker"
+    },
+    "talkPrefix": "Talk",
+    "attendees": "{count} attendees",
+    "linkLabels": {
+      "archive": "Archive",
+      "fieldNote": "Field note",
+      "starterKit": "Starter kit"
+    },
+    "footnote": "Listing {public} public events out of {total} hosted on Luma. The remaining {private} are private or invite-only.",
+    "stageKicker": "Hosted & co-organized · {total} events",
+    "indexToggle": "All {count}",
+    "indexClose": "Close",
+    "scrubberLabel": "Select event",
+    "previousEvent": "Previous event",
+    "nextEvent": "Next event",
+    "pauseFlow": "Pause ribbon motion",
+    "playFlow": "Resume ribbon motion",
+    "items": {
+      "omarchySeoul001": {
+        "title": "Omarchy Seoul Meetup 001",
+        "location": "Cheongdam, Seoul",
+        "talk": "",
+        "description": "Slide-free Show & Tell and on-site Install Fest."
+      },
+      "worldCupCodexBuildDay": {
+        "title": "World Cup [Codex] Build Day: SF × Seoul",
+        "location": "Seoul × San Francisco",
+        "talk": "",
+        "description": "3-hour live-linked Codex build day across Seoul and SF."
+      },
+      "pokemonTrainerHarness": {
+        "title": "Best Pokémon Trainer Agent Harness",
+        "location": "VYV House, Seoul",
+        "talk": "",
+        "description": "Mini hackathon building Pokémon Red harnesses on pss-mgba."
+      },
+      "bwUltrawork": {
+        "title": "Black & White Ultrawork",
+        "location": "VYV House, Seoul",
+        "talk": "",
+        "description": "Korea–China–US LLM blind arena and mini hackathon."
+      },
+      "hermesAgentSeoul": {
+        "title": "Hermes Agent Meetup @ Seoul",
+        "location": "Seoul",
+        "talk": "",
+        "description": "Asia's first Nous Research Hermes Agent community meetup."
+      },
+      "cmuxAimHackathon": {
+        "title": "CMUX × AIM Hackathon Seoul",
+        "location": "Boutique Monaco, Seoul",
+        "talk": "",
+        "description": "One-day no-IDE hackathon built purely with terminals and agents."
+      },
+      "omoconSeoulHashed": {
+        "title": "OmOCon Seoul with Hashed",
+        "location": "Hashed Lounge 20F, Seoul",
+        "talk": "",
+        "description": "Builder conference on the frontier of harness engineering."
+      },
+      "ralphthonUlwWrapup": {
+        "title": "Ralphthon × ULW Wrapup",
+        "location": "Seoul",
+        "talk": "\"OmCon: Oh My SF\"",
+        "description": "Retrospective meetup for the Seoul–SF hackathons and Claw Code."
+      },
+      "omoconSf1st": {
+        "title": "The 1st OmOCon SF",
+        "location": "Frontier Tower, SF",
+        "talk": "",
+        "description": "First in-person Show & Tell for Oh My OpenCode."
+      },
+      "ignition2026": {
+        "title": "The Ignition 2026 :: YHHS × Hashed",
+        "location": "Hashed Office 20F, Seoul",
+        "talk": "\"Why Your Gemini Feels Dumb\"",
+        "description": "Conference for student and junior builders sharing real projects."
+      }
+    }
+  },
   "showcase": {
     "navigationLabel": "Showcase navigation",
     "projectsLabel": "Projects",
@@ -476,6 +567,10 @@
       "interactiveExperiments": {
         "title": "Projects and experiments",
         "description": "AI infrastructure, agent tools, and small interactive experiments."
+      },
+      "events": {
+        "title": "Events",
+        "description": "Meetups, hackathons, and conferences hosted or co-organized in Seoul and San Francisco."
       },
       "resume": {
         "title": "Resume",
