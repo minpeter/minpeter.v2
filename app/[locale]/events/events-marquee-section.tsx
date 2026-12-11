@@ -2,6 +2,7 @@
 
 import { Radio, RadioGroup } from "@ui-sdk/react/radio";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsString, parseAsStringLiteral, useQueryState } from "nuqs";
@@ -21,7 +22,28 @@ import { formatDateLong } from "@/shared/utils/date";
 import { cn } from "@/shared/utils/tailwind";
 
 import type { GlideRequest } from "./events-marquee-canvas";
-import { EventsMarqueeCanvas } from "./events-marquee-canvas";
+
+const EventsMarqueeCanvas = dynamic(
+  () =>
+    import("./events-marquee-canvas").then((mod) => mod.EventsMarqueeCanvas),
+  { ssr: false }
+);
+
+type WebglState = "checking" | "available" | "unavailable";
+
+function detectWebglSupport(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    if (!gl) {
+      return false;
+    }
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const eventParser = parseAsString.withDefault("");
 const roleParser = parseAsStringLiteral(EVENT_FILTERS).withDefault("all");
@@ -233,13 +255,15 @@ function EventReadout({
 
   const title = t(`items.${event.key}.title`);
   const location = t(`items.${event.key}.location`);
-  const scale = t(`items.${event.key}.scale`);
+  const attendees = event.attendees
+    ? t("attendees", { count: String(event.attendees) })
+    : "";
   const description = t(`items.${event.key}.description`);
   const talk = t(`items.${event.key}.talk`);
   const metaParts = [
     formatDateLong(getEventDisplayDate(event.date)),
     location,
-    scale,
+    attendees,
   ].filter(Boolean);
   const activeIndex = Math.max(
     0,
@@ -366,7 +390,6 @@ function EventReadout({
           {showPlayToggle ? (
             <button
               aria-label={playing ? t("pauseFlow") : t("playFlow")}
-              aria-pressed={!playing}
               className="events-stepper-btn tap-target"
               data-testid="events-play-toggle"
               onClick={onTogglePlay}
@@ -405,6 +428,9 @@ function handleViewerShortcut({
   onStep: (delta: number) => void;
   onTogglePlay: () => void;
 }) {
+  if (event.altKey || event.ctrlKey || event.metaKey) {
+    return;
+  }
   if (event.key === "ArrowLeft" || event.key === "k") {
     event.preventDefault();
     onStep(-1);
@@ -472,7 +498,7 @@ export function EventsMarqueeSection({
 
   const [activeFilter, setActiveFilter] = useState<EventFilter>(roleParam);
   const [playing, setPlaying] = useState(true);
-  const [webglUnavailable, setWebglUnavailable] = useState(false);
+  const [webglState, setWebglState] = useState<WebglState>("checking");
   const [indexOpen, setIndexOpen] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string>(initialSlug);
   const [glideRequest, setGlideRequest] = useState<GlideRequest | null>(() =>
@@ -484,6 +510,10 @@ export function EventsMarqueeSection({
 
   const glideSeqRef = useRef(1);
   const hoverTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setWebglState(detectWebglSupport() ? "available" : "unavailable");
+  }, []);
 
   useEffect(() => {
     setActiveFilter(roleParam);
@@ -550,7 +580,7 @@ export function EventsMarqueeSection({
   const handleNext = useCallback(() => stepEvent(1), [stepEvent]);
   const handleTogglePlay = useCallback(() => setPlaying((p) => !p), []);
   const handleWebglUnavailable = useCallback(
-    () => setWebglUnavailable(true),
+    () => setWebglState("unavailable"),
     []
   );
 
@@ -569,9 +599,13 @@ export function EventsMarqueeSection({
     }, 55);
   }, []);
 
-  const handleHeroEvent = useCallback((event: EventItem) => {
-    setSelectedSlug(event.slug);
-  }, []);
+  const handleHeroEvent = useCallback(
+    (event: EventItem) => {
+      setSelectedSlug(event.slug);
+      setEventParam(event.slug === events[0]?.slug ? null : event.slug);
+    },
+    [events, setEventParam]
+  );
 
   const handleCloseIndex = useCallback(() => {
     setIndexOpen(false);
@@ -642,11 +676,12 @@ export function EventsMarqueeSection({
     </figure>
   ) : null;
 
+  const isWebglUnavailable = webglState === "unavailable";
+
   return (
     <div className="events-viewport" data-testid="events-stage">
-      {webglUnavailable ? (
-        fallbackPoster
-      ) : (
+      {isWebglUnavailable ? fallbackPoster : null}
+      {webglState === "available" ? (
         <EventsMarqueeCanvas
           activeSlug={displayedEvent?.slug ?? null}
           allEvents={events}
@@ -658,7 +693,7 @@ export function EventsMarqueeSection({
           onWebglUnavailable={handleWebglUnavailable}
           playing={playing}
         />
-      )}
+      ) : null}
 
       <header className="events-topbar">{header}</header>
 
@@ -672,7 +707,7 @@ export function EventsMarqueeSection({
           onToggleIndex={handleToggleIndex}
           onTogglePlay={handleTogglePlay}
           playing={playing}
-          showPlayToggle={!webglUnavailable}
+          showPlayToggle={!isWebglUnavailable}
           visibleEvents={visibleEvents}
         />
       ) : null}

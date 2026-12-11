@@ -10,22 +10,11 @@ import ko from "@/shared/i18n/ko.json";
 import type * as marqueeCanvasModule from "./events-marquee-canvas";
 import { EventsMarqueeSection } from "./events-marquee-section";
 
-let simulateWebglUnavailable = false;
-
 vi.mock(
   import("./events-marquee-canvas"),
   () =>
     ({
-      EventsMarqueeCanvas: ({
-        onWebglUnavailable,
-      }: {
-        onWebglUnavailable: () => void;
-      }) => {
-        if (simulateWebglUnavailable) {
-          queueMicrotask(onWebglUnavailable);
-        }
-        return <div data-testid="mock-marquee-canvas" />;
-      },
+      EventsMarqueeCanvas: () => <div data-testid="mock-marquee-canvas" />,
     }) as unknown as Partial<typeof marqueeCanvasModule>
 );
 
@@ -138,20 +127,24 @@ describe("app/[locale]/events/events-marquee-section.tsx", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "OmOCon Seoul with Hashed"
     );
+
+    // Browser modifier shortcuts must not be hijacked
+    fireEvent.keyDown(window, { altKey: true, key: "ArrowRight" });
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    fireEvent.keyDown(window, { ctrlKey: true, key: "j" });
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "OmOCon Seoul with Hashed"
+    );
   });
 
   it("renders a static fallback poster and hides the play toggle when WebGL is unavailable", async () => {
-    simulateWebglUnavailable = true;
-    try {
-      renderStage();
+    renderStage();
 
-      const poster = await screen.findByRole("img", {
-        name: "Omarchy Seoul Meetup 001",
-      });
-      expect(poster).toBeDefined();
-      expect(screen.queryByTestId("events-play-toggle")).toBeNull();
-    } finally {
-      simulateWebglUnavailable = false;
-    }
+    // jsdom lacks WebGL, so the client probe switches directly to the fallback poster without loading Three.js
+    const poster = await screen.findByRole("img", {
+      name: "Omarchy Seoul Meetup 001",
+    });
+    expect(poster).toBeDefined();
+    expect(screen.queryByTestId("events-play-toggle")).toBeNull();
   });
 });

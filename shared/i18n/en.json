@@ -93,6 +93,7 @@
       "speaker": "Speaker"
     },
     "talkPrefix": "Talk",
+    "attendees": "{count} attendees",
     "linkLabels": {
       "archive": "Archive",
       "fieldNote": "Field note",
@@ -111,70 +112,60 @@
       "omarchySeoul001": {
         "title": "Omarchy Seoul Meetup 001",
         "location": "Cheongdam, Seoul",
-        "scale": "14",
         "talk": "",
         "description": "Slide-free Show & Tell and on-site Install Fest."
       },
       "worldCupCodexBuildDay": {
         "title": "World Cup [Codex] Build Day: SF × Seoul",
         "location": "Seoul × San Francisco",
-        "scale": "",
         "talk": "",
         "description": "3-hour live-linked Codex build day across Seoul and SF."
       },
       "pokemonTrainerHarness": {
         "title": "Best Pokémon Trainer Agent Harness",
         "location": "VYV House, Seoul",
-        "scale": "17",
         "talk": "",
         "description": "Mini hackathon building Pokémon Red harnesses on pss-mgba."
       },
       "bwUltrawork": {
         "title": "Black & White Ultrawork",
         "location": "VYV House, Seoul",
-        "scale": "9",
         "talk": "",
         "description": "Korea–China–US LLM blind arena and mini hackathon."
       },
       "hermesAgentSeoul": {
         "title": "Hermes Agent Meetup @ Seoul",
         "location": "Seoul",
-        "scale": "",
         "talk": "",
         "description": "Asia's first Nous Research Hermes Agent community meetup."
       },
       "cmuxAimHackathon": {
         "title": "CMUX × AIM Hackathon Seoul",
         "location": "Boutique Monaco, Seoul",
-        "scale": "356",
         "talk": "",
         "description": "One-day no-IDE hackathon built purely with terminals and agents."
       },
       "omoconSeoulHashed": {
         "title": "OmOCon Seoul with Hashed",
         "location": "Hashed Lounge 20F, Seoul",
-        "scale": "252",
         "talk": "",
         "description": "Builder conference on the frontier of harness engineering."
       },
       "ralphthonUlwWrapup": {
         "title": "Ralphthon × ULW Wrapup",
         "location": "Seoul",
-        "scale": "162",
         "talk": "\"OmCon: Oh My SF\"",
         "description": "Retrospective meetup for the Seoul–SF hackathons and Claw Code."
       },
       "omoconSf1st": {
         "title": "The 1st OmOCon SF",
         "location": "Frontier Tower, SF",
-        "scale": "129",
         "talk": "",
         "description": "First in-person Show & Tell for Oh My OpenCode."
       },
       "ignition2026": {
         "title": "The Ignition 2026 :: YHHS × Hashed",
         "location": "Hashed Office 20F, Seoul",
-        "scale": "113",
         "talk": "\"Why Your Gemini Feels Dumb\"",
         "description": "Conference for student and junior builders sharing real projects."
       }
@@ -579,7 +570,7 @@
       },
       "events": {
         "title": "Events",
-        "description": "Meetups, hackathons, and conferences hosted in Seoul and San Francisco."
+        "description": "Meetups, hackathons, and conferences hosted or co-organized in Seoul and San Francisco."
       },
       "resume": {
         "title": "Resume",

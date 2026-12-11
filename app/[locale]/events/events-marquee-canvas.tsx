@@ -405,16 +405,6 @@ export function EventsMarqueeCanvas({
   const triggerGlideRef = useRef<((slug: string) => void) | null>(null);
 
   useEffect(() => {
-    syncEventTexturesRef.current?.(events);
-  }, [events]);
-
-  useEffect(() => {
-    if (glideRequest) {
-      triggerGlideRef.current?.(glideRequest.slug);
-    }
-  }, [glideRequest]);
-
-  useEffect(() => {
     const container = hostRef.current;
     if (!container) {
       return;
@@ -638,12 +628,15 @@ export function EventsMarqueeCanvas({
       const isTouch = event.pointerType === "touch";
       const tapSlop = isTouch ? 10 : 5;
       if (
+        !dragMoved &&
         Math.hypot(event.clientX - dragStartX, event.clientY - dragStartY) >
-        tapSlop
+          tapSlop
       ) {
         dragMoved = true;
         pulledCardIndex = null;
         glideTargetOffset = null;
+        clearHoveredCard();
+        canvas.style.cursor = "grabbing";
       }
       const now = performance.now();
       const dtSec = Math.max((now - dragLastTime) / 1000, 0.004);
@@ -993,6 +986,16 @@ export function EventsMarqueeCanvas({
       canvas.remove();
     };
   }, []);
+
+  useEffect(() => {
+    syncEventTexturesRef.current?.(events);
+  }, [events]);
+
+  useEffect(() => {
+    if (glideRequest) {
+      triggerGlideRef.current?.(glideRequest.slug);
+    }
+  }, [glideRequest]);
 
   return (
     <div

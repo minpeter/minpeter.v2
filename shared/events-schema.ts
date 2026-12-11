@@ -82,6 +82,6 @@ export function buildEventsJsonLd({
           },
         ],
       },
-    ],
+    ] as const,
   };
 }

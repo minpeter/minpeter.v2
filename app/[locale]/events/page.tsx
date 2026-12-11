@@ -18,6 +18,7 @@ import {
   createSectionImage,
   resolveLocale,
 } from "@/shared/utils/metadata";
+import { cn } from "@/shared/utils/tailwind";
 
 import { EventsMarqueeSection } from "./events-marquee-section";
 
@@ -78,6 +79,7 @@ export default async function Page(_props: PageProps<"/[locale]/events">) {
   );
 
   const [firstEvent] = EVENTS;
+  const keepKoreanWords = locale === "ko";
 
   const fallback = (
     <div className="events-viewport" data-testid="events-stage">
@@ -89,19 +91,33 @@ export default async function Page(_props: PageProps<"/[locale]/events">) {
               total: String(EVENT_STATS.totalHosted),
             })}
           </p>
-          <h1 className="events-readout-title">
+          <h1
+            className={cn(
+              "events-readout-title",
+              keepKoreanWords && "break-keep"
+            )}
+          >
             {t(`events.items.${firstEvent.key}.title`)}
           </h1>
           <p className="events-readout-meta">
             {[
               formatDateLong(getEventDisplayDate(firstEvent.date)),
               t(`events.items.${firstEvent.key}.location`),
-              t(`events.items.${firstEvent.key}.scale`),
+              firstEvent.attendees
+                ? t("events.attendees", {
+                    count: String(firstEvent.attendees),
+                  })
+                : "",
             ]
               .filter(Boolean)
               .join(" · ")}
           </p>
-          <p className="events-readout-description">
+          <p
+            className={cn(
+              "events-readout-description",
+              keepKoreanWords && "break-keep"
+            )}
+          >
             {t(`events.items.${firstEvent.key}.description`)}
           </p>
         </section>

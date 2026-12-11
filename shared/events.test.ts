@@ -103,5 +103,14 @@ describe("shared/events", () => {
     const [collection] = schema["@graph"];
     expect(collection["@type"]).toBe("CollectionPage");
     expect(collection.url).toBe("https://minpeter.com/events");
+    expect(collection.mainEntity["@type"]).toBe("ItemList");
+    expect(collection.mainEntity.numberOfItems).toBe(EVENTS.length);
+    expect(collection.mainEntity.itemListElement).toHaveLength(EVENTS.length);
+    expect(collection.mainEntity.itemListElement[0]?.item.name).toBe(
+      ko.events.items.omarchySeoul001.title
+    );
+    expect(collection.mainEntity.itemListElement.at(-1)?.item.name).toBe(
+      ko.events.items.ignition2026.title
+    );
   });
 });

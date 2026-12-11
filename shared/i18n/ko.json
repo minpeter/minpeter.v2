@@ -93,6 +93,7 @@
       "speaker": "연사"
     },
     "talkPrefix": "발표",
+    "attendees": "{count}명",
     "linkLabels": {
       "archive": "아카이브",
       "fieldNote": "현장 취재",
@@ -111,70 +112,60 @@
       "omarchySeoul001": {
         "title": "Omarchy Seoul Meetup 001",
         "location": "서울 청담동",
-        "scale": "14명",
         "talk": "",
         "description": "슬라이드 없는 Show & Tell과 현장 Install Fest."
       },
       "worldCupCodexBuildDay": {
         "title": "World Cup [Codex] Build Day: SF × Seoul",
         "location": "서울 × 샌프란시스코",
-        "scale": "",
         "talk": "",
         "description": "서울과 SF를 라이브로 연결한 3시간 Codex 빌드데이."
       },
       "pokemonTrainerHarness": {
         "title": "최고의 포켓몬 트레이너는 어떤 하네스인가?",
         "location": "서울 VYV House",
-        "scale": "17명",
         "talk": "",
         "description": "pss-mgba 기반 포켓몬 레드 에이전트 하니스 미니 해커톤."
       },
       "bwUltrawork": {
         "title": "흑백 울트라워크",
         "location": "서울 VYV House",
-        "scale": "9명",
         "talk": "",
         "description": "한·중·미 LLM 블라인드 아레나와 미니 해커톤."
       },
       "hermesAgentSeoul": {
         "title": "Hermes Agent Meetup @ Seoul",
         "location": "서울",
-        "scale": "",
         "talk": "",
         "description": "아시아 최초 Nous Research Hermes Agent 커뮤니티 밋업."
       },
       "cmuxAimHackathon": {
         "title": "CMUX × AIM 해커톤",
         "location": "서울 서초 부띠크모나코",
-        "scale": "356명",
         "talk": "",
         "description": "IDE 없이 터미널과 코딩 에이전트만으로 빌드하는 원데이 해커톤."
       },
       "omoconSeoulHashed": {
         "title": "OmOCon Seoul with Hashed",
         "location": "서울 Hashed Lounge 20F",
-        "scale": "252명",
         "talk": "",
         "description": "하니스 엔지니어링 빌더 커뮤니티 컨퍼런스."
       },
       "ralphthonUlwWrapup": {
         "title": "Ralphthon × ULW Wrapup",
         "location": "서울",
-        "scale": "162명",
         "talk": "\"OmCon: Oh My SF\"",
         "description": "서울·SF 동시 해커톤과 Claw Code 회고 밋업."
       },
       "omoconSf1st": {
         "title": "The 1st OmOCon SF",
         "location": "샌프란시스코 Frontier Tower",
-        "scale": "129명",
         "talk": "",
         "description": "Oh My OpenCode 커뮤니티의 첫 오프라인 Show & Tell."
       },
       "ignition2026": {
         "title": "The Ignition 2026 :: YHHS × Hashed",
         "location": "서울 Hashed 오피스 20F",
-        "scale": "113명",
         "talk": "\"당신의 제미나이가 멍청한 이유\"",
         "description": "주니어 창작자들이 프로젝트와 시행착오를 나누는 컨퍼런스."
       }

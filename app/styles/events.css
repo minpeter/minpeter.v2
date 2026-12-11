@@ -60,7 +60,7 @@ body:has(
   pointer-events: auto;
 }
 
-@media (orientation: portrait), (max-width: 639px) {
+@media (orientation: portrait), (max-width: 639px) and (min-height: 521px) {
   body:has(
       [data-events-page]:not(
         [style*="display: none"],
@@ -298,11 +298,17 @@ body:has(
 
   .events-scrubber-tick {
     position: relative;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     padding: 0;
     background: transparent;
     border: none;
+  }
+
+  .events-scrubber-tick::after {
+    position: absolute;
+    inset: -0.25rem -0.125rem;
+    content: "";
   }
 
   .events-scrubber-tick::before {
@@ -541,7 +547,12 @@ body:has(
     }
 
     .events-scrubber-tick {
-      width: 0.875rem;
+      width: 1.125rem;
+      min-height: 1.5rem;
+    }
+
+    .events-scrubber-tick::after {
+      inset: -0.25rem -0.1875rem;
     }
 
     .events-index-drawer {
@@ -550,7 +561,7 @@ body:has(
   }
 
   /* Portrait phones & tablets: ribbon floats in upper half, seamless bottom fade scrim */
-  @media (orientation: portrait), (max-width: 639px) {
+  @media (orientation: portrait), (max-width: 639px) and (min-height: 521px) {
     .events-topbar {
       padding: 1.125rem 1.25rem 1.25rem;
       background: linear-gradient(
