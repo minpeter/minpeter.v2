@@ -80,6 +80,106 @@
       "linksLabel": "連絡先と制作リンク"
     }
   },
+  "events": {
+    "navigationLabel": "イベントページのナビゲーション",
+    "kicker": "イベント",
+    "metadataDescription": "ソウルとサンフランシスコで主催・共催した開発者ミートアップ、ハッカソン、カンファレンスの記録。",
+    "lumaProfile": "Lumaプロフィール",
+    "filterLabel": "役割で絞り込む",
+    "filters": {
+      "all": "すべて",
+      "created": "主催・立ち上げ",
+      "co-host": "共催",
+      "speaker": "登壇"
+    },
+    "talkPrefix": "登壇",
+    "linkLabels": {
+      "archive": "アーカイブ",
+      "fieldNote": "現地レポート",
+      "starterKit": "スターターキット"
+    },
+    "footnote": "Lumaプロフィール上の全{total}件のうち、公開されている{public}件を掲載しています。残りの{private}件は非公開・招待制イベントです。",
+    "stageKicker": "主催・共催 · 全{total}件",
+    "indexToggle": "全{count}件",
+    "indexClose": "閉じる",
+    "scrubberLabel": "イベントを選択",
+    "previousEvent": "前のイベント",
+    "nextEvent": "次のイベント",
+    "pauseFlow": "アニメーションを一時停止",
+    "playFlow": "アニメーションを再生",
+    "items": {
+      "omarchySeoul001": {
+        "title": "Omarchy Seoul Meetup 001",
+        "location": "ソウル 清潭洞",
+        "scale": "14名",
+        "talk": "",
+        "description": "スライドなしのShow & Tellと現地Install Fest。"
+      },
+      "worldCupCodexBuildDay": {
+        "title": "World Cup [Codex] Build Day: SF × Seoul",
+        "location": "ソウル × サンフランシスコ",
+        "scale": "",
+        "talk": "",
+        "description": "ソウルとSFをライブ接続した3時間のCodexビルドデー。"
+      },
+      "pokemonTrainerHarness": {
+        "title": "最高のポケモントレーナーはどんなハーネスか？",
+        "location": "ソウル VYV House",
+        "scale": "17名",
+        "talk": "",
+        "description": "pss-mgbaでポケモン赤を攻略するハーネス・ミニハッカソン。"
+      },
+      "bwUltrawork": {
+        "title": "白黒ウルトラワーク",
+        "location": "ソウル VYV House",
+        "scale": "9名",
+        "talk": "",
+        "description": "韓・中・米LLMブラインド・アリーナとミニハッカソン。"
+      },
+      "hermesAgentSeoul": {
+        "title": "Hermes Agent Meetup @ Seoul",
+        "location": "ソウル",
+        "scale": "",
+        "talk": "",
+        "description": "アジア初のNous Research Hermes Agentコミュニティミートアップ。"
+      },
+      "cmuxAimHackathon": {
+        "title": "CMUX × AIM ハッカソン",
+        "location": "ソウル ブティックモナコ",
+        "scale": "356名",
+        "talk": "",
+        "description": "IDEを使わずターミナルとエージェントだけで挑むワンデーハッカソン。"
+      },
+      "omoconSeoulHashed": {
+        "title": "OmOCon Seoul with Hashed",
+        "location": "ソウル Hashed Lounge 20F",
+        "scale": "252名",
+        "talk": "",
+        "description": "ハーネスエンジニアリング最前線のビルダーカンファレンス。"
+      },
+      "ralphthonUlwWrapup": {
+        "title": "Ralphthon × ULW Wrapup",
+        "location": "ソウル",
+        "scale": "162名",
+        "talk": "「OmCon: Oh My SF」",
+        "description": "ソウル・SF同時ハッカソンとClaw Codeの振り返りミートアップ。"
+      },
+      "omoconSf1st": {
+        "title": "The 1st OmOCon SF",
+        "location": "サンフランシスコ Frontier Tower",
+        "scale": "129名",
+        "talk": "",
+        "description": "Oh My OpenCodeコミュニティ初のオフラインShow & Tell。"
+      },
+      "ignition2026": {
+        "title": "The Ignition 2026 :: YHHS × Hashed",
+        "location": "ソウル Hashedオフィス 20F",
+        "scale": "113名",
+        "talk": "「あなたのGeminiが鈍い理由」",
+        "description": "若手ビルダーが自作プロジェクトと試行錯誤を共有するカンファレンス。"
+      }
+    }
+  },
   "showcase": {
     "navigationLabel": "ショーケースのナビゲーション",
     "projectsLabel": "プロジェクト",
@@ -476,6 +576,10 @@
       "interactiveExperiments": {
         "title": "プロジェクトと実験",
         "description": "AIインフラ、エージェントツール、小さなインタラクティブ実験。"
+      },
+      "events": {
+        "title": "イベント",
+        "description": "ソウルとサンフランシスコで主催・共催したミートアップ、ハッカソン、カンファレンス。"
       },
       "resume": {
         "title": "履歴書",

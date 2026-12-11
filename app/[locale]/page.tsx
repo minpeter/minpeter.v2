@@ -28,6 +28,11 @@ const SECTIONS = [
     titleKey: "sections.interactiveExperiments.title",
   },
   {
+    descriptionKey: "sections.events.description",
+    href: "/events",
+    titleKey: "sections.events.title",
+  },
+  {
     descriptionKey: "sections.resume.description",
     href: "/resume",
     titleKey: "sections.resume.title",

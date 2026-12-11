@@ -74,3 +74,16 @@ test.describe("instant soft-nav: products → detail", () => {
     });
   });
 });
+
+test.describe("instant soft-nav: home → events", () => {
+  it("events shell commits under instant()", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByTestId("home-link-events");
+    await expect(trigger).toBeVisible({ timeout: 20_000 });
+
+    await instant(page, async () => {
+      await trigger.click();
+      await expect(page.getByTestId("events-page")).toBeVisible();
+    });
+  });
+});

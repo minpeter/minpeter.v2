@@ -80,6 +80,106 @@
       "linksLabel": "연락처 및 활동 링크"
     }
   },
+  "events": {
+    "navigationLabel": "이벤트 페이지 탐색",
+    "kicker": "이벤트",
+    "metadataDescription": "서울과 샌프란시스코에서 운영·공동주최한 개발자 밋업, 해커톤, 컨퍼런스 기록.",
+    "lumaProfile": "Luma 프로필",
+    "filterLabel": "역할별 필터",
+    "filters": {
+      "all": "전체",
+      "created": "직접 개설",
+      "co-host": "공동 호스트",
+      "speaker": "연사"
+    },
+    "talkPrefix": "발표",
+    "linkLabels": {
+      "archive": "아카이브",
+      "fieldNote": "현장 취재",
+      "starterKit": "스타터킷"
+    },
+    "footnote": "Luma 프로필 기준 총 {total}건의 운영 이력 중 공개된 {public}건을 정리했습니다. 나머지 {private}건은 비공개·초대제 행사입니다.",
+    "stageKicker": "운영 · 공동주최 · 총 {total}회",
+    "indexToggle": "전체 {count}",
+    "indexClose": "닫기",
+    "scrubberLabel": "이벤트 선택",
+    "previousEvent": "이전 이벤트",
+    "nextEvent": "다음 이벤트",
+    "pauseFlow": "흐름 일시정지",
+    "playFlow": "흐름 재생",
+    "items": {
+      "omarchySeoul001": {
+        "title": "Omarchy Seoul Meetup 001",
+        "location": "서울 청담동",
+        "scale": "14명",
+        "talk": "",
+        "description": "슬라이드 없는 Show & Tell과 현장 Install Fest."
+      },
+      "worldCupCodexBuildDay": {
+        "title": "World Cup [Codex] Build Day: SF × Seoul",
+        "location": "서울 × 샌프란시스코",
+        "scale": "",
+        "talk": "",
+        "description": "서울과 SF를 라이브로 연결한 3시간 Codex 빌드데이."
+      },
+      "pokemonTrainerHarness": {
+        "title": "최고의 포켓몬 트레이너는 어떤 하네스인가?",
+        "location": "서울 VYV House",
+        "scale": "17명",
+        "talk": "",
+        "description": "pss-mgba 기반 포켓몬 레드 에이전트 하니스 미니 해커톤."
+      },
+      "bwUltrawork": {
+        "title": "흑백 울트라워크",
+        "location": "서울 VYV House",
+        "scale": "9명",
+        "talk": "",
+        "description": "한·중·미 LLM 블라인드 아레나와 미니 해커톤."
+      },
+      "hermesAgentSeoul": {
+        "title": "Hermes Agent Meetup @ Seoul",
+        "location": "서울",
+        "scale": "",
+        "talk": "",
+        "description": "아시아 최초 Nous Research Hermes Agent 커뮤니티 밋업."
+      },
+      "cmuxAimHackathon": {
+        "title": "CMUX × AIM 해커톤",
+        "location": "서울 서초 부띠크모나코",
+        "scale": "356명",
+        "talk": "",
+        "description": "IDE 없이 터미널과 코딩 에이전트만으로 빌드하는 원데이 해커톤."
+      },
+      "omoconSeoulHashed": {
+        "title": "OmOCon Seoul with Hashed",
+        "location": "서울 Hashed Lounge 20F",
+        "scale": "252명",
+        "talk": "",
+        "description": "하니스 엔지니어링 빌더 커뮤니티 컨퍼런스."
+      },
+      "ralphthonUlwWrapup": {
+        "title": "Ralphthon × ULW Wrapup",
+        "location": "서울",
+        "scale": "162명",
+        "talk": "\"OmCon: Oh My SF\"",
+        "description": "서울·SF 동시 해커톤과 Claw Code 회고 밋업."
+      },
+      "omoconSf1st": {
+        "title": "The 1st OmOCon SF",
+        "location": "샌프란시스코 Frontier Tower",
+        "scale": "129명",
+        "talk": "",
+        "description": "Oh My OpenCode 커뮤니티의 첫 오프라인 Show & Tell."
+      },
+      "ignition2026": {
+        "title": "The Ignition 2026 :: YHHS × Hashed",
+        "location": "서울 Hashed 오피스 20F",
+        "scale": "113명",
+        "talk": "\"당신의 제미나이가 멍청한 이유\"",
+        "description": "주니어 창작자들이 프로젝트와 시행착오를 나누는 컨퍼런스."
+      }
+    }
+  },
   "showcase": {
     "navigationLabel": "쇼케이스 탐색",
     "projectsLabel": "프로젝트",
@@ -476,6 +576,10 @@
       "interactiveExperiments": {
         "title": "프로젝트와 실험",
         "description": "AI 인프라, 에이전트 도구, 작은 인터랙티브 실험."
+      },
+      "events": {
+        "title": "이벤트",
+        "description": "서울과 샌프란시스코에서 운영·공동주최한 밋업, 해커톤, 컨퍼런스."
       },
       "resume": {
         "title": "이력서",

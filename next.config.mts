@@ -86,6 +86,15 @@ const nextConfig: NextConfig = {
       ],
       source: "/assets/products/skateboard-stand/scenes/:path*",
     },
+    {
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+      source: "/assets/events/:path*",
+    },
   ],
   images: {
     formats: ["image/avif", "image/webp"],

@@ -542,7 +542,7 @@ test.describe("ko portfolio dark theme", () => {
   });
 });
 
-for (const destination of ["show", "resume"]) {
+for (const destination of ["show", "events", "resume"]) {
   test(`home link reaches ${destination}`, async ({ page }) => {
     await page.goto("/en");
     await page.getByTestId(`home-link-${destination}`).click();
@@ -551,6 +551,56 @@ for (const destination of ["show", "resume"]) {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 }
+
+test("events page scrubs events, filters via index drawer, and switches locale cleanly", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/events");
+  const eventsPage = page.getByTestId("events-page");
+  await expect(eventsPage).toBeVisible();
+  await expect(eventsPage.getByTestId("events-readout")).toBeVisible();
+  await expect(
+    eventsPage.getByTestId("events-scrubber").getByRole("radio")
+  ).toHaveCount(10);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    )
+  ).toBe(true);
+  await page.screenshot({
+    fullPage: true,
+    path: testInfo.outputPath("events-ko.png"),
+  });
+
+  await eventsPage.getByTestId("events-tick-omocon-seoul-hashed").click();
+  await expect(eventsPage.getByRole("heading", { level: 1 })).toHaveText(
+    "OmOCon Seoul with Hashed"
+  );
+
+  await eventsPage.getByTestId("events-index-toggle").click();
+  await expect(eventsPage.getByTestId("events-index-drawer")).toBeVisible();
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(10);
+
+  await eventsPage.getByTestId("events-filter-speaker").click();
+  await expect(page).toHaveURL("/events?role=speaker");
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(2);
+
+  await eventsPage.getByTestId("events-filter-created").click();
+  await expect(page).toHaveURL("/events?role=created");
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(3);
+
+  await eventsPage.getByTestId("events-filter-all").click();
+  await expect(page).toHaveURL("/events");
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(10);
+
+  await eventsPage.getByTestId("language-selector").click();
+  await page.getByRole("menuitem", { name: "English" }).click();
+  await expect(page).toHaveURL("/en/events");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    eventsPage.getByTestId("events-scrubber").getByRole("radio")
+  ).toHaveCount(10);
+});
 
 test("blog navigation and language menu preserve the current page", async ({
   page,
