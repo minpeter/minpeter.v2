@@ -52,6 +52,7 @@ export default async function Page() {
           navigationLabel={t("common.blogNavigation")}
           tools={<RssLink locale={locale} />}
         />
+        <h1 className="sr-only">{t("blogPageTitle")}</h1>
       </header>
       {/*
         Soft-nav / streaming shell: header + search placeholder + full post list.

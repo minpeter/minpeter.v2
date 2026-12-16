@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const t = await getTranslations();
   return (
-    <section className="flex flex-col gap-6">
+    <section className="mx-auto flex w-full max-w-[var(--measure)] flex-col gap-6 pt-26 pb-16">
       <div className={cn(styles.stagger_container, styles.fast)}>
         <Backlink href="/" text={t("back")} />
       </div>

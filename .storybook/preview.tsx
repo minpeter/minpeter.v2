@@ -1,5 +1,4 @@
 import type { Preview } from "@storybook/nextjs-vite";
-import { NextProvider } from "fumadocs-core/framework/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { NuqsTestingAdapter } from "nuqs/adapters/testing";
@@ -109,23 +108,21 @@ const preview: Preview = {
 
       return (
         <NuqsTestingAdapter>
-          <NextProvider>
-            <ThemeProvider defaultTheme={theme}>
-              <ThemeSync theme={theme}>
-                <NextIntlClientProvider
-                  locale={locale}
-                  messages={MESSAGES[locale]}
+          <ThemeProvider defaultTheme={theme}>
+            <ThemeSync theme={theme}>
+              <NextIntlClientProvider
+                locale={locale}
+                messages={MESSAGES[locale]}
+              >
+                <div
+                  className={`${geist.variable} ${geistMono.variable} bg-background text-foreground font-[family-name:var(--font-body)] antialiased`}
+                  lang={locale}
                 >
-                  <div
-                    className={`${geist.variable} ${geistMono.variable} bg-background text-foreground font-[family-name:var(--font-body)] antialiased`}
-                    lang={locale}
-                  >
-                    <Story />
-                  </div>
-                </NextIntlClientProvider>
-              </ThemeSync>
-            </ThemeProvider>
-          </NextProvider>
+                  <Story />
+                </div>
+              </NextIntlClientProvider>
+            </ThemeSync>
+          </ThemeProvider>
         </NuqsTestingAdapter>
       );
     },

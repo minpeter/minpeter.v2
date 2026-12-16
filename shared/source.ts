@@ -20,11 +20,11 @@ const blogDocs = defineDocs({
 const blogLoader = loader(blogDocs.toFumadocsSource(), {
   baseUrl: "/blog",
   i18n: {
-    defaultLanguage: "ko",
+    defaultLanguage: routing.defaultLocale,
     // Match next-intl `localePrefix: "as-needed"`: Korean URLs stay unprefixed,
     // so links never take a `/ko/...` → `/...` redirect hop.
     hideLocale: "default-locale",
-    languages: ["ko", "en", "ja"],
+    languages: [...routing.locales],
   },
 });
 

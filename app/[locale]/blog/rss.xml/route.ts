@@ -33,12 +33,14 @@ async function generateRssFeed(locale: Locale): Promise<string> {
   const items = sortedPosts
     .map((post) => {
       const title = escapeXml(post.data.title ?? "Untitled");
-      const link = `${baseUrl}${post.url}`;
+      const link = escapeXml(`${baseUrl}${post.url}`);
       const description = escapeXml(post.data.description ?? "");
       const pubDate = post.data.published.toUTCString();
       // Feed readers key items by guid: keep the historical always-prefixed
       // form so switching Korean links to /blog/... does not re-announce posts.
-      const guid = `${baseUrl}/${locale}/blog/${post.slugs.join("/")}`;
+      const guid = escapeXml(
+        `${baseUrl}/${locale}/blog/${post.slugs.join("/")}`
+      );
 
       return `    <item>
       <title>${title}</title>
@@ -63,11 +65,11 @@ async function generateRssFeed(locale: Locale): Promise<string> {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(siteConfig.title)}</title>
-    <link>${baseUrl}</link>
+    <link>${escapeXml(baseUrl)}</link>
     <description>${escapeXml(getSiteDescription(locale))}</description>
     <language>${langCode}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
-    <atom:link href="${baseUrl}${getLocalizedPath(locale, "/blog/rss.xml")}" rel="self" type="application/rss+xml"/>
+    <atom:link href="${escapeXml(`${baseUrl}${getLocalizedPath(locale, "/blog/rss.xml")}`)}" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>
 </rss>`;

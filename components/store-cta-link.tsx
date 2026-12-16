@@ -1,17 +1,10 @@
 "use client";
 
+import { sendGAEvent } from "@next/third-parties/google";
 import type { ReactNode } from "react";
 import { useCallback } from "react";
 
 import { buildTrackedSmartStoreUrl } from "@/shared/smartstore-url";
-
-interface GtagWindow extends Window {
-  gtag?: (
-    command: "event",
-    eventName: string,
-    params: Record<string, string>
-  ) => void;
-}
 
 interface StoreCtaLinkProps {
   children: ReactNode;
@@ -32,19 +25,12 @@ export function StoreCtaLink({
   );
 
   const handleClick = useCallback(() => {
-    const win = window as GtagWindow;
-    const params = {
+    sendGAEvent("event", "smartstore_cta_click", {
       brand: "petermade",
       intent,
       link_url: trackedHref,
       product_slug: productSlug,
-    };
-    if (typeof win.gtag === "function") {
-      win.gtag("event", "smartstore_cta_click", params);
-      return;
-    }
-    win.dataLayer = win.dataLayer ?? [];
-    win.dataLayer.push(["event", "smartstore_cta_click", params]);
+    });
   }, [intent, productSlug, trackedHref]);
 
   return (

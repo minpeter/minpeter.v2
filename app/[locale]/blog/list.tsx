@@ -172,10 +172,13 @@ export function BlogList({
         <label className="sr-only" htmlFor="blog-search">
           {t("searchPlaceholder")}
         </label>
-        <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+        <Search
+          aria-hidden="true"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
+        />
         <Input
           autoComplete="off"
-          className="placeholder:text-muted-foreground w-full bg-transparent px-10 py-4 text-sm focus:outline-none"
+          className="placeholder:text-muted-foreground"
           data-testid="blog-search"
           id="blog-search"
           onValueChange={handleQueryChange}
@@ -186,7 +189,10 @@ export function BlogList({
         {inputQuery ? (
           <div className="absolute top-1/2 right-3 flex h-4 w-4 -translate-y-1/2 items-center justify-center">
             {isSearching ? (
-              <Loader2 className="text-muted-foreground h-4 w-4 animate-spin" />
+              <Loader2
+                aria-hidden="true"
+                className="text-muted-foreground h-4 w-4 animate-spin"
+              />
             ) : (
               <InputClear
                 aria-label={t("common.clearSearch")}

@@ -3,21 +3,21 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { getLLMText } from "@/shared/get-llm-text";
-import { blog } from "@/shared/source";
+import { routing } from "@/shared/i18n/routing";
+import { getLocalizedPost, getLocalizedPosts } from "@/shared/source";
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: Promise<{ slug?: string[] }> }
+  { params }: { params: Promise<{ locale: string; slug?: string[] }> }
 ) {
-  const { slug } = await params;
-  const page = blog.getPage(slug);
+  const { locale, slug } = await params;
+  const page = getLocalizedPost(slug, locale);
 
   if (!page) {
     notFound();
   }
 
-  // Always return full content for individual blog posts
-  const content = await getLLMText(page, true);
+  const content = await getLLMText(page);
 
   return new NextResponse(content, {
     headers: {
@@ -27,5 +27,10 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return blog.generateParams();
+  return routing.locales.flatMap((locale) =>
+    getLocalizedPosts(locale).map((post) => ({
+      locale,
+      slug: post.slugs,
+    }))
+  );
 }

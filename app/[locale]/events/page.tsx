@@ -51,7 +51,7 @@ function LumaProfileLink({ label }: { label: string }) {
   );
 }
 
-export default async function Page(_props: PageProps<"/[locale]/events">) {
+export default async function Page() {
   const [rawLocale, t] = await Promise.all([getLocale(), getTranslations()]);
   const locale = resolveLocale(rawLocale);
 

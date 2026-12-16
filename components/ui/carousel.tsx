@@ -48,7 +48,10 @@ function CarouselContent({
 
   return (
     <UiCarouselViewport
-      className="[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden"
+      className={cn(
+        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        orientation === "horizontal" ? "overflow-x-auto" : "overflow-y-auto"
+      )}
       data-slot="carousel-viewport"
     >
       <UiCarouselContent

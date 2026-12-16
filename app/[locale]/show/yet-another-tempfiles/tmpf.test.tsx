@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 
+import type { MockInstance } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { UploadResponse } from "./tmpf-api";
 import {
@@ -8,53 +9,6 @@ import {
   TMPF_API_BASE,
   uploadFile,
 } from "./tmpf-api";
-
-type DownloadBody = () => Promise<Blob>;
-
-type DownloadRequest = (
-  url: string,
-  options: { readonly retry: 0; readonly timeout: false }
-) => { readonly blob: DownloadBody };
-
-type UploadBody = () => Promise<unknown>;
-
-type UploadRequest = (
-  url: string,
-  options: {
-    readonly body: FormData;
-    readonly retry: 0;
-    readonly timeout: false;
-  }
-) => { readonly json: UploadBody };
-
-const { mockBlob, mockCreate, mockGet, mockJson, mockPost } = vi.hoisted(() => {
-  const blob = vi.fn<DownloadBody>();
-  const get = vi.fn<DownloadRequest>(() => ({ blob }));
-  const json = vi.fn<UploadBody>();
-  const post = vi.fn<UploadRequest>(() => ({ json }));
-  const create = vi.fn(() => ({
-    get,
-    post,
-  }));
-
-  return {
-    mockBlob: blob,
-    mockCreate: create,
-    mockGet: get,
-    mockJson: json,
-    mockPost: post,
-  };
-});
-
-vi.mock("ky", () => ({
-  default: {
-    create: mockCreate,
-  },
-}));
-
-// `ky.create` runs once at module load; Vitest 5 clears mock calls before each
-// test (`clearMocks: true` default), so snapshot the import-time calls here.
-const createCallsAtImport = [...mockCreate.mock.calls];
 
 const originalCreateObjectUrl = Object.getOwnPropertyDescriptor(
   window.URL,
@@ -70,11 +24,10 @@ function makeFile(name: string) {
 }
 
 describe("uploadFile response validation", () => {
+  let fetchSpy: MockInstance<typeof fetch>;
+
   beforeEach(() => {
-    mockBlob.mockReset();
-    mockGet.mockClear();
-    mockJson.mockReset();
-    mockPost.mockClear();
+    fetchSpy = vi.spyOn(globalThis, "fetch");
   });
 
   afterEach(() => {
@@ -102,12 +55,24 @@ describe("uploadFile response validation", () => {
     }
   });
 
+  it("encodes folder and file segments in download and view URLs", () => {
+    expect(API_SUFFIX.DOWNLOAD("a/b", "my file#1?.txt")).toBe(
+      "/dl/a%2Fb/my%20file%231%3F.txt"
+    );
+    expect(API_SUFFIX.VIEW("a/b", "my file#1?.txt")).toBe(
+      "/view/a%2Fb/my%20file%231%3F.txt"
+    );
+  });
+
   it("returns the payload when the response has a valid shape", async () => {
     const payload = {
       files: [{ fileName: "a.txt" }, { fileName: "b.txt" }],
       folderId: "abc123",
     };
-    mockJson.mockResolvedValue(payload);
+    fetchSpy.mockResolvedValue({
+      json: () => Promise.resolve(payload),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toStrictEqual(
       payload
@@ -115,46 +80,67 @@ describe("uploadFile response validation", () => {
   });
 
   it("returns null when files is not an array", async () => {
-    mockJson.mockResolvedValue({
-      files: "not-an-array",
-      folderId: "abc123",
-    });
+    fetchSpy.mockResolvedValue({
+      json: () =>
+        Promise.resolve({
+          files: "not-an-array",
+          folderId: "abc123",
+        }),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
   });
 
   it("returns null when folderId is missing or not a string", async () => {
-    mockJson.mockResolvedValue({ files: [{ fileName: "a.txt" }] });
+    fetchSpy.mockResolvedValueOnce({
+      json: () => Promise.resolve({ files: [{ fileName: "a.txt" }] }),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
 
-    mockJson.mockResolvedValue({
-      files: [{ fileName: "a.txt" }],
-      folderId: 42,
-    });
+    fetchSpy.mockResolvedValueOnce({
+      json: () =>
+        Promise.resolve({
+          files: [{ fileName: "a.txt" }],
+          folderId: 42,
+        }),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
   });
 
   it("returns null when a file entry lacks a string fileName", async () => {
-    mockJson.mockResolvedValue({
-      files: [{ name: "a.txt" }],
-      folderId: "abc123",
-    });
+    fetchSpy.mockResolvedValue({
+      json: () =>
+        Promise.resolve({
+          files: [{ name: "a.txt" }],
+          folderId: "abc123",
+        }),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
   });
 
   it("returns null when the payload is null or a non-object", async () => {
-    mockJson.mockResolvedValue(null);
+    fetchSpy.mockResolvedValueOnce({
+      json: () => Promise.resolve(null),
+      ok: true,
+    } as Response);
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
 
-    mockJson.mockResolvedValue("ok");
+    fetchSpy.mockResolvedValueOnce({
+      json: () => Promise.resolve("ok"),
+      ok: true,
+    } as Response);
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
   });
 
   it("returns null when the request fails", async () => {
-    mockJson.mockRejectedValue(new Error("network down"));
+    fetchSpy.mockRejectedValue(new Error("network down"));
 
     await expect(uploadFile([makeFile("a.txt")])).resolves.toBeNull();
   });
@@ -165,21 +151,26 @@ describe("uploadFile response validation", () => {
       files: files.map((file) => ({ fileName: file.name })),
       folderId: "abc123",
     } satisfies UploadResponse;
-    mockJson.mockResolvedValue(payload);
+    fetchSpy.mockResolvedValue({
+      json: () => Promise.resolve(payload),
+      ok: true,
+    } as Response);
 
     await expect(uploadFile(files)).resolves.toStrictEqual(payload);
 
-    expect(mockPost).toHaveBeenCalledOnce();
-    const [call] = mockPost.mock.calls;
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    const [call] = fetchSpy.mock.calls;
     if (!call) {
       throw new TypeError("Expected one upload request");
     }
-    expect(createCallsAtImport).toStrictEqual([[{ baseUrl: TMPF_API_BASE }]]);
-    expect(call).toHaveLength(2);
-    expect(call[0]).toBe(API_SUFFIX.UPLOAD);
-    expect(call[1]).toMatchObject({ retry: 0, timeout: false });
+    expect(call[0]).toBe(`${TMPF_API_BASE}${API_SUFFIX.UPLOAD}`);
+    expect(call[1]?.method).toBe("POST");
     expect(call[1]).not.toHaveProperty("headers");
-    expect([...call[1].body.entries()]).toStrictEqual(
+    const requestBody = call[1]?.body;
+    if (!(requestBody instanceof FormData)) {
+      throw new TypeError("Expected multipart FormData body");
+    }
+    expect([...requestBody.entries()]).toStrictEqual(
       files.map((file) => ["file", file])
     );
   });
@@ -205,13 +196,15 @@ describe("uploadFile response validation", () => {
       .spyOn(HTMLAnchorElement.prototype, "click")
       .mockImplementation(() => undefined);
     const remove = vi.spyOn(Element.prototype, "remove");
-    mockBlob.mockResolvedValue(sourceBlob);
+    fetchSpy.mockResolvedValue({
+      blob: () => Promise.resolve(sourceBlob),
+      ok: true,
+    } as Response);
 
     await expect(downloadFile("folder", "a.txt")).resolves.toBeUndefined();
 
-    expect(mockGet).toHaveBeenCalledWith(
-      API_SUFFIX.DOWNLOAD("folder", "a.txt"),
-      { retry: 0, timeout: false }
+    expect(fetchSpy).toHaveBeenCalledWith(
+      `${TMPF_API_BASE}${API_SUFFIX.DOWNLOAD("folder", "a.txt")}`
     );
     const anchor = append.mock.calls[0]?.[0];
     if (!(anchor instanceof HTMLAnchorElement)) {
@@ -244,28 +237,28 @@ describe("uploadFile response validation", () => {
 
   it.each([
     {
-      arrange(error: Error) {
-        mockGet.mockImplementationOnce(() => {
-          throw error;
-        });
+      arrange(spy: typeof fetchSpy, error: Error) {
+        spy.mockRejectedValueOnce(error);
       },
       stage: "request",
     },
     {
-      arrange(error: Error) {
-        mockBlob.mockRejectedValueOnce(error);
+      arrange(spy: typeof fetchSpy, error: Error) {
+        spy.mockResolvedValueOnce({
+          blob: () => Promise.reject(error),
+          ok: true,
+        } as Response);
       },
       stage: "blob body",
     },
   ])("propagates $stage failures", async ({ arrange }) => {
     const requestError = new Error("download unavailable");
-    arrange(requestError);
+    arrange(fetchSpy, requestError);
 
     await expect(downloadFile("folder", "a.txt")).rejects.toBe(requestError);
 
-    expect(mockGet).toHaveBeenCalledWith(
-      API_SUFFIX.DOWNLOAD("folder", "a.txt"),
-      { retry: 0, timeout: false }
+    expect(fetchSpy).toHaveBeenCalledWith(
+      `${TMPF_API_BASE}${API_SUFFIX.DOWNLOAD("folder", "a.txt")}`
     );
   });
 });

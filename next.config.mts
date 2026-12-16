@@ -23,11 +23,7 @@ const nextConfig: NextConfig = {
     // Never enable in real production deploys.
     exposeTestingApiInProductionBuild: process.env.EXPOSE_TESTING_API === "1",
     globalNotFound: true,
-    optimizePackageImports: [
-      "lucide-react",
-      "@radix-ui/react-icons",
-      "react-icons",
-    ],
+    optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
   },
   headers: () => [
     {

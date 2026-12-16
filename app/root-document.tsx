@@ -1,7 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { NextProvider } from "fumadocs-core/framework/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next";
 import type { ReactNode } from "react";
@@ -71,18 +70,16 @@ export function RootDocument({ children, lang }: RootDocumentProps) {
         )}
         suppressHydrationWarning
       >
-        <NextProvider>
-          <ThemeProvider defaultTheme="light">
-            <ThemeFavicon />
-            <NuqsAdapter>
-              <main className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 font-sans sm:px-8 lg:px-12">
-                {children}
-              </main>
+        <ThemeProvider defaultTheme="light">
+          <ThemeFavicon />
+          <NuqsAdapter>
+            <main className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 font-sans sm:px-8 lg:px-12">
+              {children}
+            </main>
 
-              <Footer locale={lang} />
-            </NuqsAdapter>
-          </ThemeProvider>
-        </NextProvider>
+            <Footer locale={lang} />
+          </NuqsAdapter>
+        </ThemeProvider>
         {isProduction && isVercel ? (
           <>
             <Analytics />

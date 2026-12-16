@@ -1,8 +1,8 @@
+import type { Route } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { routing } from "@/shared/i18n/routing";
-import { resolveLocale } from "@/shared/utils/metadata";
+import { getLocalizedPath, resolveLocale } from "@/shared/utils/metadata";
 import { cn } from "@/shared/utils/tailwind";
 
 import { ModeToggle } from "./theme-toggle";
@@ -34,11 +34,7 @@ export default async function Footer({
         <span className="whitespace-nowrap">
           <Link
             className={linkClassName}
-            href={
-              resolvedLocale === routing.defaultLocale
-                ? "/blog"
-                : `/${resolvedLocale}/blog`
-            }
+            href={getLocalizedPath(resolvedLocale, "/blog") as Route}
           >
             {t("common.notes")}
           </Link>

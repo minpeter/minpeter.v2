@@ -8,38 +8,42 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@ui-sdk/react/dialog";
-import type { ImageProps } from "fumadocs-core/framework";
-import { Image } from "fumadocs-core/framework";
+import type { ImageProps as NextImageProps } from "next/image";
+import NextImage from "next/image";
 import { useTranslations } from "next-intl";
 import type { ImgHTMLAttributes } from "react";
 
-function getImageSrc(src: ImageProps["src"]): string {
+type ImageSrc = NextImageProps["src"];
+
+function getImageSrc(src: ImageSrc): string {
   if (typeof src === "string") {
     return src;
   }
-  if (src && typeof src === "object") {
-    if ("default" in src && src.default && typeof src.default === "object") {
-      return (src.default as { src: string }).src;
-    }
-    if ("src" in src && typeof src.src === "string") {
-      return src.src;
-    }
+  if ("default" in src) {
+    return src.default.src;
   }
-  return "";
+  return src.src;
 }
 
-type ImageZoomProps = ImageProps &
-  Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height">;
+type ImageZoomProps = Omit<NextImageProps, "alt" | "src"> &
+  Omit<ImgHTMLAttributes<HTMLImageElement>, "height" | "src" | "width"> & {
+    alt?: string;
+    src: ImageSrc;
+  };
 
 export function ImageZoom({
   alt = "",
   className,
+  height,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 900px",
   src,
+  width,
   ...props
 }: ImageZoomProps) {
   const t = useTranslations("mdx");
   const fullSrc = getImageSrc(src);
+  const canUseNextImage =
+    typeof src !== "string" || (width !== undefined && height !== undefined);
 
   return (
     <Dialog>
@@ -48,13 +52,26 @@ export function ImageZoom({
         className="focus-visible:ring-ring block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left focus-visible:ring-2 focus-visible:outline-none"
         data-image-zoom=""
       >
-        <Image
-          alt={alt}
-          className={className}
-          sizes={sizes}
-          src={src}
-          {...props}
-        />
+        {canUseNextImage ? (
+          <NextImage
+            alt={alt}
+            className={className}
+            height={height}
+            sizes={sizes}
+            src={src}
+            width={width}
+            {...props}
+          />
+        ) : (
+          // biome-ignore lint/performance/noImgElement: Arbitrary external MDX images without intrinsic dimensions cannot use next/image.
+          // biome-ignore lint/correctness/useImageSize: Dimensions are unknown for raw markdown URLs.
+          <img
+            alt={alt}
+            className={className}
+            src={fullSrc}
+            {...(props as ImgHTMLAttributes<HTMLImageElement>)}
+          />
+        )}
       </DialogTrigger>
       <DialogBackdrop className="bg-fd-background fixed inset-0 z-50" />
       <DialogContent className="text-fd-foreground fixed inset-0 z-50 flex flex-col items-center justify-center p-5 outline-none">

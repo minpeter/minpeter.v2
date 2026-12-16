@@ -59,7 +59,7 @@ const SHOWCASE_GROUPS = [
   },
 ] as const;
 
-export default async function Page(_props: PageProps<"/[locale]/show">) {
+export default async function Page() {
   const t = await getTranslations();
   return (
     <section className="site-page">

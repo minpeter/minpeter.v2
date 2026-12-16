@@ -120,16 +120,16 @@ export function Countdown() {
       role="timer"
     >
       {labels.map(({ key, label }) => (
-        <div className="border-foreground/15 border-t pt-4" key={label}>
+        <div className="border-t border-[var(--line-strong)] pt-4" key={key}>
           <span className="block font-mono text-2xl tracking-[-0.05em] tabular-nums sm:text-[1.75rem]">
             {String(remainingTime[key]).padStart(2, "0")}
           </span>
-          <span className="text-muted-foreground mt-1 block text-[0.6875rem] tracking-[0.08em] uppercase">
+          <span className="text-muted-foreground mt-1 block tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
             {label}
           </span>
         </div>
       ))}
-      <p className="text-muted-foreground col-span-full text-[0.6875rem] leading-relaxed">
+      <p className="text-muted-foreground col-span-full leading-relaxed text-[length:var(--text-caption)]">
         {t("caption", {
           year: String(new Date(targetTimestamp).getFullYear()),
         })}

@@ -1,59 +1,9 @@
 "use client";
 
 import type { PointerEvent as ReactPointerEvent } from "react";
-import {
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { isPointInTriangle } from "@/shared/utils/geometry";
-
-const TOUCH_POINTER_QUERY = "(any-pointer: coarse)";
-
-const noopUnsubscribe = (): void => undefined;
-
-function hasTouchPointer(): boolean {
-  return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia(TOUCH_POINTER_QUERY).matches
-  );
-}
-
-function getTouchDeviceSnapshot(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  return (
-    "ontouchstart" in window ||
-    navigator.maxTouchPoints > 0 ||
-    hasTouchPointer()
-  );
-}
-
-function getServerTouchDeviceSnapshot(): boolean {
-  return false;
-}
-
-function subscribeToTouchDevice(onStoreChange: () => void): () => void {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function"
-  ) {
-    return noopUnsubscribe;
-  }
-
-  const touchPointerQuery = window.matchMedia(TOUCH_POINTER_QUERY);
-
-  touchPointerQuery.addEventListener("change", onStoreChange);
-
-  return () => {
-    touchPointerQuery.removeEventListener("change", onStoreChange);
-  };
-}
 
 interface UseHoverDropdownOptions {
   closeDelay?: number;
@@ -69,8 +19,6 @@ interface UseHoverDropdownReturn {
   handleMouseLeave: (event: ReactPointerEvent<HTMLButtonElement>) => void;
   handleOpenChange: (open: boolean) => void;
   isOpen: boolean;
-  isTouchDevice: boolean;
-  setIsOpen: (open: boolean) => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }
 
@@ -84,11 +32,6 @@ export function useHoverDropdown(
   } = options;
 
   const [isOpen, setIsOpen] = useState(false);
-  const isTouchDevice = useSyncExternalStore(
-    subscribeToTouchDevice,
-    getTouchDeviceSnapshot,
-    getServerTouchDeviceSnapshot
-  );
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -222,8 +165,8 @@ export function useHoverDropdown(
     }, closeDelay);
   };
 
-  // Keep Radix's click, touch, keyboard, outside-click, and Escape interactions
-  // in sync with the controlled state. Pointer hover is handled above.
+  // Keep menu click, touch, keyboard, outside-click, and Escape interactions
+  // in sync with controlled state. Pointer hover is handled above.
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
   };
@@ -236,8 +179,6 @@ export function useHoverDropdown(
     handleMouseLeave,
     handleOpenChange,
     isOpen,
-    isTouchDevice,
-    setIsOpen,
     triggerRef,
   };
 }

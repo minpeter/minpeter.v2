@@ -44,7 +44,7 @@ describe("Proxy", () => {
     expect(shouldExclude("/favicon.ico")).toBeTruthy();
     expect(shouldExclude("/_next/static")).toBeTruthy();
     expect(shouldExclude("/_next/image")).toBeTruthy();
-    expect(shouldExclude("/assets/images/main-image-1.jpg")).toBeTruthy();
+    expect(shouldExclude("/assets/signature-mark.svg")).toBeTruthy();
     expect(shouldExclude("/.well-known/vercel/flags")).toBeTruthy();
   });
 

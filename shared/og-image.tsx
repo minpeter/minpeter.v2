@@ -226,6 +226,18 @@ const OgImage = ({
   </div>
 );
 
+const fontCache = new Map<"ja" | "ko", Promise<Buffer>>();
+
+function loadFusionPixelFont(locale: string): Promise<Buffer> {
+  const key = locale === "ja" ? "ja" : "ko";
+  let cached = fontCache.get(key);
+  if (!cached) {
+    cached = readFile(fusionPixelFontUrls[key]);
+    fontCache.set(key, cached);
+  }
+  return cached;
+}
+
 export const createOgImageResponse = async ({
   detail = "WWW",
   locale,
@@ -239,9 +251,7 @@ export const createOgImageResponse = async ({
   const resolvedTitleSize = getOgTitleSize(
     getOgTitleVisualWidth(localizedTitle)
   );
-  const fusionPixelFontData = await readFile(
-    locale === "ja" ? fusionPixelFontUrls.ja : fusionPixelFontUrls.ko
-  );
+  const fusionPixelFontData = await loadFusionPixelFont(locale);
 
   return new ImageResponse(
     <OgImage

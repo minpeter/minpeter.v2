@@ -33,7 +33,7 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
   return (
     <section
       aria-labelledby="error-title"
-      className="mx-auto w-full max-w-lg py-20 font-[family-name:var(--font-geist),Arial,sans-serif] sm:py-26"
+      className="mx-auto w-full max-w-lg py-20 font-[family-name:var(--font-body)] sm:py-26"
       data-testid="error-panel"
     >
       <div

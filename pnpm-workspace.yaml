@@ -20,7 +20,6 @@ overrides:
   minimatch: "^11.0.1"
   source-map-js: ">=1.2.2"
   vite: ">=8.1.6"
-  "ws@>=7.0.0 <7.5.14": "^7.5.14"
 
 allowBuilds:
   "@parcel/watcher": true

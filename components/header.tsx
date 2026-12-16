@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 
@@ -7,6 +5,7 @@ import { ViewTransition } from "@/components/view-transition";
 import { Link } from "@/shared/i18n/navigation";
 import styles from "@/shared/styles/stagger-fade-in.module.css";
 import { cn } from "@/shared/utils/tailwind";
+
 import { LanguageSelector } from "./language-selector";
 import { Backlink } from "./link";
 
@@ -16,7 +15,6 @@ interface HeaderProps {
     /** Locale-agnostic pathname; the locale prefix is applied by next-intl. */
     href: string;
     text: string;
-    onNavigate?: (e: React.MouseEvent) => void;
   };
   rightContent?: ReactNode;
   title?: string;
@@ -42,11 +40,7 @@ export default function Header({
     >
       <div className="flex items-center justify-between font-mono text-[11px] tracking-[-0.05em] uppercase">
         {link ? (
-          <Backlink
-            href={link.href}
-            onNavigate={link.onNavigate}
-            text={link.text}
-          />
+          <Backlink href={link.href} text={link.text} />
         ) : (
           <Link className="tap-target" href="/">
             minpeter
