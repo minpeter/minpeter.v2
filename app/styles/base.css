@@ -186,6 +186,12 @@
   summary {
     cursor: pointer;
   }
+
+  /* Single site-wide keyboard focus ring across light, dark, and store surfaces. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 @layer base {

@@ -22,7 +22,7 @@ export function Backlink({
   return (
     <Link
       aria-label={resolvedAriaLabel}
-      className="tap-target text-muted-foreground hover:bg-secondary focus-visible:ring-ring inline-block w-fit rounded-md px-0.5 text-sm underline focus-visible:ring-2 focus-visible:outline-none"
+      className="tap-target text-muted-foreground hover:bg-secondary inline-block w-fit rounded-md px-0.5 text-sm underline"
       href={href}
       prefetch={prefetch}
     >

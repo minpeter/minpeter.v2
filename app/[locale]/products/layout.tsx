@@ -21,12 +21,15 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
     <div className="store dark" data-store>
       <StoreThemeColor />
       <header className="store-header">
-        <Link className="store-header-home store-label tap-target" href="/">
+        <Link
+          className="store-header-home store-label tap-target rounded-sm"
+          href="/"
+        >
           minpeter
         </Link>
         <Link
           aria-label={t("navigationLabel")}
-          className="tap-target inline-flex"
+          className="tap-target inline-flex rounded-sm"
           href="/products"
         >
           <Image
@@ -39,7 +42,11 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
             width={28}
           />
         </Link>
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <span aria-hidden="true" className="inline-block h-[22px] w-11" />
+          }
+        >
           <LanguageSelector className="text-xs" />
         </Suspense>
       </header>

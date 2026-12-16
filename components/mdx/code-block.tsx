@@ -92,7 +92,7 @@ function CopyButton({
     <Button
       aria-live="polite"
       className={cn(
-        "hover:text-fd-accent-foreground focus-visible:ring-fd-ring data-[checked]:text-fd-accent-foreground inline-flex items-center justify-center rounded-md p-1 text-sm font-medium transition-colors duration-100 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
+        "hover:text-fd-accent-foreground data-[checked]:text-fd-accent-foreground inline-flex items-center justify-center rounded-md p-1 text-sm font-medium transition-colors duration-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
         className
       )}
       data-checked={checked || undefined}
@@ -188,7 +188,7 @@ export function CodeBlock({
         {...viewportProps}
         aria-label={title ?? t("codeBlock")}
         className={cn(
-          "fd-scroll-container focus-visible:ring-fd-ring max-h-[600px] overflow-auto py-3.5 text-[0.8125rem] focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset",
+          "fd-scroll-container max-h-[600px] overflow-auto py-3.5 text-[0.8125rem] focus-visible:-outline-offset-2",
           viewportProps.className
         )}
         ref={areaRef}

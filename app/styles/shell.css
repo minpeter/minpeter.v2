@@ -44,7 +44,6 @@
 
   .site-logo-link:hover,
   .site-logo-link:focus-visible {
-    outline: none;
     background-color: hsl(var(--secondary));
     opacity: 1;
   }
@@ -83,30 +82,6 @@
   .site-tool:hover {
     color: hsl(var(--primary));
     background-color: hsl(var(--secondary));
-  }
-
-  .site-tool:focus {
-    outline: none;
-  }
-
-  .site-tool:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-  }
-
-  /* Keyboard focus. The hover wash alone is too close to the page colour to
-     show where focus is, so focus-visible also draws a ring. */
-  :is(
-    .site-logo-link,
-    .home-link,
-    .home-social-link,
-    .home-more-link,
-    .showcase-item-link,
-    .resume-entry-link,
-    .resume-contact-link,
-    .resume-home-link
-  ):focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
   }
 
   .site-intro {

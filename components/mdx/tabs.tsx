@@ -109,7 +109,7 @@ export function Tab({ children, className, value }: MdxTabProps) {
   return (
     <UiTabsPanel
       className={cn(
-        "bg-fd-background prose-no-margin rounded-xl p-4 text-[0.9375rem] outline-none [&>figure:only-child]:-m-4 [&>figure:only-child]:border-none",
+        "bg-fd-background prose-no-margin rounded-xl p-4 text-[0.9375rem] focus-visible:-outline-offset-2 [&>figure:only-child]:-m-4 [&>figure:only-child]:border-none",
         className
       )}
       value={escapeValue(resolved)}

@@ -136,11 +136,6 @@
     z-index: 1;
   }
 
-  .project-screen:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
-  }
-
   .project-screen-fan:is(:hover, :has(:focus-visible)) .project-screen {
     transform: translate(
         var(--screen-x),

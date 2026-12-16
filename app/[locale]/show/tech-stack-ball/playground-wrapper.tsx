@@ -81,7 +81,11 @@ export function PlaygroundWrapper({ className, h, w }: PlaygroundProps) {
   return (
     <>
       <div className="border-foreground/10 bg-secondary/20 overflow-hidden rounded-lg border">
-        <div ref={frameRef} style={{ aspectRatio: `${w} / ${h}` }}>
+        <div
+          aria-busy={dimensions === null || undefined}
+          ref={frameRef}
+          style={{ aspectRatio: `${w} / ${h}` }}
+        >
           {dimensions ? (
             <Playground
               className={className}
@@ -97,7 +101,7 @@ export function PlaygroundWrapper({ className, h, w }: PlaygroundProps) {
       <div className="text-muted-foreground mt-3 flex items-center justify-between gap-4 text-[0.6875rem] leading-relaxed">
         <p>{t("instruction")}</p>
         <button
-          className="hover:bg-secondary hover:text-foreground focus-visible:ring-ring inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="hover:bg-secondary hover:text-foreground inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-1 transition-colors"
           onClick={handleReplay}
           type="button"
         >

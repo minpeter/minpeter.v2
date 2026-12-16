@@ -170,7 +170,7 @@ export function ModCodeBlock({
       <div className="bg-fd-card relative overflow-hidden rounded-xl border">
         <div className="absolute top-2.5 right-2.5 z-10">
           <Button
-            className="tap-target bg-fd-card text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:ring-fd-ring rounded-md border px-2 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="tap-target bg-fd-card text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground rounded-md border px-2 py-1 text-xs font-medium transition-colors"
             onClick={handleCopy}
             pendingAnnouncement=""
           >
@@ -201,7 +201,7 @@ export function ModCodeBlock({
                       aria-label={t("valueFor", { name: segment.content })}
                       autoComplete="off"
                       autoFocus
-                      className="bg-secondary text-foreground focus-visible:ring-fd-ring inline h-5 rounded-md px-1.5 py-0.5 leading-tight focus-visible:ring-2 focus-visible:outline-none"
+                      className="bg-secondary text-foreground inline h-5 rounded-md px-1.5 py-0.5 leading-tight"
                       data-segment-key={segment.content}
                       key={segment.id}
                       onBlur={handleSegmentBlur}
@@ -219,7 +219,7 @@ export function ModCodeBlock({
 
                 return (
                   <Button
-                    className="bg-secondary focus-visible:ring-fd-ring cursor-pointer rounded-md px-1.5 py-0.5 leading-tight text-blue-700 hover:bg-blue-700 hover:text-white focus-visible:ring-2 focus-visible:outline-none dark:text-blue-400 dark:hover:bg-blue-700 dark:hover:text-white"
+                    className="bg-secondary cursor-pointer rounded-md px-1.5 py-0.5 leading-tight text-blue-700 hover:bg-blue-700 hover:text-white dark:text-blue-400 dark:hover:bg-blue-700 dark:hover:text-white"
                     data-segment-index={index}
                     key={segment.id}
                     onClick={handleSegmentActivate}

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
 
 import { ShowcaseDetailHeader } from "@/components/showcase-detail-header";
-import { Skeleton } from "@/components/ui/skeleton";
 import { createMetadata, createSectionImage } from "@/shared/utils/metadata";
 
 import { PlaygroundWrapper } from "./playground-wrapper";
@@ -37,13 +35,11 @@ export default async function Page() {
         title={t("showcase.items.techStack.title")}
       />
 
-      <Suspense fallback={<Skeleton className="h-[400px] w-full rounded-lg" />}>
-        <PlaygroundWrapper
-          className="rounded-none border-0 bg-transparent shadow-none"
-          h={400}
-          w={800}
-        />
-      </Suspense>
+      <PlaygroundWrapper
+        className="rounded-none border-0 bg-transparent shadow-none"
+        h={400}
+        w={800}
+      />
     </section>
   );
 }

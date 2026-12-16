@@ -25,7 +25,7 @@ export default function Loading() {
             className="aspect-[2/3] w-full rounded-none"
             outline={item.outline}
           />
-          <div className="store-card-caption store-label opacity-100">
+          <div className="store-card-caption store-label">
             <Skeleton className="store-skeleton-label w-20 rounded-none" />
             <Skeleton className="store-skeleton-label w-24 rounded-none" />
           </div>

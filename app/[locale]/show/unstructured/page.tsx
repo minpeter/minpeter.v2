@@ -47,7 +47,7 @@ export default async function Page() {
               className={cn(
                 styles.demo,
                 styles.stack,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
               // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.
@@ -84,7 +84,7 @@ export default async function Page() {
               className={cn(
                 styles.demo,
                 styles.depth,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
               // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.
@@ -135,7 +135,7 @@ export default async function Page() {
               className={cn(
                 styles.demo,
                 styles.side,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
               // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.

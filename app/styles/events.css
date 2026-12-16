@@ -476,18 +476,6 @@ body:has(
     border-top: 1px solid var(--line);
   }
 
-  :is(
-    .events-inline-link,
-    .events-scrubber-tick,
-    .events-stepper-btn,
-    .events-filter-option,
-    .events-index-close,
-    .events-index-row
-  ):focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-  }
-
   /* Compact landscape tablets (e.g. iPad 1024×768) */
   @media (min-width: 640px) and (max-width: 1180px) and (orientation: landscape) {
     .events-readout {

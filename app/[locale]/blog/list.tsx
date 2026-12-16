@@ -191,12 +191,12 @@ export function BlogList({
             {isSearching ? (
               <Loader2
                 aria-hidden="true"
-                className="text-muted-foreground h-4 w-4 animate-spin"
+                className="text-muted-foreground h-4 w-4 animate-spin motion-reduce:animate-none"
               />
             ) : (
               <InputClear
                 aria-label={t("common.clearSearch")}
-                className="tap-target text-muted-foreground hover:text-foreground focus-visible:ring-ring flex h-4 w-4 items-center justify-center rounded focus-visible:ring-2 focus-visible:outline-none"
+                className="tap-target text-muted-foreground hover:text-foreground flex h-4 w-4 items-center justify-center rounded"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </InputClear>

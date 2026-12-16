@@ -37,7 +37,11 @@ export default async function Page() {
         title={t("showcase.items.newYear.title")}
       />
 
-      <Suspense fallback={<Skeleton className="h-40 w-full rounded-lg" />}>
+      <Suspense
+        fallback={
+          <Skeleton aria-busy="true" className="h-40 w-full rounded-sm" />
+        }
+      >
         <Countdown />
       </Suspense>
     </section>

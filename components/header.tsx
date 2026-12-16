@@ -42,14 +42,18 @@ export default function Header({
         {link ? (
           <Backlink href={link.href} text={link.text} />
         ) : (
-          <Link className="tap-target" href="/">
+          <Link className="tap-target rounded-sm" href="/">
             minpeter
           </Link>
         )}
         <div className="text-foreground/80 flex items-center gap-2">
           {rightContent}
           {rightContent ? <span>·</span> : null}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <span aria-hidden="true" className="inline-block h-[22px] w-11" />
+            }
+          >
             <LanguageSelector className="in-[.blog-post-page]:text-[0.8125rem]" />
           </Suspense>
         </div>

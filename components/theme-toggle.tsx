@@ -26,7 +26,7 @@ export function ModeToggle({ label }: { label: string }) {
   return (
     <Toggle
       aria-label={label}
-      className="tap-target focus-visible:ring-ring relative ml-1 flex h-6 w-6 items-center justify-center rounded focus-visible:ring-2 focus-visible:outline-none pointer-coarse:ml-3.5"
+      className="tap-target relative ml-1 flex h-6 w-6 items-center justify-center rounded pointer-coarse:ml-3.5"
       data-theme-toggle=""
       onPressedChange={handlePressedChange}
       pressed={isDark}

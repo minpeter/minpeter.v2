@@ -154,7 +154,7 @@ export function ImageCarousel({
           {images.map((src, index) => (
             <CarouselIndicator
               aria-label={`Go to slide ${index + 1}`}
-              className="bg-muted-foreground/30 hover:bg-muted-foreground/50 focus-visible:ring-ring data-[selected]:bg-foreground h-1.5 w-1.5 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none data-[selected]:w-3"
+              className="bg-muted-foreground/30 hover:bg-muted-foreground/50 data-[selected]:bg-foreground h-1.5 w-1.5 rounded-full transition-all data-[selected]:w-3"
               key={src}
               page={index + 1}
             />

@@ -57,7 +57,7 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
 
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <button
-          className="bg-foreground text-background focus-visible:outline-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="bg-foreground text-background inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 transition-opacity hover:opacity-80"
           onClick={needsReload ? reloadPage : retry}
           type="button"
         >
@@ -66,7 +66,7 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
         </button>
         {/* A document navigation also works when the client router is broken. */}
         <a
-          className="text-muted-foreground hover:text-foreground focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors"
           href={backHref}
         >
           <ArrowLeft aria-hidden="true" size={14} />

@@ -75,7 +75,7 @@ export function PostFooter({
       <div className="flex justify-between">
         {previousPost ? (
           <NavLink
-            className="text-primary hover:bg-secondary focus-visible:ring-ring max-w-[45%] truncate rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-3"
+            className="text-primary hover:bg-secondary max-w-[45%] truncate rounded-md px-2 py-1 pointer-coarse:py-3"
             href={previousPost.url as Route}
             prefetch
             transitionTypes={["slide-back"]}
@@ -88,7 +88,7 @@ export function PostFooter({
 
         {nextPost ? (
           <NavLink
-            className="text-primary hover:bg-secondary focus-visible:ring-ring max-w-[45%] truncate rounded-md px-2 py-1 focus-visible:ring-2 focus-visible:outline-none pointer-coarse:py-3"
+            className="text-primary hover:bg-secondary max-w-[45%] truncate rounded-md px-2 py-1 pointer-coarse:py-3"
             href={nextPost.url as Route}
             prefetch
             transitionTypes={["slide-forward"]}

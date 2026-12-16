@@ -10,6 +10,11 @@
     position: relative;
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--line-strong);
+    transition: border-color 150ms ease;
+  }
+
+  .fieldnotes-search:focus-within {
+    border-bottom-color: var(--ink);
   }
 
   .fieldnotes-search input {
@@ -19,9 +24,10 @@
     line-height: 1.26;
     color: var(--ink);
     background: transparent;
+    border-radius: 0.25rem;
   }
 
-  .fieldnotes-search input:focus {
+  .fieldnotes-search input:focus:not(:focus-visible) {
     outline: none;
   }
 
@@ -83,12 +89,7 @@
 
   .post-row:hover,
   .post-row:focus-visible {
-    outline: none;
     background-color: hsl(var(--secondary));
-  }
-
-  .post-row:focus-visible {
-    outline: 2px solid hsl(var(--ring));
   }
 
   .post-row-text {

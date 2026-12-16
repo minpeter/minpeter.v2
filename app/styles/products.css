@@ -87,7 +87,6 @@ body:has(
   .store-header-home:hover,
   .store-header-home:focus-visible {
     color: hsl(var(--foreground));
-    outline: none;
   }
 
   .store-header > :last-child {
@@ -116,21 +115,6 @@ body:has(
   .store-card {
     position: relative;
     display: block;
-    outline: none;
-  }
-
-  /* Inset frame on keyboard focus, as on vercel.store. */
-  .store-card::after {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    content: "";
-    border: 1px solid hsl(var(--foreground));
-    opacity: 0;
-  }
-
-  .store-card:focus-visible::after {
-    opacity: 1;
   }
 
   /* Name over license: a grid cell is only ~160px wide on phones. */
@@ -211,7 +195,6 @@ body:has(
 
   .store-button:hover,
   .store-button:focus-visible {
-    outline: none;
     border-color: hsl(var(--foreground));
   }
 
@@ -364,10 +347,9 @@ body:has(
   .store-custom-kit[data-selected="true"]::after {
     background: hsl(var(--foreground));
   }
-  .store-custom-option:focus-visible,
   .store-custom-option:has(input:focus-visible) {
-    outline: 2px solid hsl(var(--foreground));
-    outline-offset: 3px;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
   .store-custom-swatch {
     display: block;
@@ -391,10 +373,6 @@ body:has(
     min-height: 2.75rem;
     padding-block: 0.875rem;
     cursor: pointer;
-  }
-  .store-custom-details summary:focus-visible {
-    outline: 2px solid hsl(var(--foreground));
-    outline-offset: 3px;
   }
   .store-custom-details-body {
     display: grid;
@@ -543,10 +521,9 @@ body:has(
     border-color: hsl(var(--foreground));
   }
 
-  .store-view-option:focus-visible,
   .store-view-option:has(input:focus-visible) {
-    outline: 2px solid hsl(var(--foreground));
-    outline-offset: 3px;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .store-actions-single {
@@ -817,8 +794,6 @@ body:has(
 
   .store-aeo-link:focus-visible {
     color: hsl(var(--foreground));
-    outline: 2px solid hsl(var(--foreground));
-    outline-offset: 3px;
   }
 
   .store-aeo-faq {

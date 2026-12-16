@@ -49,7 +49,7 @@ export function ImageZoom({
     <Dialog>
       <DialogTrigger
         aria-label={alt || t("imageViewer")}
-        className="focus-visible:ring-ring block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left focus-visible:ring-2 focus-visible:outline-none"
+        className="block w-full cursor-zoom-in rounded-sm border-0 bg-transparent p-0 text-left"
         data-image-zoom=""
       >
         {canUseNextImage ? (
@@ -78,7 +78,7 @@ export function ImageZoom({
         <DialogTitle className="sr-only">{alt || t("imageViewer")}</DialogTitle>
         <DialogClose
           aria-label={t("close")}
-          className="focus-visible:ring-fd-ring flex h-full w-full cursor-zoom-out items-center justify-center border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:outline-none"
+          className="flex h-full w-full cursor-zoom-out items-center justify-center border-0 bg-transparent p-0 focus-visible:-outline-offset-2"
         >
           {/* biome-ignore lint/performance/noImgElement: Fullscreen modal shows intrinsic aspect ratio across arbitrary MDX assets. */}
           {/* biome-ignore lint/correctness/useImageSize: Fullscreen modal overlays viewport without causing layout shift. */}

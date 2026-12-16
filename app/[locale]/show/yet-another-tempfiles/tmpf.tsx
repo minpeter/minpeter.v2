@@ -113,7 +113,10 @@ export default function TmpfUI() {
           className="text-muted-foreground flex items-center gap-2 text-xs"
           role="status"
         >
-          <ReloadIcon aria-hidden="true" className="size-3.5 animate-spin" />
+          <ReloadIcon
+            aria-hidden="true"
+            className="size-3.5 animate-spin motion-reduce:animate-none"
+          />
           {t("uploading")}
         </div>
       ) : null}
@@ -137,7 +140,7 @@ export default function TmpfUI() {
             {uploaded.files.map((f) => (
               <li key={f.fileName}>
                 <a
-                  className="group hover:text-muted-foreground focus-visible:ring-ring flex min-w-0 items-center gap-3 rounded-sm py-3 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  className="group hover:text-muted-foreground flex min-w-0 items-center gap-3 rounded-sm py-3 text-sm transition-colors"
                   href={`${TMPF_API_BASE}${API_SUFFIX.VIEW(uploaded.folderId, f.fileName)}`}
                   rel="noreferrer noopener"
                   target="_blank"
@@ -179,7 +182,7 @@ export default function TmpfUI() {
               {downloading ? (
                 <ReloadIcon
                   aria-hidden="true"
-                  className="size-4 animate-spin"
+                  className="size-4 animate-spin motion-reduce:animate-none"
                 />
               ) : (
                 <DownloadIcon aria-hidden="true" className="size-4" />
