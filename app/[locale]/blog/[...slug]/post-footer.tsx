@@ -32,7 +32,7 @@ export function PostFooter({
   );
 
   return (
-    <section className="mt-32">
+    <section className="mx-auto mt-20 mb-16 w-full max-w-2xl">
       <div className="text-foreground/88 mb-8 flex flex-row flex-wrap items-center gap-2 text-sm">
         {post.data.drafted ? (
           <>
@@ -72,10 +72,10 @@ export function PostFooter({
       </div>
 
       <hr className="my-8" />
-      <div className="flex justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
         {previousPost ? (
           <NavLink
-            className="text-primary hover:bg-secondary max-w-[45%] truncate rounded-md px-2 py-1 pointer-coarse:py-3"
+            className="text-primary hover:bg-secondary truncate rounded-md px-2 py-1 sm:max-w-[48%] pointer-coarse:py-3"
             href={previousPost.url as Route}
             prefetch
             transitionTypes={["slide-back"]}
@@ -83,12 +83,12 @@ export function PostFooter({
             ← {previousPost.data.title}
           </NavLink>
         ) : (
-          <div />
+          <div className="hidden sm:block" />
         )}
 
         {nextPost ? (
           <NavLink
-            className="text-primary hover:bg-secondary max-w-[45%] truncate rounded-md px-2 py-1 pointer-coarse:py-3"
+            className="text-primary hover:bg-secondary truncate rounded-md px-2 py-1 sm:max-w-[48%] sm:text-right pointer-coarse:py-3"
             href={nextPost.url as Route}
             prefetch
             transitionTypes={["slide-forward"]}

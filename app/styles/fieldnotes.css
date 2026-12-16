@@ -70,7 +70,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
+    width: calc(100% + 1.5rem);
     min-width: 0;
     padding: 0.25rem 0.75rem;
     margin: 0.25rem -0.75rem;
@@ -79,12 +79,6 @@
     transition:
       background-color 160ms ease,
       color 160ms ease;
-  }
-
-  /* The blog index keeps its dates inset from the column edge; a list under
-     its own heading (home) runs flush so dates line up with that heading. */
-  .post-rows-flush .post-row {
-    width: calc(100% + 1.5rem);
   }
 
   .post-row:hover,
@@ -128,7 +122,7 @@
 
   .post-row-date {
     flex: 0 0 auto;
-    padding-top: 0.25rem;
+    padding-top: 0.125rem;
     font-size: var(--text-meta);
     font-variant-numeric: tabular-nums;
     line-height: 1.26;
@@ -137,10 +131,15 @@
   }
 
   @media (max-width: 479px) {
+    .post-rows {
+      gap: 0.5rem;
+    }
+
     .post-row {
       flex-direction: column;
       gap: 0.125rem;
       align-items: flex-start;
+      padding: 0.375rem 0.75rem;
     }
 
     .post-row-date {

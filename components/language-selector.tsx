@@ -121,7 +121,7 @@ export function LanguageSelector({ className }: { className?: string } = {}) {
           return (
             <MenuItem
               className={cn(
-                "block w-full cursor-pointer rounded-sm px-3 py-2 text-left text-sm",
+                "block w-full cursor-pointer rounded-sm px-3 py-2 text-left text-[length:var(--text-meta)]",
                 "transition-colors duration-150",
                 {
                   "bg-secondary text-primary font-medium": isActive,

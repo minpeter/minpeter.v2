@@ -64,20 +64,19 @@
       transform 160ms ease;
 
     @media (hover: hover) {
-      opacity: 0;
+      opacity: 0.38;
     }
   }
 
   .showcase-item-link:hover .showcase-item-arrow,
-  .showcase-item-link:focus-visible .showcase-item-arrow,
-  .resume-entry-link:hover .resume-link-arrow,
-  .resume-entry-link:focus-visible .resume-link-arrow {
-    transform: translate(0.125rem, -0.125rem);
+  .showcase-item-link:focus-visible .showcase-item-arrow {
+    transform: translateX(0.1875rem);
   }
 
   .resume-entry-link:hover .resume-link-arrow,
   .resume-entry-link:focus-visible .resume-link-arrow {
     opacity: 1;
+    transform: translate(0.125rem, -0.125rem);
   }
 
   .project-screen-fan {
@@ -278,7 +277,8 @@
 
   .resume-row {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
     align-items: baseline;
     justify-content: space-between;
   }

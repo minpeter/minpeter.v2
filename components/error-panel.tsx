@@ -42,16 +42,16 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
       >
         <FileWarning size={21} strokeWidth={1.4} />
       </div>
-      <p className="text-muted-foreground font-mono text-[10px] tracking-[0.16em] uppercase">
+      <p className="text-muted-foreground tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
         {t(`${namespace}.kicker`)}
       </p>
       <h1
-        className="text-foreground mt-3 text-2xl font-normal tracking-tight text-balance"
+        className="text-foreground/85 mt-3 leading-[1.1] font-normal tracking-[-0.035em] text-balance text-[length:var(--text-heading)]"
         id="error-title"
       >
         {t(`${namespace}.title`)}
       </h1>
-      <p className="text-muted-foreground mt-3 max-w-sm text-sm leading-6 text-pretty">
+      <p className="text-muted-foreground mt-3 max-w-sm leading-[1.35] text-pretty text-[length:var(--text-ui)]">
         {t(`${namespace}.description`)}
       </p>
 

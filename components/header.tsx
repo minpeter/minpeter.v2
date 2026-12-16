@@ -33,7 +33,7 @@ export default function Header({
   return (
     <header
       className={cn(
-        "border-foreground/20 relative z-10 mx-auto mb-16 w-full max-w-2xl border-b pb-10 sm:mb-20",
+        "border-foreground/15 relative z-10 mx-auto mb-10 w-full max-w-2xl border-b pb-8 sm:mb-12",
         styles.stagger_container
       )}
       data-testid="site-header"
@@ -58,7 +58,7 @@ export default function Header({
           </Suspense>
         </div>
       </div>
-      <div className="mt-12 sm:mt-16">
+      <div className="mt-10 sm:mt-12">
         <h1 className="home-section-title break-words">
           {titleTransitionName ? (
             <ViewTransition name={titleTransitionName}>

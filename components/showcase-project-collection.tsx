@@ -61,31 +61,24 @@ export async function ShowcaseProjectCollection({
           ) : (
             project.name
           );
-          const projectBadge = (
+          const projectBadge = project.href ? (
             <span
-              aria-hidden={project.href ? true : undefined}
-              className="border-foreground/10 bg-foreground/[0.03] text-muted-foreground group-hover:border-foreground/20 group-hover:bg-foreground/[0.07] group-hover:text-foreground group-focus-visible:text-foreground inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 text-[0.6875rem] leading-none font-medium transition-colors"
+              aria-hidden="true"
+              className="border-foreground/10 bg-foreground/[0.03] text-muted-foreground group-hover:border-foreground/20 group-hover:bg-foreground/[0.07] group-hover:text-foreground group-focus-visible:text-foreground inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 leading-none font-medium text-[length:var(--text-caption)] transition-colors"
             >
-              {project.href ? (
-                <GitHubLogoIcon
-                  aria-hidden="true"
-                  className="size-3 shrink-0"
-                />
-              ) : (
-                <LockClosedIcon
-                  aria-hidden="true"
-                  className="size-3 shrink-0"
-                />
-              )}
-              {project.href
-                ? new URL(project.href).pathname.split("/")[1]
-                : project.label}
+              <GitHubLogoIcon aria-hidden="true" className="size-3 shrink-0" />
+              {new URL(project.href).pathname.split("/")[1]}
+            </span>
+          ) : (
+            <span className="text-muted-foreground inline-flex shrink-0 items-center gap-1.5 leading-none text-[length:var(--text-caption)]">
+              <LockClosedIcon aria-hidden="true" className="size-3 shrink-0" />
+              {project.label}
             </span>
           );
 
           return (
-            <li className="py-4 first:pt-0" key={project.name}>
-              <h2 className="text-foreground/90 text-[0.9375rem] leading-snug">
+            <li className="py-5 first:pt-0" key={project.name}>
+              <h2 className="text-foreground/90 leading-snug text-[length:var(--text-ui)]">
                 {project.href ? (
                   <a
                     className="group hover:bg-secondary -mx-2 -my-1 flex items-center justify-between gap-4 rounded-sm px-2 py-1 transition-colors pointer-coarse:-my-3.5 pointer-coarse:py-3.5"
@@ -115,15 +108,15 @@ export async function ShowcaseProjectCollection({
                   )}
                 >
                   {project.href && project.label ? (
-                    <p className="text-muted-foreground text-[0.6875rem]">
+                    <p className="text-muted-foreground text-[length:var(--text-caption)]">
                       {project.label}
                     </p>
                   ) : null}
-                  <p className="text-foreground/80 text-[0.8125rem] leading-relaxed not-first:mt-1.5">
+                  <p className="text-foreground/80 leading-relaxed text-[length:var(--text-meta)] not-first:mt-1.5">
                     {project.description}
                   </p>
                   {project.details ? (
-                    <details className="text-muted-foreground mt-2 text-[0.6875rem]">
+                    <details className="text-muted-foreground mt-2 text-[length:var(--text-caption)]">
                       <summary className="tap-target hover:text-foreground w-fit cursor-pointer rounded-sm">
                         {t("showcase.connectionSettings")}
                       </summary>

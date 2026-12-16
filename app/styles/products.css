@@ -93,22 +93,24 @@ body:has(
     justify-self: end;
   }
 
-  /* vercel.store's grid: fixed columns sized for a full catalogue, so one product takes one
-     cell at the top left instead of filling the page. 2 columns on phones, 4 from 64rem. */
+  /* Centered 2-column editorial catalog grid sized so both products and their
+     captions sit comfortably above the fold on desktop and phones alike. */
   .store-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem var(--store-gutter);
+    gap: 2.5rem clamp(1.25rem, 4vw, 3.5rem);
     align-content: start;
     align-items: start;
-    padding: 2.5rem calc(var(--store-gutter) + env(safe-area-inset-right, 0px))
-      4rem calc(var(--store-gutter) + env(safe-area-inset-left, 0px));
+    width: 100%;
+    max-width: 56rem;
+    padding: 2rem calc(var(--store-gutter) + env(safe-area-inset-right, 0px))
+      3.5rem calc(var(--store-gutter) + env(safe-area-inset-left, 0px));
+    margin-inline: auto;
   }
 
   @media (min-width: 64rem) {
     .store-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding-top: 4rem;
+      padding-top: 2.5rem;
     }
   }
 
@@ -117,22 +119,25 @@ body:has(
     display: block;
   }
 
-  /* Name over license: a grid cell is only ~160px wide on phones. */
+  /* Always readable at rest; brightens on hover or keyboard focus. */
   .store-card-caption {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
     margin-top: 0.75rem;
     color: hsl(var(--muted-foreground));
-    opacity: 0;
-    transition: opacity 200ms ease;
+    opacity: 0.72;
+    transition:
+      color 200ms ease,
+      opacity 200ms ease;
   }
 
   .store-card:is(:hover, :focus-visible) .store-card-caption {
+    color: hsl(var(--foreground));
     opacity: 1;
   }
 
-  /* Touch screens have no hover to reveal the name. */
+  /* Touch screens have no hover, so render captions at full contrast. */
   @media (hover: none) {
     .store-card-caption {
       opacity: 1;
@@ -355,7 +360,7 @@ body:has(
     display: block;
     width: 1rem;
     height: 1rem;
-    border: 1px solid hsl(var(--foreground) / 0.35);
+    border: 1px solid hsl(var(--foreground) / 0.55);
     border-radius: 50%;
   }
   .store-custom-selected-name {
@@ -543,14 +548,16 @@ body:has(
     place-items: center;
     min-height: 2.75rem;
     padding-inline: 1rem;
-    color: hsl(var(--foreground));
+    font-weight: 500;
+    color: hsl(var(--background));
     text-align: center;
     text-decoration: none;
-    background: transparent;
+    background: hsl(var(--foreground));
     border: 1px solid hsl(var(--foreground));
   }
 
   .store-stand-sidebar .store-button[data-store-cta][data-disabled="true"] {
+    font-weight: 400;
     color: hsl(var(--muted-foreground));
     cursor: default;
     background: transparent;
@@ -561,7 +568,7 @@ body:has(
     .store-button[data-store-cta]:not([data-disabled="true"]):hover,
   .store-stand-sidebar
     .store-button[data-store-cta]:not([data-disabled="true"]):focus-visible {
-    background: hsl(var(--foreground) / 0.08);
+    background: hsl(var(--foreground) / 0.88);
   }
 
   @media (min-width: 64rem) {
@@ -728,6 +735,7 @@ body:has(
   }
 
   .store-aeo-catalog {
+    max-width: 56rem;
     padding-inline: calc(var(--store-gutter) + env(safe-area-inset-left, 0px))
       calc(var(--store-gutter) + env(safe-area-inset-right, 0px));
     margin-top: 0;

@@ -574,7 +574,7 @@ body:has(
       bottom: 0;
       left: 0;
       max-width: none;
-      padding: 3rem 1.25rem 0.625rem;
+      padding: 3rem 1.25rem 1rem;
       pointer-events: auto;
       background: linear-gradient(
         to top,
@@ -612,10 +612,10 @@ body:has(
     }
 
     .events-controls-bar {
-      flex-wrap: nowrap;
-      gap: 0.625rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
       justify-content: space-between;
-      margin-top: 0.625rem;
+      margin-top: 0.75rem;
     }
 
     .events-scrubber {

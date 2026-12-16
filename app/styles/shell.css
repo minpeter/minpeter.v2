@@ -6,10 +6,26 @@
   .site-page {
     width: 100%;
     max-width: var(--measure);
-    padding-top: 6.5rem;
+    padding-top: 5.5rem;
     padding-bottom: 4rem;
     margin-inline: auto;
     font-family: var(--font-body);
+  }
+
+  .site-page:lang(ko)
+    :is(.site-description, .showcase-item-description, .resume-detail) {
+    word-break: keep-all;
+  }
+
+  @media (max-width: 640px) {
+    .site-page {
+      padding-top: 4rem;
+    }
+
+    .site-intro {
+      margin-top: 2rem;
+      margin-bottom: 2.25rem;
+    }
   }
 
   .site-nav {

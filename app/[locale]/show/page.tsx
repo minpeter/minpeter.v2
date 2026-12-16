@@ -75,7 +75,7 @@ export default async function Page() {
         />
       </header>
 
-      <div className="space-y-8">
+      <div className="space-y-12">
         {SHOWCASE_GROUPS.map(({ key: group, items }) => (
           <section key={group}>
             <h2 className="site-kicker" id={`showcase-${group}`}>
@@ -97,7 +97,7 @@ export default async function Page() {
                       {t(`showcase.items.${key}.title`)}
                     </span>
                     <span aria-hidden="true" className="showcase-item-arrow">
-                      ↗
+                      →
                     </span>
                   </span>
                   <span className="showcase-item-description">

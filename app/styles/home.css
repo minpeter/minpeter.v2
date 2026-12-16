@@ -1,10 +1,6 @@
 /* Landing page (`/`): section links, recent posts and social links. */
 
 @layer components {
-  .home-page {
-    padding-top: 5.5rem;
-  }
-
   .home-page:lang(ko) :is(header > p, .home-link-description) {
     word-break: keep-all;
   }
@@ -87,10 +83,6 @@
   }
 
   @media (max-width: 640px) {
-    .home-page {
-      padding-top: 4rem;
-    }
-
     .home-links {
       gap: 0.875rem;
     }
