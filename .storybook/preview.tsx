@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/nextjs-vite";
 import { NextProvider } from "fumadocs-core/framework/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
+import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import type { ComponentProps, ReactNode } from "react";
 import { useEffect } from "react";
 
@@ -37,6 +38,37 @@ const MESSAGES: Record<StoryLocale, IntlMessages> = {
   en: en as unknown as IntlMessages,
   ja: ja as unknown as IntlMessages,
   ko: ko as unknown as IntlMessages,
+};
+
+const SITE_VIEWPORTS = {
+  desktop: {
+    name: "Desktop (1280px)",
+    styles: {
+      height: "800px",
+      width: "1280px",
+    },
+  },
+  mobile: {
+    name: "Mobile (375px)",
+    styles: {
+      height: "812px",
+      width: "375px",
+    },
+  },
+  reading: {
+    name: "Reading Column (640px)",
+    styles: {
+      height: "840px",
+      width: "640px",
+    },
+  },
+  tablet: {
+    name: "Tablet (768px)",
+    styles: {
+      height: "1024px",
+      width: "768px",
+    },
+  },
 };
 
 function resolveStoryLocale(value: unknown): StoryLocale {
@@ -76,23 +108,25 @@ const preview: Preview = {
       const locale = resolveStoryLocale(context.globals.locale);
 
       return (
-        <NextProvider>
-          <ThemeProvider defaultTheme={theme}>
-            <ThemeSync theme={theme}>
-              <NextIntlClientProvider
-                locale={locale}
-                messages={MESSAGES[locale]}
-              >
-                <div
-                  className={`${geist.variable} ${geistMono.variable} bg-background text-foreground font-[family-name:var(--font-body)] antialiased`}
-                  lang={locale}
+        <NuqsTestingAdapter>
+          <NextProvider>
+            <ThemeProvider defaultTheme={theme}>
+              <ThemeSync theme={theme}>
+                <NextIntlClientProvider
+                  locale={locale}
+                  messages={MESSAGES[locale]}
                 >
-                  <Story />
-                </div>
-              </NextIntlClientProvider>
-            </ThemeSync>
-          </ThemeProvider>
-        </NextProvider>
+                  <div
+                    className={`${geist.variable} ${geistMono.variable} bg-background text-foreground font-[family-name:var(--font-body)] antialiased`}
+                    lang={locale}
+                  >
+                    <Story />
+                  </div>
+                </NextIntlClientProvider>
+              </ThemeSync>
+            </ThemeProvider>
+          </NextProvider>
+        </NuqsTestingAdapter>
       );
     },
   ],
@@ -131,6 +165,9 @@ const preview: Preview = {
     a11y: {
       test: "todo",
     },
+    backgrounds: {
+      disable: true,
+    },
     controls: {
       matchers: {
         color: /(?:background|color)$/iu,
@@ -139,6 +176,25 @@ const preview: Preview = {
     },
     nextjs: {
       appDirectory: true,
+    },
+    options: {
+      storySort: {
+        order: [
+          "Design System",
+          "UI",
+          "Shell",
+          "Navigation",
+          "Blog",
+          "Showcase",
+          "Store",
+          "Events",
+          "Feedback",
+          "*",
+        ],
+      },
+    },
+    viewport: {
+      options: SITE_VIEWPORTS,
     },
   },
 };

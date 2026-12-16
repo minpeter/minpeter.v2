@@ -6,11 +6,7 @@ export const EVENT_FILTERS = ["all", "created", "co-host", "speaker"] as const;
 export type EventFilter = (typeof EVENT_FILTERS)[number];
 
 type EventRole =
-  | "solo-host"
-  | "creator"
-  | "co-host"
-  | "speaker"
-  | "starter-kit";
+  "solo-host" | "creator" | "co-host" | "speaker" | "starter-kit";
 
 type EventExtraLinkKind = "archive" | "fieldNote" | "starterKit";
 

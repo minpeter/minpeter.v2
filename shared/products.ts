@@ -8,12 +8,7 @@ import { getDefaultStandSpin } from "./skateboard-stand";
 
 /** Message keys under `products.items.<key>.details`, per product. */
 type Rule60Detail =
-  | "joints"
-  | "license"
-  | "print"
-  | "reuse"
-  | "size"
-  | "status";
+  "joints" | "license" | "print" | "reuse" | "size" | "status";
 type SkateboardStandDetail = "fit" | "pads" | "size" | "slot";
 
 /**

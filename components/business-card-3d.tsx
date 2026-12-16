@@ -428,7 +428,11 @@ function applyDragMovePose(
     }
     drag.moved = true;
     stage.dataset.dragging = "";
-    slot.setPointerCapture?.(event.pointerId);
+    try {
+      slot.setPointerCapture?.(event.pointerId);
+    } catch {
+      // Synthetic pointer events or ended pointers may reject capture.
+    }
   }
 
   trackDragSample(drag, slot, event);

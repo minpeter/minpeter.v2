@@ -134,6 +134,27 @@ jobs:
         run: |
           pnpm test
 
+  storybook:
+    name: Storybook build
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+
+      - name: Build Storybook
+        run: pnpm build-storybook
+
   e2e:
     name: Search and instant E2E
     timeout-minutes: 20
