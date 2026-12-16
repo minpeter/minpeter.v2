@@ -19,7 +19,7 @@ export async function RecentPosts() {
   }
 
   return (
-    <section aria-labelledby="recent-title" className="mt-11">
+    <section aria-labelledby="recent-title" className="mt-14">
       <div className="mb-4 flex items-baseline justify-between">
         <h2 className="home-section-label" id="recent-title">
           {t("home.recentTitle")}

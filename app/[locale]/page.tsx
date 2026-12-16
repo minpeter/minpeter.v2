@@ -53,7 +53,7 @@ const RECENT_POST_SLOTS = ["recent-1", "recent-2", "recent-3"] as const;
 
 function RecentPostsFallback() {
   return (
-    <section aria-busy="true" className="mt-11">
+    <section aria-busy="true" className="mt-14">
       <div className="mb-4 flex items-baseline justify-between">
         <Skeleton className="h-3 w-16 rounded-sm" />
         <Skeleton className="h-3 w-12 rounded-sm" />
@@ -85,7 +85,7 @@ export default function Page() {
       data-testid="home-page"
     >
       <JsonLd data={buildHomeJsonLd(locale, t("home.introduction"))} />
-      <header className="mb-10">
+      <header className="mb-12">
         <SiteNav
           className="mb-6"
           home={{ href: "/", label: t("home.homeLabel") }}
@@ -124,7 +124,7 @@ export default function Page() {
         <RecentPosts />
       </Suspense>
 
-      <section aria-labelledby="connect-title" className="mt-11">
+      <section aria-labelledby="connect-title" className="mt-14">
         <h2 className="home-section-label mb-5" id="connect-title">
           {t("home.socialTitle")}
         </h2>
