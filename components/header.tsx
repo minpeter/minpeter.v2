@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 
@@ -7,6 +5,7 @@ import { ViewTransition } from "@/components/view-transition";
 import { Link } from "@/shared/i18n/navigation";
 import styles from "@/shared/styles/stagger-fade-in.module.css";
 import { cn } from "@/shared/utils/tailwind";
+
 import { LanguageSelector } from "./language-selector";
 import { Backlink } from "./link";
 
@@ -16,7 +15,6 @@ interface HeaderProps {
     /** Locale-agnostic pathname; the locale prefix is applied by next-intl. */
     href: string;
     text: string;
-    onNavigate?: (e: React.MouseEvent) => void;
   };
   rightContent?: ReactNode;
   title?: string;
@@ -35,32 +33,32 @@ export default function Header({
   return (
     <header
       className={cn(
-        "border-foreground/20 relative z-10 mx-auto mb-16 w-full max-w-2xl border-b pb-10 sm:mb-20",
+        "border-foreground/15 relative z-10 mx-auto mb-10 w-full max-w-2xl border-b pb-8 sm:mb-12",
         styles.stagger_container
       )}
       data-testid="site-header"
     >
       <div className="flex items-center justify-between font-mono text-[11px] tracking-[-0.05em] uppercase">
         {link ? (
-          <Backlink
-            href={link.href}
-            onNavigate={link.onNavigate}
-            text={link.text}
-          />
+          <Backlink href={link.href} text={link.text} />
         ) : (
-          <Link className="tap-target" href="/">
+          <Link className="tap-target rounded-sm" href="/">
             minpeter
           </Link>
         )}
         <div className="text-foreground/80 flex items-center gap-2">
           {rightContent}
           {rightContent ? <span>·</span> : null}
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <span aria-hidden="true" className="inline-block h-[22px] w-11" />
+            }
+          >
             <LanguageSelector className="in-[.blog-post-page]:text-[0.8125rem]" />
           </Suspense>
         </div>
       </div>
-      <div className="mt-12 sm:mt-16">
+      <div className="mt-10 sm:mt-12">
         <h1 className="home-section-title break-words">
           {titleTransitionName ? (
             <ViewTransition name={titleTransitionName}>

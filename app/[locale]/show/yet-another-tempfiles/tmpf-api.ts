@@ -1,28 +1,23 @@
-import ky from "ky";
-
 export const TMPF_API_BASE = "https://api.tmpf.me";
 
 export const API_SUFFIX = {
   DOWNLOAD(folderId: string, fileName: string) {
-    return `/dl/${folderId}/${fileName}`;
+    return `/dl/${encodeURIComponent(folderId)}/${encodeURIComponent(fileName)}`;
   },
   UPLOAD: "/upload",
   VIEW(folderId: string, fileName: string) {
-    return `/view/${folderId}/${fileName}`;
+    return `/view/${encodeURIComponent(folderId)}/${encodeURIComponent(fileName)}`;
   },
 };
 
-const kyInstance = ky.create({
-  baseUrl: TMPF_API_BASE,
-});
-
 export async function downloadFile(folderId: string, fileName: string) {
-  const responseBlob = await kyInstance
-    .get(API_SUFFIX.DOWNLOAD(folderId, fileName), {
-      retry: 0,
-      timeout: false,
-    })
-    .blob();
+  const response = await fetch(
+    `${TMPF_API_BASE}${API_SUFFIX.DOWNLOAD(folderId, fileName)}`
+  );
+  if (!response.ok) {
+    throw new Error(`Download failed: ${response.status}`);
+  }
+  const responseBlob = await response.blob();
   const url = window.URL.createObjectURL(new Blob([responseBlob]));
   const a = document.createElement("a");
   a.href = url;
@@ -66,14 +61,15 @@ export async function uploadFile(file: File[]): Promise<UploadResponse | null> {
   }
 
   try {
-    const response = await kyInstance
-      .post(API_SUFFIX.UPLOAD, {
-        body: formData,
-        retry: 0,
-        timeout: false,
-      })
-      .json<unknown>();
-    return isUploadResponse(response) ? response : null;
+    const response = await fetch(`${TMPF_API_BASE}${API_SUFFIX.UPLOAD}`, {
+      body: formData,
+      method: "POST",
+    });
+    if (!response.ok) {
+      return null;
+    }
+    const payload: unknown = await response.json();
+    return isUploadResponse(payload) ? payload : null;
   } catch {
     return null;
   }

@@ -9,10 +9,13 @@ export function PostToc({ toc }: { toc: TOCItemType[] }) {
     <aside className="fixed top-36 left-8 hidden w-72 2xl:block">
       {toc.length > 0 && (
         <div className="text-sm">
-          <nav className={styles.stagger_container}>
+          <nav
+            aria-label="Table of contents"
+            className={styles.stagger_container}
+          >
             {toc.map((item: TOCItemType) => (
               <a
-                className="animation:enter hover:bg-secondary focus-visible:ring-ring my-1 block w-fit rounded-md box-decoration-clone px-2 py-1 focus-visible:ring-2 focus-visible:outline-none"
+                className="hover:bg-secondary my-1 block w-fit rounded-md box-decoration-clone px-2 py-1"
                 href={item.url}
                 key={item.url}
                 style={{ marginLeft: `${item.depth - 1}rem` }}

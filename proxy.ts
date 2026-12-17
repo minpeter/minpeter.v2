@@ -14,7 +14,6 @@ const publicAssetPaths = new Set([
   "/llms.txt",
   "/naver025f52a0ef0dd226840aebf74746b8bd.html",
   "/naver2d846b9f797451003a82b4505217b4c0.html",
-  "/og-image.png",
   "/robots.txt",
   "/sitemap.xml",
 ]);

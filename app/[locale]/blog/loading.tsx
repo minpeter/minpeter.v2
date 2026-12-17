@@ -1,7 +1,7 @@
 import { SiteNavSkeleton } from "@/components/site-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const YEAR_GROUPS = ["group-1", "group-2", "group-3", "group-4"] as const;
+const YEAR_GROUPS = ["group-1", "group-2"] as const;
 const POSTS = ["post-1", "post-2", "post-3"] as const;
 
 export default function Loading() {
@@ -12,7 +12,7 @@ export default function Loading() {
       </header>
 
       <div className="fieldnotes-search">
-        <Skeleton className="bg-primary/5 h-8 w-full rounded-none" />
+        <Skeleton className="h-8 w-full rounded-none" />
       </div>
 
       <div className="fieldnotes-list">

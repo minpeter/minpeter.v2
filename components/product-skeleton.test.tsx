@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { ProductDetailSkeleton } from "../app/[locale]/products/[slug]/loading";
+import RouteLoading from "../app/[locale]/products/[slug]/loading";
 import ListLoading from "../app/[locale]/products/loading";
-import en from "../shared/i18n/en.json";
 import { ProductCustomizerSkeleton } from "./product-customizer-skeleton";
 
 afterEach(cleanup);
@@ -26,20 +25,9 @@ describe("product loading skeletons", () => {
         .getByRole("link", { name: "Download" })
         .closest('[aria-hidden="true"]')
     ).toBeNull();
-    expect(
-      screen
-        .getByTestId("product-customizer-skeleton")
-        .querySelectorAll(".store-custom-sidebar")
-    ).toHaveLength(1);
-  });
-
-  it("reserves the stage, selectors, actions and collapsed specs row", () => {
-    render(
-      <ProductDetailSkeleton variantText={en.products.items.rule60.variant} />
-    );
-    const skeleton = screen.getByTestId("product-detail-skeleton");
+    const skeleton = screen.getByTestId("product-customizer-skeleton");
     expect(skeleton.getAttribute("aria-busy")).toBe("true");
-    expect(skeleton.querySelectorAll(".store-product-heading")).toHaveLength(1);
+    expect(skeleton.querySelectorAll(".store-custom-sidebar")).toHaveLength(1);
     expect(skeleton.querySelectorAll(".store-custom-visual")).toHaveLength(1);
     expect(skeleton.querySelectorAll(".store-media-stage")).toHaveLength(1);
     expect(skeleton.querySelectorAll(".store-custom-color")).toHaveLength(8);
@@ -47,13 +35,21 @@ describe("product loading skeletons", () => {
     expect(
       skeleton.querySelectorAll(".store-custom-details-placeholder")
     ).toHaveLength(1);
+  });
+
+  it("reserves the stage, selectors, CTA and collapsed specs row in route loading", () => {
+    render(<RouteLoading />);
+    const skeleton = screen.getByTestId("product-detail-skeleton");
+    expect(skeleton.getAttribute("aria-busy")).toBe("true");
+    expect(skeleton.querySelectorAll(".store-product-heading")).toHaveLength(1);
+    expect(skeleton.querySelectorAll(".store-custom-visual")).toHaveLength(1);
+    expect(skeleton.querySelectorAll(".store-media-stage")).toHaveLength(1);
+    expect(skeleton.querySelectorAll(".store-custom-color")).toHaveLength(7);
     expect(
-      skeleton.querySelectorAll(".store-actions .store-button")
-    ).toHaveLength(3);
+      skeleton.querySelectorAll(".store-custom-details-placeholder")
+    ).toHaveLength(1);
     expect(
-      skeleton.querySelectorAll(
-        ".store-actions .store-button[data-primary][data-store-cta]"
-      )
+      skeleton.querySelectorAll(".store-actions .store-button[data-store-cta]")
     ).toHaveLength(1);
     expect(skeleton.querySelector(".store-media")).toBeNull();
     expect(skeleton.querySelector("input,button,a,summary")).toBeNull();

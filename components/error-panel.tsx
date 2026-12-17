@@ -33,7 +33,7 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
   return (
     <section
       aria-labelledby="error-title"
-      className="mx-auto w-full max-w-lg py-20 font-[family-name:var(--font-geist),Arial,sans-serif] sm:py-26"
+      className="mx-auto w-full max-w-lg py-20 font-[family-name:var(--font-body)] sm:py-26"
       data-testid="error-panel"
     >
       <div
@@ -42,22 +42,22 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
       >
         <FileWarning size={21} strokeWidth={1.4} />
       </div>
-      <p className="text-muted-foreground font-mono text-[10px] tracking-[0.16em] uppercase">
+      <p className="text-muted-foreground tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
         {t(`${namespace}.kicker`)}
       </p>
       <h1
-        className="text-foreground mt-3 text-2xl font-normal tracking-tight text-balance"
+        className="text-foreground/85 mt-3 leading-[1.1] font-normal tracking-[-0.035em] text-balance text-[length:var(--text-heading)]"
         id="error-title"
       >
         {t(`${namespace}.title`)}
       </h1>
-      <p className="text-muted-foreground mt-3 max-w-sm text-sm leading-6 text-pretty">
+      <p className="text-muted-foreground mt-3 max-w-sm leading-[1.35] text-pretty text-[length:var(--text-ui)]">
         {t(`${namespace}.description`)}
       </p>
 
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <button
-          className="bg-foreground text-background focus-visible:outline-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="bg-foreground text-background inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 transition-opacity hover:opacity-80"
           onClick={needsReload ? reloadPage : retry}
           type="button"
         >
@@ -66,7 +66,7 @@ export function ErrorPanel({ error, namespace, retry }: ErrorPanelProps) {
         </button>
         {/* A document navigation also works when the client router is broken. */}
         <a
-          className="text-muted-foreground hover:text-foreground focus-visible:outline-ring inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors"
           href={backHref}
         >
           <ArrowLeft aria-hidden="true" size={14} />

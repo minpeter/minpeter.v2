@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { JsonLd } from "@/components/json-ld";
 import { SiteNav } from "@/components/site-nav";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/shared/i18n/navigation";
 import { buildHomeJsonLd } from "@/shared/product-schema";
 import { STORE_BRAND } from "@/shared/products";
@@ -48,6 +49,32 @@ const HOME_SOCIAL_LINKS = [
   },
 ] as const;
 
+const RECENT_POST_SLOTS = ["recent-1", "recent-2", "recent-3"] as const;
+
+function RecentPostsFallback() {
+  return (
+    <section aria-busy="true" className="mt-14">
+      <div className="mb-4 flex items-baseline justify-between">
+        <Skeleton className="h-3 w-16 rounded-sm" />
+        <Skeleton className="h-3 w-12 rounded-sm" />
+      </div>
+      <ul className="post-rows post-rows-flush">
+        {RECENT_POST_SLOTS.map((slot) => (
+          <li key={slot}>
+            <div className="post-row">
+              <div className="post-row-text w-3/4">
+                <Skeleton className="h-4 w-4/5 rounded-sm" />
+                <Skeleton className="h-3 w-full rounded-sm" />
+              </div>
+              <Skeleton className="h-3 w-16 shrink-0 rounded-sm" />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Page() {
   const locale = resolveLocale(useLocale());
   const t = useTranslations();
@@ -58,7 +85,7 @@ export default function Page() {
       data-testid="home-page"
     >
       <JsonLd data={buildHomeJsonLd(locale, t("home.introduction"))} />
-      <header className="mb-16">
+      <header className="mb-12">
         <SiteNav
           className="mb-6"
           home={{ href: "/", label: t("home.homeLabel") }}
@@ -93,11 +120,11 @@ export default function Page() {
         ))}
       </nav>
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<RecentPostsFallback />}>
         <RecentPosts />
       </Suspense>
 
-      <section aria-labelledby="connect-title" className="mt-16">
+      <section aria-labelledby="connect-title" className="mt-14">
         <h2 className="home-section-label mb-5" id="connect-title">
           {t("home.socialTitle")}
         </h2>

@@ -39,6 +39,21 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
           </Link>
         );
       }
+      const isSameTabScheme =
+        href?.startsWith("#") ||
+        href?.startsWith("mailto:") ||
+        href?.startsWith("tel:");
+      if (isSameTabScheme) {
+        return (
+          <a
+            className="text-primary hover:bg-secondary rounded-md px-2 py-1"
+            href={href}
+            {...rest}
+          >
+            {children}
+          </a>
+        );
+      }
       return (
         <a
           className="text-primary hover:bg-secondary rounded-md px-2 py-1"

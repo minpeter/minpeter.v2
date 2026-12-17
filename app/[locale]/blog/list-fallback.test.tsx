@@ -1,16 +1,13 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import type { postMetadataType } from "@/shared/source";
 
 import { BlogListFallback } from "./list-fallback";
 
 const EXT_LINK_NAME_RE = /Ext/u;
-vi.mock(import("@/shared/styles/stagger-fade-in.module.css"), () => ({
-  default: new Proxy({}, { get: (_target, key) => String(key) }),
-}));
 
 const MESSAGES = {
   draft: "초안",

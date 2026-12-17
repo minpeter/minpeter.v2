@@ -74,7 +74,11 @@ export function SiteNav({
           <span aria-hidden="true">·</span>
         ) : null}
         {showLanguageSelector ? (
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              <span aria-hidden="true" className="inline-block h-[22px] w-11" />
+            }
+          >
             <LanguageSelector />
           </Suspense>
         ) : null}
@@ -92,11 +96,11 @@ export function SiteNavSkeleton({ tools = false }: { tools?: boolean }) {
       </div>
       {tools ? (
         <div className="flex items-center gap-2">
-          <Skeleton className="h-3 w-8" />
-          <Skeleton className="h-3 w-8" />
+          <Skeleton className="h-3 w-8 rounded-sm" />
+          <Skeleton className="h-3 w-8 rounded-sm" />
         </div>
       ) : (
-        <Skeleton className="h-3 w-12" />
+        <Skeleton className="h-3 w-12 rounded-sm" />
       )}
     </div>
   );

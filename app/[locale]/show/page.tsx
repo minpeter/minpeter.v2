@@ -59,7 +59,7 @@ const SHOWCASE_GROUPS = [
   },
 ] as const;
 
-export default async function Page(_props: PageProps<"/[locale]/show">) {
+export default async function Page() {
   const t = await getTranslations();
   return (
     <section className="site-page">
@@ -75,7 +75,7 @@ export default async function Page(_props: PageProps<"/[locale]/show">) {
         />
       </header>
 
-      <div className="space-y-8">
+      <div className="space-y-12">
         {SHOWCASE_GROUPS.map(({ key: group, items }) => (
           <section key={group}>
             <h2 className="site-kicker" id={`showcase-${group}`}>
@@ -97,7 +97,7 @@ export default async function Page(_props: PageProps<"/[locale]/show">) {
                       {t(`showcase.items.${key}.title`)}
                     </span>
                     <span aria-hidden="true" className="showcase-item-arrow">
-                      ↗
+                      →
                     </span>
                   </span>
                   <span className="showcase-item-description">

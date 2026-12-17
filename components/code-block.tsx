@@ -109,7 +109,7 @@ export function CodeBlock({ code }: { code: string; language?: string }) {
   return (
     <div className="relative">
       <Button
-        className="bg-card focus-visible:ring-ring absolute top-3 right-3 rounded-md border px-2 py-1 text-xs focus-visible:ring-2 focus-visible:outline-none"
+        className="bg-card absolute top-3 right-3 rounded-md border px-2 py-1 text-xs"
         onClick={handleCopy}
         pendingAnnouncement=""
       >

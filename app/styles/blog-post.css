@@ -2,22 +2,11 @@
    `@layer components` so post-specific rules outrank the base layer. */
 
 @layer components {
-  .blog-post-page > header {
-    max-width: 32rem;
-    padding-bottom: 0;
-    margin: 6.5rem auto 0;
-    border-bottom: 0;
-  }
-
   .blog-post-page > header > div:first-child {
     font-family: var(--font-geist), Arial, sans-serif;
     font-size: 0.8125rem;
     text-transform: none;
     letter-spacing: 0;
-  }
-
-  .blog-post-page > header > div.mt-12 {
-    margin-top: 3.5rem;
   }
 
   .blog-post-page .home-section-title {
@@ -29,17 +18,6 @@
     letter-spacing: -0.025em;
     word-break: keep-all;
     overflow-wrap: anywhere;
-  }
-
-  .blog-post-page > aside {
-    display: none;
-  }
-
-  .blog-post-page > .prose {
-    flex: none;
-    width: 100%;
-    max-width: 32rem;
-    margin: 2rem auto 0;
   }
 
   .blog-post-page [data-blog-body] {
@@ -312,12 +290,6 @@
     margin: 2.5rem 0;
     border-color: hsl(var(--border));
     opacity: 0.6;
-  }
-
-  .blog-post-page > section:last-child {
-    width: 100%;
-    max-width: 32rem;
-    margin: 4rem auto 6rem;
   }
 
   .blog-post-page > section:last-child > hr {

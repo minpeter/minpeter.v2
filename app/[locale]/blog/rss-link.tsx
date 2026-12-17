@@ -18,7 +18,7 @@ export async function RssLink({ locale }: RssLinkProps) {
       target="_blank"
       title={t("common.rssFeed")}
     >
-      <Rss className="h-3 w-3" />
+      <Rss aria-hidden="true" className="h-3 w-3" />
       <span>RSS</span>
     </a>
   );

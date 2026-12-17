@@ -1,24 +1,6 @@
 /* Element-level resets, scrollbar/selection chrome and the light/dark token
    palettes. Everything here is `@layer base`, so any utility class wins. */
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
-  }
-}
-
 /* The dark palette, applied by the `.dark` class, by store pages, and by a
    dark OS before any class is set (see base layer below). */
 @utility theme-dark {
@@ -180,7 +162,11 @@
 }
 
 @layer base {
-  * {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
     @apply border-border;
   }
 
@@ -199,6 +185,12 @@
   [role="tab"],
   summary {
     cursor: pointer;
+  }
+
+  /* Single site-wide keyboard focus ring across light, dark, and store surfaces. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 

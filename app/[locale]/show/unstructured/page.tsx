@@ -20,9 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Page(
-  _props: PageProps<"/[locale]/show/unstructured">
-) {
+export default async function Page() {
   const t = await getTranslations();
   return (
     <section className="site-page">
@@ -39,7 +37,7 @@ export default async function Page(
 
       <div className="space-y-10">
         <figure>
-          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between text-[0.6875rem] tracking-[0.08em] uppercase">
+          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
             <span>{t("showcase.items.unstructured.counterRotation")}</span>
             <span className="font-mono">01</span>
           </figcaption>
@@ -49,9 +47,11 @@ export default async function Page(
               className={cn(
                 styles.demo,
                 styles.stack,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.
+              tabIndex={0}
             >
               <div
                 className={cn(
@@ -74,7 +74,7 @@ export default async function Page(
         </figure>
 
         <figure>
-          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between text-[0.6875rem] tracking-[0.08em] uppercase">
+          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
             <span>{t("showcase.items.unstructured.depthSeparation")}</span>
             <span className="font-mono">02</span>
           </figcaption>
@@ -84,9 +84,11 @@ export default async function Page(
               className={cn(
                 styles.demo,
                 styles.depth,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.
+              tabIndex={0}
             >
               <div
                 className={cn(
@@ -123,7 +125,7 @@ export default async function Page(
         </figure>
 
         <figure>
-          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between text-[0.6875rem] tracking-[0.08em] uppercase">
+          <figcaption className="text-muted-foreground mb-3 flex items-center justify-between tracking-[0.08em] text-[length:var(--text-caption)] uppercase">
             <span>{t("showcase.items.unstructured.sideView")}</span>
             <span className="font-mono">03</span>
           </figcaption>
@@ -133,9 +135,11 @@ export default async function Page(
               className={cn(
                 styles.demo,
                 styles.side,
-                "focus-visible:ring-ring relative h-full w-full rounded-md focus-visible:ring-2 focus-visible:outline-none"
+                "relative h-full w-full rounded-md"
               )}
               role="img"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: Interactive CSS hover/focus demo exposes its transform to keyboard users.
+              tabIndex={0}
             >
               <div
                 className={cn(

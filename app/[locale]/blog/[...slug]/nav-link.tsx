@@ -8,6 +8,16 @@ import { cn } from "@/shared/utils/tailwind";
 
 type NextLinkProps = ComponentProps<typeof Link>;
 
+function NavLinkBody({ children }: { children: ReactNode }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span className={cn(pending && "opacity-50")}>
+      {children}
+      {pending ? <span className="ml-1 opacity-60">...</span> : null}
+    </span>
+  );
+}
+
 export function NavLink({
   href,
   children,
@@ -25,17 +35,15 @@ export function NavLink({
   NextLinkProps,
   "href" | "children" | "className" | "transitionTypes" | "prefetch"
 >) {
-  const { pending } = useLinkStatus();
   return (
     <Link
-      className={cn(className, pending && "opacity-50")}
+      className={className}
       href={href}
       prefetch={prefetch}
       transitionTypes={transitionTypes}
       {...rest}
     >
-      {children}
-      {pending ? <span className="ml-1 opacity-60">...</span> : null}
+      <NavLinkBody>{children}</NavLinkBody>
     </Link>
   );
 }

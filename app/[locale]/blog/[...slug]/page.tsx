@@ -111,7 +111,7 @@ export async function PostBody({
         className={cn(
           styles.stagger_container,
           styles.post,
-          "blog-post-page flex flex-1 flex-col"
+          "blog-post-page flex flex-1 flex-col pt-16 sm:pt-22"
         )}
         data-testid="blog-post-shell"
       >
@@ -148,7 +148,11 @@ export async function PostBody({
 
   return (
     <section
-      className={cn(styles.stagger_container, styles.post, "blog-post-page")}
+      className={cn(
+        styles.stagger_container,
+        styles.post,
+        "blog-post-page pt-16 sm:pt-22"
+      )}
       data-testid="blog-post-shell"
     >
       <JsonLd data={blogJsonLd} />
@@ -162,13 +166,13 @@ export async function PostBody({
 
       {post.data.machine_translated || post.data.ai_generated_by ? (
         <MachineTranslationNotice
-          className="mb-6"
+          className="mx-auto mb-8 w-full max-w-2xl"
           generatedBy={post.data.ai_generated_by}
         />
       ) : null}
 
       <PostToc toc={toc} />
-      <div className="prose flex-1">
+      <div className="prose mx-auto w-full max-w-2xl flex-1">
         <div
           className="[&_a]:[overflow-wrap:anywhere] [&_code]:[overflow-wrap:anywhere] [&_kbd]:[overflow-wrap:anywhere] [&_samp]:[overflow-wrap:anywhere]"
           data-blog-body=""

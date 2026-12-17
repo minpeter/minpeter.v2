@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 
 import { createOgImageBytes, ogImageBytesResponse } from "@/shared/og-image";
+import { resolveLocale } from "@/shared/utils/metadata";
 
 async function getNotFoundOgImage(locale: string) {
   "use cache";
@@ -18,5 +19,5 @@ export const GET = async (
 ) => {
   const { locale } = await params;
 
-  return ogImageBytesResponse(await getNotFoundOgImage(locale));
+  return ogImageBytesResponse(await getNotFoundOgImage(resolveLocale(locale)));
 };

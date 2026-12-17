@@ -1,11 +1,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import type { Locator } from "@playwright/test";
 import { expect, test as it, test } from "@playwright/test";
+import type { ComponentProps } from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ProductDetailSkeleton } from "../app/[locale]/products/[slug]/loading";
 import ListLoading from "../app/[locale]/products/loading";
+import { ProductCustomizerSkeleton } from "../components/product-customizer-skeleton";
+import { Skeleton } from "../components/ui/skeleton";
 import en from "../shared/i18n/en.json" with { type: "json" };
 import ja from "../shared/i18n/ja.json" with { type: "json" };
 
@@ -13,6 +15,98 @@ import {
   captureSilhouette,
   expectSilhouettePixels,
 } from "./product-silhouette-pixels";
+
+function createMaruDetailSkeleton(messages: typeof en) {
+  const intro = createElement(
+    "div",
+    {
+      "aria-hidden": "true",
+      className: "store-product-heading store-stand-heading",
+    },
+    createElement(
+      "div",
+      { className: "flex items-baseline justify-between gap-4" },
+      createElement(
+        "h1",
+        null,
+        createElement(
+          Skeleton,
+          { className: "rounded-none" },
+          createElement("span", { className: "invisible" }, "MARU60 DIY KIT")
+        )
+      ),
+      createElement(
+        Skeleton,
+        { className: "store-label shrink-0 rounded-none" },
+        createElement(
+          "span",
+          { className: "invisible" },
+          messages.products.items.rule60.license
+        )
+      )
+    ),
+    createElement(
+      "p",
+      { className: "store-label text-muted-foreground" },
+      messages.products.items.rule60.variant
+    ),
+    createElement(
+      "div",
+      { className: "store-label mt-1.5" },
+      createElement(Skeleton, {
+        className: "store-skeleton-label w-48 rounded-none",
+      })
+    )
+  );
+  const actions = createElement(
+    "div",
+    { "aria-hidden": "true", className: "store-actions" },
+    createElement(
+      Skeleton,
+      {
+        className: "store-button store-label rounded-none",
+        "data-primary": "",
+        "data-store-cta": "",
+      } as ComponentProps<typeof Skeleton>,
+      createElement(
+        "span",
+        { className: "invisible" },
+        messages.products.naverSmartStoreNotify
+      )
+    ),
+    createElement(
+      Skeleton,
+      { className: "store-button store-label rounded-none" },
+      createElement(
+        "span",
+        { className: "invisible" },
+        messages.products.viewSource
+      )
+    ),
+    createElement(
+      Skeleton,
+      { className: "store-button store-label rounded-none" },
+      createElement(
+        "span",
+        { className: "invisible" },
+        messages.products.downloadFiles
+      )
+    )
+  );
+  return createElement(
+    "div",
+    {
+      "aria-busy": "true",
+      className: "store-product",
+      "data-testid": "product-detail-skeleton",
+    },
+    createElement(ProductCustomizerSkeleton, { actions, intro }),
+    createElement("div", {
+      "aria-hidden": "true",
+      className: "store-maru-cinema-runway",
+    })
+  );
+}
 
 function desktopHeight(width: number) {
   if (width >= 3840) {
@@ -32,18 +126,7 @@ const ko: typeof en = JSON.parse(
 );
 const detailMarkup = (locale: string) => {
   const messages = { en, ja, ko }[locale] ?? en;
-  return renderToStaticMarkup(
-    createElement(ProductDetailSkeleton, {
-      actionTexts: [
-        messages.products.viewSource,
-        messages.products.downloadFiles,
-      ],
-      headingText: "MARU60 DIY KIT",
-      licenseText: messages.products.items.rule60.license,
-      primaryActionText: messages.products.naverSmartStoreNotify,
-      variantText: messages.products.items.rule60.variant,
-    })
-  );
+  return renderToStaticMarkup(createMaruDetailSkeleton(messages));
 };
 const listMarkup = renderToStaticMarkup(createElement(ListLoading));
 const LINK_HEADER_SEPARATOR = /,(?=\s*<)/u;

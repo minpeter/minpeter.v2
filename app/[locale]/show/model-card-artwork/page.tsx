@@ -20,9 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Page(
-  _props: PageProps<"/[locale]/show/model-card-artwork">
-) {
+export default async function Page() {
   const t = await getTranslations();
   return (
     <section className="site-page">
@@ -39,10 +37,13 @@ export default async function Page(
 
       <div className="grid grid-cols-3 items-start gap-3">
         {modelCardArtworks.map((artwork, index) => (
-          <div className="bg-secondary overflow-hidden" key={artwork.alt}>
+          <div
+            className="bg-secondary aspect-square overflow-hidden"
+            key={artwork.alt}
+          >
             <Image
               alt={artwork.alt}
-              className="h-auto w-full"
+              className="h-full w-full object-cover"
               placeholder="blur"
               priority={index === 0}
               sizes="(min-width: 512px) 162px, calc((100vw - 64px) / 3)"
@@ -52,9 +53,9 @@ export default async function Page(
         ))}
       </div>
 
-      <aside className="border-foreground/15 mt-12 border-t pt-5">
+      <aside className="mt-12 border-t border-[var(--line-strong)] pt-5">
         <p className="site-kicker">{t("showcase.items.modelCard.credits")}</p>
-        <div className="text-muted-foreground space-y-1 text-[0.6875rem] leading-relaxed">
+        <div className="text-muted-foreground space-y-1 leading-relaxed text-[length:var(--text-caption)]">
           <p>{t("showcase.items.modelCard.creditNous")}</p>
           <p>{t("showcase.items.modelCard.creditIshigami")}</p>
         </div>

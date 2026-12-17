@@ -6,15 +6,15 @@ export default function Loading() {
   return (
     <section
       aria-busy="true"
-      className="blog-post-page flex flex-1 flex-col"
+      className="blog-post-page flex flex-1 flex-col pt-16 sm:pt-22"
       data-testid="blog-post-shell"
     >
-      <header className="border-foreground/20 relative z-10 mx-auto mb-16 w-full max-w-2xl border-b pb-10 sm:mb-20">
+      <header className="border-foreground/15 relative z-10 mx-auto mb-10 w-full max-w-2xl border-b pb-8 sm:mb-12">
         <div className="flex items-center justify-between font-mono text-[11px] tracking-[-0.05em] uppercase">
           <Skeleton className="h-4 w-24 rounded-sm" />
           <Skeleton className="h-4 w-10 rounded-sm" />
         </div>
-        <div className="mt-12 sm:mt-16">
+        <div className="mt-10 sm:mt-12">
           <Skeleton className="h-10 w-4/5 max-w-md rounded-sm sm:h-12" />
           <Skeleton className="mt-4 h-3 w-28 rounded-sm" />
         </div>

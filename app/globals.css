@@ -18,6 +18,4 @@
 @import "./styles/view-transitions.css";
 @import "./styles/overrides.css";
 
-@plugin "tailwindcss-animate";
-
 @custom-variant dark (&:is(.dark *));

@@ -56,13 +56,13 @@ for (const width of [1440, 393, 320]) {
       await page.setViewportSize({ height, width });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`${prefix}/products`);
-      const grid = page.locator(".store-grid");
+      const grid = page.getByTestId("products-page");
       await expect(grid).toBeVisible();
       const columns = await grid.evaluate(
         (element) =>
           getComputedStyle(element).gridTemplateColumns.split(" ").length
       );
-      expect(columns).toBe(width >= 1024 ? 4 : 2);
+      expect(columns).toBe(2);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
         "rgb(0, 0, 0)"

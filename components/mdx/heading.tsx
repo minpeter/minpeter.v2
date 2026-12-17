@@ -69,7 +69,7 @@ export function Heading<T extends HeadingTag = "h1">({
       </a>
       <Button
         aria-live="polite"
-        className="not-prose text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:ring-fd-ring inline-flex shrink-0 items-center justify-center rounded-md p-1 text-sm font-medium opacity-0 transition-[color,background-color,opacity] duration-100 group-hover/heading:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4"
+        className="not-prose text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground inline-flex shrink-0 items-center justify-center rounded-md p-1 text-sm font-medium opacity-0 transition-[color,background-color,opacity] duration-100 group-hover/heading:opacity-100 focus-visible:opacity-100 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4"
         onClick={handleCopy}
         pendingAnnouncement=""
       >

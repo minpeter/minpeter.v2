@@ -48,7 +48,10 @@ function CarouselContent({
 
   return (
     <UiCarouselViewport
-      className="[scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden"
+      className={cn(
+        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        orientation === "horizontal" ? "overflow-x-auto" : "overflow-y-auto"
+      )}
       data-slot="carousel-viewport"
     >
       <UiCarouselContent
@@ -93,7 +96,7 @@ function CarouselPrevious({
     <UiCarouselPrevious
       aria-label={t("previousSlide")}
       className={cn(
-        "border-input bg-background hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 absolute inline-flex size-8 items-center justify-center rounded-full border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
+        "border-input bg-background hover:bg-accent hover:text-accent-foreground absolute inline-flex size-8 items-center justify-center rounded-full border shadow-xs transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50",
         orientation === "horizontal"
           ? "top-1/2 -left-12 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -118,7 +121,7 @@ function CarouselNext({
     <UiCarouselNext
       aria-label={t("nextSlide")}
       className={cn(
-        "border-input bg-background hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 absolute inline-flex size-8 items-center justify-center rounded-full border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
+        "border-input bg-background hover:bg-accent hover:text-accent-foreground absolute inline-flex size-8 items-center justify-center rounded-full border shadow-xs transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50",
         orientation === "horizontal"
           ? "top-1/2 -right-12 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

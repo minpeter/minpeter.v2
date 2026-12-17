@@ -32,7 +32,7 @@ export function ProductCustomizerSkeleton({
 }: {
   actions?: ReactNode;
   intro?: ReactNode;
-} = {}) {
+}) {
   return (
     <div
       aria-busy="true"
