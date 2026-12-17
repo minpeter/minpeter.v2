@@ -84,7 +84,7 @@
     flex: 0 0 clamp(12.125rem, 47vw, 14rem);
     align-self: flex-end;
     height: 6.5rem;
-    margin-bottom: -1rem;
+    margin-bottom: -1.25rem;
     overflow: clip;
     isolation: isolate;
   }
