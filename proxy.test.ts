@@ -17,14 +17,26 @@ const ROUTER_FETCH_REWRITE = `${TEST_TARGET_DOMAIN}/HIT/NEXT-INTL-URL-LOCALE`;
 
 // Each next-intl instance rewrites to a marker so dispatch is observable.
 vi.mock(import("next-intl/middleware"), () => ({
-  default: vi.fn(
-    (config) => () =>
-      NextResponse.rewrite(
-        config?.localeDetection === false
-          ? ROUTER_FETCH_REWRITE
-          : NEXT_INTL_MIDDLEWARE_REWRITE
-      )
-  ),
+  default: vi.fn((config) => () => {
+    const response = NextResponse.rewrite(
+      config?.localeDetection === false
+        ? ROUTER_FETCH_REWRITE
+        : NEXT_INTL_MIDDLEWARE_REWRITE
+    );
+    if (
+      config?.localeDetection !== false &&
+      typeof config?.localeCookie === "object" &&
+      config.localeCookie?.name
+    ) {
+      response.cookies.set(config.localeCookie.name, "en", {
+        maxAge: config.localeCookie.maxAge,
+        path: config.localeCookie.path,
+        sameSite: config.localeCookie.sameSite,
+        secure: config.localeCookie.secure,
+      });
+    }
+    return response;
+  }),
 }));
 
 // Vitest 5 clears mock calls between tests; snapshot the import-time calls.
@@ -153,6 +165,43 @@ describe("Proxy locale detection", () => {
       expect(getRewrittenUrl(response)).toBe(expected);
     }
   );
+  it("serves /ko directly without bouncing when no locale cookie is present", async () => {
+    const response = await proxy(
+      requestWith("/ko", { "accept-language": "en-US,en;q=0.9" })
+    );
+
+    expect(response.status).toBe(200);
+    expect(isRewrite(response)).toBe(false);
+    expect(response.cookies.get("MINPETER-LOCATE")?.value).toBe("ko");
+    expect(response.headers.get("set-cookie")).toContain("Secure");
+  });
+
+  it("delegates /ko to next-intl when a locale cookie is already present", async () => {
+    const response = await proxy(
+      requestWith("/ko", { cookie: "MINPETER-LOCATE=en" })
+    );
+
+    expect(isRewrite(response)).toBe(true);
+    expect(getRewrittenUrl(response)).toBe(NEXT_INTL_MIDDLEWARE_REWRITE);
+  });
+
+  it("omits Secure on the locale cookie over plain HTTP and keeps it on HTTPS", async () => {
+    const httpKo = await proxy(new NextRequest("http://127.0.0.1:3000/ko"));
+    expect(httpKo.cookies.get("MINPETER-LOCATE")?.value).toBe("ko");
+    expect(httpKo.headers.get("set-cookie")).not.toContain("Secure");
+
+    const httpRoot = await proxy(new NextRequest("http://127.0.0.1:3000/"));
+    expect(httpRoot.cookies.get("MINPETER-LOCATE")?.value).toBe("en");
+    expect(httpRoot.headers.get("set-cookie")).not.toContain("Secure");
+
+    const forwardedHttps = await proxy(
+      new NextRequest("http://127.0.0.1:3000/", {
+        headers: { "x-forwarded-proto": "https" },
+      })
+    );
+    expect(forwardedHttps.cookies.get("MINPETER-LOCATE")?.value).toBe("en");
+    expect(forwardedHttps.headers.get("set-cookie")).toContain("Secure");
+  });
 });
 
 describe("Proxy case folding", () => {
@@ -163,6 +212,10 @@ describe("Proxy case folding", () => {
     ["/blog/tiny-ko%3Awandb/X", "/blog/tiny-ko%3Awandb/x"],
     ["/Blog/%EC%95%84", "/blog/%EC%95%84"],
     ["/EN/Show/OpenGraph-Image", "/en/show/opengraph-image"],
+    ["/Assets/Foo.webp", "/assets/Foo.webp"],
+    ["/Fonts/Pretendard-LICENSE.txt", "/fonts/Pretendard-LICENSE.txt"],
+    ["/_Next/static/ChunkA.js", "/_next/static/ChunkA.js"],
+    ["/API/Search", "/api/Search"],
   ])("308-redirects %s to %s", async (from, to) => {
     const response = await proxy(
       new NextRequest(`${TEST_TARGET_DOMAIN}${from}`)

@@ -2,7 +2,11 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 
-import { routing } from "./shared/i18n/routing";
+import {
+  LOCALE_COOKIE_MAX_AGE_SECONDS,
+  LOCALE_COOKIE_NAME,
+  routing,
+} from "./shared/i18n/routing";
 
 const exclusions = ["/_next/", "/.", "/api/"];
 const publicAssetPrefixes = ["/assets/", "/fonts/"];
@@ -82,34 +86,93 @@ export const foldPathCase = (path: string) =>
     (match, percentEscape?: string) => percentEscape ?? match.toLowerCase()
   );
 
-/** Static files keep their on-disk case (e.g. `/fonts/Pretendard-LICENSE.txt`). */
-const isCaseSensitivePath = (path: string) =>
-  exclusions.some((p) => path.startsWith(p)) ||
-  publicAssetPrefixes.some((p) => path.startsWith(p)) ||
-  publicAssetPaths.has(path);
+const caseSensitivePrefixes = [...exclusions, ...publicAssetPrefixes];
+const defaultLocaleRoot = `/${routing.defaultLocale}`;
+
+const isHttpsRequest = (request: NextRequest) =>
+  request.nextUrl.protocol === "https:" ||
+  request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() === "https";
+
+const setLocaleCookie = (
+  response: NextResponse,
+  locale: string,
+  secure: boolean
+) => {
+  response.cookies.set(LOCALE_COOKIE_NAME, locale, {
+    maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS,
+    path: "/",
+    sameSite: "lax",
+    secure,
+  });
+};
+
+const normalizeLocaleCookieSecurity = (
+  request: NextRequest,
+  response: NextResponse
+) => {
+  if (isHttpsRequest(request)) {
+    return response;
+  }
+  const cookie = response.cookies.get(LOCALE_COOKIE_NAME);
+  if (cookie) {
+    setLocaleCookie(response, cookie.value, false);
+  }
+  return response;
+};
+
+/**
+ * Canonicalizes path casing while preserving case-sensitive asset/exclusion
+ * suffixes (e.g. `/Fonts/Pretendard-LICENSE.txt` -> `/fonts/Pretendard-LICENSE.txt`).
+ */
+export const canonicalizePathCase = (path: string) => {
+  const lower = path.toLowerCase();
+  const matchedPrefix = caseSensitivePrefixes.find((prefix) =>
+    lower.startsWith(prefix)
+  );
+  if (matchedPrefix) {
+    return `${matchedPrefix}${path.slice(matchedPrefix.length)}`;
+  }
+  return foldPathCase(path);
+};
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Routes are lowercase; fold `/Blog`, `/EN/blog` or `/EN/Show/OpenGraph-Image`
-  // onto one canonical URL before any exclusion. Percent-escapes are kept
-  // verbatim, so `%3A` slugs and Hangul keep their exact encoding.
-  if (!isCaseSensitivePath(pathname)) {
-    const folded = foldPathCase(pathname);
-    if (folded !== pathname) {
-      const url = request.nextUrl.clone();
-      url.pathname = folded;
-      return NextResponse.redirect(url, 308);
-    }
+  // onto one canonical URL before any exclusion. Case-sensitive static/API
+  // prefixes only fold the prefix so on-disk filenames stay intact, and
+  // percent-escapes are kept verbatim so `%3A` slugs and Hangul stay exact.
+  const folded = canonicalizePathCase(pathname);
+  if (folded !== pathname) {
+    const url = request.nextUrl.clone();
+    url.pathname = folded;
+    return NextResponse.redirect(url, 308);
   }
 
   if (shouldExclude(pathname)) {
     return NextResponse.next();
   }
 
-  return shouldDetectLocale(request)
-    ? handleDetecting(request)
-    : handleUrlLocale(request);
+  // An explicit switch to the default-locale root (`/ko`) without an existing
+  // locale cookie cannot rely on a 307 to `/`: cookie-blocked browsers drop
+  // the new cookie and get bounced back to `Accept-Language` on `/`. Serve the
+  // Korean root directly and still emit the preference cookie for browsers that
+  // do accept it.
+  if (
+    pathname === defaultLocaleRoot &&
+    !isRouterFetch(request) &&
+    !request.cookies.has(LOCALE_COOKIE_NAME)
+  ) {
+    const response = NextResponse.next();
+    setLocaleCookie(response, routing.defaultLocale, isHttpsRequest(request));
+    return response;
+  }
+
+  if (shouldDetectLocale(request)) {
+    return normalizeLocaleCookieSecurity(request, handleDetecting(request));
+  }
+
+  return handleUrlLocale(request);
 }
 
 export const config = {

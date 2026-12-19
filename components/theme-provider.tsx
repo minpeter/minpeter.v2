@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -39,6 +40,8 @@ export function ThemeProvider({
   defaultTheme?: Theme;
 }) {
   const [theme, setThemeState] = useState<Theme | undefined>(undefined);
+  // Mutable box avoids noUnnecessaryConditions false-positives on RefObject.current
+  const manualTheme = useRef<{ pinned: boolean }>({ pinned: false }).current;
 
   useEffect(() => {
     const sync = () => {
@@ -56,6 +59,9 @@ export function ThemeProvider({
     // With no saved choice the site tracks the OS, including live switches.
     const query = window.matchMedia?.("(prefers-color-scheme: dark)");
     const handleChange = () => {
+      if (manualTheme.pinned) {
+        return;
+      }
       let pinned = false;
       try {
         pinned = hasStoredTheme();
@@ -68,18 +74,22 @@ export function ThemeProvider({
     };
     query?.addEventListener("change", handleChange);
     return () => query?.removeEventListener("change", handleChange);
-  }, [defaultTheme]);
+  }, [defaultTheme, manualTheme]);
 
-  const setTheme = useCallback((next: Theme | string) => {
-    const value: Theme = next === "dark" ? "dark" : "light";
-    try {
-      localStorage.setItem(STORAGE_KEY, value);
-    } catch {
-      // ignore
-    }
-    setThemeState(value);
-    applyResolvedTheme(value);
-  }, []);
+  const setTheme = useCallback(
+    (next: Theme | string) => {
+      const value: Theme = next === "dark" ? "dark" : "light";
+      manualTheme.pinned = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, value);
+      } catch {
+        // ignore
+      }
+      setThemeState(value);
+      applyResolvedTheme(value);
+    },
+    [manualTheme]
+  );
 
   const value = useMemo(
     () => ({ resolvedTheme: theme, setTheme, theme }),

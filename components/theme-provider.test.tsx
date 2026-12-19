@@ -100,6 +100,25 @@ describe("ThemeProvider", () => {
     expect(document.documentElement.className).toBe("dark");
   });
 
+  it("keeps a manual session choice when OS changes while storage is blocked", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("Storage blocked", "SecurityError");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage blocked", "SecurityError");
+    });
+    const setOsDark = mockOsTheme(true);
+    renderTheme();
+    expect(document.documentElement.className).toBe("dark");
+
+    fireEvent.click(screen.getByRole("button", { name: "Toggle theme" }));
+    expect(document.documentElement.className).toBe("light");
+
+    setOsDark(false);
+    setOsDark(true);
+    expect(document.documentElement.className).toBe("light");
+  });
+
   it("removes the OS listener on unmount", () => {
     const setOsDark = mockOsTheme(false);
     const { unmount } = renderTheme();

@@ -2,6 +2,8 @@ import type { SortedResult } from "fumadocs-core/search";
 import { createFromSource } from "fumadocs-core/search/server";
 
 import { normalizeBlogQuery } from "@/shared/blog-search-query";
+import { isTranslated } from "@/shared/i18n/post-locales";
+import { routing } from "@/shared/i18n/routing";
 import { blog } from "@/shared/source";
 
 const MAX_SEARCH_RESULTS = 60;
@@ -18,15 +20,24 @@ type Search = (
   options: SearchOptions
 ) => Promise<SortedResult[]>;
 
-const searchSource: typeof blog =
-  typeof blog.getPages === "function"
-    ? Object.assign(Object.create(blog) as typeof blog, {
-        getPages: ((language?: string) =>
-          blog
-            .getPages(language)
-            .filter((page) => !page.data.hidden)) as typeof blog.getPages,
-      })
-    : blog;
+export function createSearchSource(source: typeof blog): typeof blog {
+  if (typeof source.getPages !== "function") {
+    return source;
+  }
+
+  return Object.assign(Object.create(source) as typeof blog, {
+    getPages: ((language?: string) =>
+      source
+        .getPages(language)
+        .filter(
+          (page) =>
+            !page.data.hidden &&
+            (!language || isTranslated(page, language, routing.defaultLocale))
+        )) as typeof blog.getPages,
+  });
+}
+
+const searchSource = createSearchSource(blog);
 
 const searchApi = createFromSource(searchSource);
 

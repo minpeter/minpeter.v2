@@ -172,6 +172,22 @@ describe("holdStoreThemeColor", () => {
     release();
     expect(readThemeColors()).toEqual(["#ffffff"]);
   });
+
+  it("is idempotent when a release handle is called more than once", () => {
+    document.documentElement.classList.add("light");
+    syncThemeColorMeta("light");
+
+    const releaseFirst = holdStoreThemeColor();
+    releaseFirst();
+    releaseFirst();
+
+    const releaseSecond = holdStoreThemeColor();
+    syncThemeColorMeta("light");
+    expect(readThemeColors()).toEqual(["#000000"]);
+
+    releaseSecond();
+    expect(readThemeColors()).toEqual(["#ffffff"]);
+  });
 });
 
 const NEEDS_ESCAPING = /[<&]/u;

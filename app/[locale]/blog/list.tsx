@@ -27,10 +27,12 @@ import { extractMatchedUrls, filterByTitle } from "./post-search";
 type SearchOutcome =
   | {
       readonly data: SortedResult[];
+      readonly epoch: number;
       readonly kind: "success";
       readonly query: string;
     }
   | {
+      readonly epoch: number;
       readonly kind: "error";
       readonly query: string;
     };
@@ -66,13 +68,25 @@ export function BlogList({
     null
   );
   const expectedUrlQuery = useRef(normalizeBlogQuery(query));
+  const lastObservedUrlQuery = useRef(normalizeBlogQuery(query));
   const searchRequestId = useRef(0);
+  const searchEpochRef = useRef(0);
 
   const normalizedQuery = useMemo(
     () => normalizeBlogQuery(inputQuery),
     [inputQuery]
   );
   const deferredQuery = useDeferredValue(normalizedQuery);
+  const [searchSession, setSearchSession] = useState({
+    epoch: 0,
+    query: deferredQuery,
+  });
+  let currentSearchEpoch = searchSession.epoch;
+  if (searchSession.query !== deferredQuery) {
+    currentSearchEpoch = searchSession.epoch + 1;
+    setSearchSession({ epoch: currentSearchEpoch, query: deferredQuery });
+    setSearchOutcome(null);
+  }
 
   const searchClient = useMemo(() => {
     const client = fetchClient({
@@ -84,16 +98,26 @@ export function BlogList({
       ...client,
       async search(searchText: string) {
         const requestId = searchRequestId.current + 1;
+        const requestEpoch = searchEpochRef.current;
         searchRequestId.current = requestId;
         try {
           const data = await client.search(searchText);
           if (requestId === searchRequestId.current) {
-            setSearchOutcome({ data, kind: "success", query: searchText });
+            setSearchOutcome({
+              data,
+              epoch: requestEpoch,
+              kind: "success",
+              query: searchText,
+            });
           }
           return data;
         } catch (error: unknown) {
           if (requestId === searchRequestId.current) {
-            setSearchOutcome({ kind: "error", query: searchText });
+            setSearchOutcome({
+              epoch: requestEpoch,
+              kind: "error",
+              query: searchText,
+            });
           }
           throw error;
         }
@@ -106,12 +130,17 @@ export function BlogList({
   });
 
   useEffect(() => {
+    searchRequestId.current += 1;
+    searchEpochRef.current = currentSearchEpoch;
     setSearch(deferredQuery);
-  }, [deferredQuery, setSearch]);
+  }, [currentSearchEpoch, deferredQuery, setSearch]);
 
   useEffect(() => {
     const normalizedUrlQuery = normalizeBlogQuery(query);
+    const urlChanged = normalizedUrlQuery !== lastObservedUrlQuery.current;
+    lastObservedUrlQuery.current = normalizedUrlQuery;
     const isExternalQuery =
+      urlChanged &&
       normalizedUrlQuery !== expectedUrlQuery.current &&
       normalizedUrlQuery !== deferredQuery;
     if (isExternalQuery) {
@@ -126,7 +155,9 @@ export function BlogList({
   }, [deferredQuery, query, setQuery]);
 
   const currentSearchOutcome =
-    normalizedQuery === deferredQuery && searchOutcome?.query === deferredQuery
+    normalizedQuery === deferredQuery &&
+    searchOutcome?.query === deferredQuery &&
+    searchOutcome?.epoch === currentSearchEpoch
       ? searchOutcome
       : null;
   const isSearching =

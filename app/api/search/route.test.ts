@@ -1,7 +1,7 @@
 import type { SortedResult } from "fumadocs-core/search";
 import { describe, expect, it, vi } from "vitest";
 
-import { GET, handleSearchRequest } from "./route";
+import { createSearchSource, GET, handleSearchRequest } from "./route";
 
 // Vitest hoists vi.mock above the imports, so ./route still sees the mocked source.
 vi.mock("@/shared/source", () => ({ blog: {} }));
@@ -111,5 +111,45 @@ describe("Search API Route", () => {
 
     expect(await response.json()).toStrictEqual([]);
     expect(search).not.toHaveBeenCalled();
+  });
+
+  it("excludes hidden and untranslated default-locale fallback posts from locale search indices", () => {
+    const pages = [
+      {
+        data: { hidden: false, lang: ["ko"] },
+        path: "ko-only/index.mdx",
+        url: "/en/blog/ko-only",
+      },
+      {
+        data: { hidden: false, lang: ["en"] },
+        path: "translated/index.en.mdx",
+        url: "/en/blog/translated",
+      },
+      {
+        data: { hidden: false, lang: ["ko", "en"] },
+        path: "external/index.mdx",
+        url: "/en/blog/external",
+      },
+      {
+        data: { hidden: true, lang: ["en"] },
+        path: "secret/index.en.mdx",
+        url: "/en/blog/secret",
+      },
+    ];
+    const mockSource = {
+      getPages: () => pages,
+    } as unknown as Parameters<typeof createSearchSource>[0];
+
+    const searchSource = createSearchSource(mockSource);
+
+    expect(searchSource.getPages("en").map((page) => page.url)).toStrictEqual([
+      "/en/blog/translated",
+      "/en/blog/external",
+    ]);
+    expect(searchSource.getPages("ko").map((page) => page.url)).toStrictEqual([
+      "/en/blog/ko-only",
+      "/en/blog/translated",
+      "/en/blog/external",
+    ]);
   });
 });

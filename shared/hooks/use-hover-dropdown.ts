@@ -86,7 +86,7 @@ export function useHoverDropdown(
     const handleMouseMove = (e: MouseEvent) => {
       mousePositionRef.current = { x: e.clientX, y: e.clientY };
 
-      if (timeouts.close !== undefined) {
+      if (timeouts.close !== undefined || safeZone.active) {
         const inTrigger = triggerRef.current?.contains(e.target as Node);
         const inContent = contentRef.current?.contains(e.target as Node);
         const inSafeZone = isInSafeTriangle();
@@ -96,13 +96,20 @@ export function useHoverDropdown(
         if (inTrigger || inContent || inSafeZone) {
           clearTimeout(timeouts.close);
           timeouts.close = undefined;
+        } else if (timeouts.close === undefined) {
+          timeouts.close = setTimeout(() => {
+            if (safeZone.active === false) {
+              setIsOpen(false);
+            }
+            timeouts.close = undefined;
+          }, closeDelay);
         }
       }
     };
 
     document.addEventListener("mousemove", handleMouseMove);
     return () => document.removeEventListener("mousemove", handleMouseMove);
-  }, [isOpen, timeouts, safeZone]);
+  }, [closeDelay, isOpen, timeouts, safeZone]);
 
   const handleMouseEnter = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.pointerType === "touch") {
@@ -112,6 +119,7 @@ export function useHoverDropdown(
     // Cancel any pending close
     clearTimeout(timeouts.close);
     timeouts.close = undefined;
+    safeZone.active = false;
 
     // Small delay to prevent flicker on quick mouse movements
     if (!(isOpen || timeouts.open !== undefined)) {
@@ -127,9 +135,11 @@ export function useHoverDropdown(
       return;
     }
 
-    // Cancel any pending open
+    // Cancel any pending open or previous close timer
     clearTimeout(timeouts.open);
     timeouts.open = undefined;
+    clearTimeout(timeouts.close);
+    safeZone.active = false;
 
     // Start close timeout - gives time for safe triangle check
     timeouts.close = setTimeout(() => {
@@ -150,6 +160,7 @@ export function useHoverDropdown(
 
     clearTimeout(timeouts.close);
     timeouts.close = undefined;
+    safeZone.active = false;
   };
 
   const handleContentMouseLeave = (
@@ -158,6 +169,9 @@ export function useHoverDropdown(
     if (event.pointerType === "touch") {
       return;
     }
+
+    clearTimeout(timeouts.close);
+    safeZone.active = false;
 
     timeouts.close = setTimeout(() => {
       setIsOpen(false);
@@ -168,6 +182,11 @@ export function useHoverDropdown(
   // Keep menu click, touch, keyboard, outside-click, and Escape interactions
   // in sync with controlled state. Pointer hover is handled above.
   const handleOpenChange = (open: boolean) => {
+    clearTimeout(timeouts.open);
+    timeouts.open = undefined;
+    clearTimeout(timeouts.close);
+    timeouts.close = undefined;
+    safeZone.active = false;
     setIsOpen(open);
   };
 

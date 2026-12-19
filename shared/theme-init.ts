@@ -85,8 +85,13 @@ export function syncThemeColorMeta(resolved: "light" | "dark"): void {
 export function holdStoreThemeColor(): () => void {
   storeThemeColorHolds += 1;
   writeThemeColorMeta(STORE_THEME_COLOR);
+  let released = false;
   return () => {
-    storeThemeColorHolds -= 1;
+    if (released) {
+      return;
+    }
+    released = true;
+    storeThemeColorHolds = Math.max(0, storeThemeColorHolds - 1);
     syncThemeColorMeta(
       document.documentElement.classList.contains("dark") ? "dark" : "light"
     );

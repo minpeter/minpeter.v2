@@ -2,10 +2,10 @@ import { defineRouting } from "next-intl/routing";
 
 import { defaultLocale, locales } from "./locales.js";
 
-const LOCALE_COOKIE_NAME = "MINPETER-LOCATE";
+export const LOCALE_COOKIE_NAME = "MINPETER-LOCATE";
 
 const DAYS_IN_MONTH = 30;
-const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * DAYS_IN_MONTH;
+export const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * DAYS_IN_MONTH;
 
 export const routing = defineRouting({
   // Used when no locale matches
