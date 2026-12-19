@@ -117,39 +117,55 @@ describe("Search API Route", () => {
     const pages = [
       {
         data: { hidden: false, lang: ["ko"] },
+        locale: "ko",
+        path: "ko-only/index.mdx",
+        url: "/blog/ko-only",
+      },
+      {
+        data: { hidden: false, lang: ["ko"] },
+        locale: "en",
         path: "ko-only/index.mdx",
         url: "/en/blog/ko-only",
       },
       {
         data: { hidden: false, lang: ["en"] },
+        locale: "en",
         path: "translated/index.en.mdx",
         url: "/en/blog/translated",
       },
       {
         data: { hidden: false, lang: ["ko", "en"] },
+        locale: "en",
         path: "external/index.mdx",
         url: "/en/blog/external",
       },
       {
         data: { hidden: true, lang: ["en"] },
+        locale: "en",
         path: "secret/index.en.mdx",
         url: "/en/blog/secret",
       },
     ];
     const mockSource = {
-      getPages: () => pages,
+      getPages: (language?: string) =>
+        language ? pages.filter((page) => page.locale === language) : pages,
     } as unknown as Parameters<typeof createSearchSource>[0];
 
     const searchSource = createSearchSource(mockSource);
 
+    // fumadocs createFromSource calls getPages() with no language argument
+    // and indexes each entry under page.locale.
+    expect(searchSource.getPages().map((page) => page.url)).toStrictEqual([
+      "/blog/ko-only",
+      "/en/blog/translated",
+      "/en/blog/external",
+    ]);
     expect(searchSource.getPages("en").map((page) => page.url)).toStrictEqual([
       "/en/blog/translated",
       "/en/blog/external",
     ]);
     expect(searchSource.getPages("ko").map((page) => page.url)).toStrictEqual([
-      "/en/blog/ko-only",
-      "/en/blog/translated",
-      "/en/blog/external",
+      "/blog/ko-only",
     ]);
   });
 });

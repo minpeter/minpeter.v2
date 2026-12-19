@@ -27,13 +27,15 @@ export function createSearchSource(source: typeof blog): typeof blog {
 
   return Object.assign(Object.create(source) as typeof blog, {
     getPages: ((language?: string) =>
-      source
-        .getPages(language)
-        .filter(
-          (page) =>
-            !page.data.hidden &&
-            (!language || isTranslated(page, language, routing.defaultLocale))
-        )) as typeof blog.getPages,
+      source.getPages(language).filter((page) => {
+        if (page.data.hidden) {
+          return false;
+        }
+        const pageLocale = language ?? page.locale;
+        return (
+          !pageLocale || isTranslated(page, pageLocale, routing.defaultLocale)
+        );
+      })) as typeof blog.getPages,
   });
 }
 
