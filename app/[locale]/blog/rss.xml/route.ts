@@ -19,7 +19,7 @@ function escapeXml(text: string): string {
 
 async function generateRssFeed(locale: Locale): Promise<string> {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   const baseUrl = getBaseUrl();
   const posts = getLocalizedPosts(locale);
@@ -91,7 +91,8 @@ export async function GET(
 
   return new Response(feed, {
     headers: {
-      "Cache-Control": "public, max-age=86400, s-maxage=86400",
+      "Cache-Control":
+        "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
       "Content-Type": "application/rss+xml; charset=utf-8",
     },
   });

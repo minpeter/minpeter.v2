@@ -176,5 +176,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/:path*",
+  // Exclude static, internal, dotfile, and already-localized metadata-image
+  // requests at the routing layer so Vercel does not invoke Fluid Compute just
+  // to run `shouldExclude()`. `.md`, `/blog/rss.xml`, unprefixed metadata image
+  // routes, and uppercase paths stay matched for locale/rewrite/case handling.
+  matcher: [
+    "/((?!_next/|_vercel/|api/|assets/|fonts/|\\.|(?:ko|en|ja)/(?:.+/)?(?:opengraph-image|twitter-image)$|(?:favicon\\.ico|robots\\.txt|sitemap(?:-[^/]+)?\\.xml|llms(?:-full)?\\.txt|e7a4b9c2d1f8403e9a5c7b2d6f1e8a34\\.txt|naver025f52a0ef0dd226840aebf74746b8bd\\.html|naver2d846b9f797451003a82b4505217b4c0\\.html|apple-touch-icon[^/]*\\.png|site\\.webmanifest|manifest\\.json|browserconfig\\.xml|ads\\.txt)$|.*\\.php$).*)",
+  ],
 };

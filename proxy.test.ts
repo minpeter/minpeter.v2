@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   isRouterFetch,
   proxy,
+  config as proxyConfig,
   shouldDetectLocale,
   shouldExclude,
 } from "./proxy";
@@ -230,5 +231,61 @@ describe("Proxy case folding", () => {
       new NextRequest(`${TEST_TARGET_DOMAIN}/fonts/Pretendard-LICENSE.txt`)
     );
     expect(response.status).toBe(200);
+  });
+});
+
+describe("Proxy matcher", () => {
+  const matcherRegex = new RegExp(`^${proxyConfig.matcher[0]}$`, "u");
+
+  it.each([
+    "/_next/static/chunks/app.js",
+    "/_next/image",
+    "/_vercel/insights/script.js",
+    "/_vercel/speed-insights/vitals",
+    "/api/search",
+    "/assets/signature-mark.svg",
+    "/assets/products/maru60/cinema/001.webp",
+    "/fonts/Pretendard-LICENSE.txt",
+    "/.well-known/vercel/flags",
+    "/.env",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/sitemap-0.xml",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/e7a4b9c2d1f8403e9a5c7b2d6f1e8a34.txt",
+    "/naver025f52a0ef0dd226840aebf74746b8bd.html",
+    "/naver2d846b9f797451003a82b4505217b4c0.html",
+    "/apple-touch-icon.png",
+    "/wp-login.php",
+    "/ko/opengraph-image",
+    "/ko/show/opengraph-image",
+    "/en/resume/twitter-image",
+    "/ja/blog/opengraph-image",
+  ])("skips static/excluded path %s before invoking proxy", (path) => {
+    expect(matcherRegex.test(path)).toBe(false);
+  });
+
+  it.each([
+    "/",
+    "/ko",
+    "/en",
+    "/blog",
+    "/blog/ai-sdk",
+    "/blog/ai-sdk.md",
+    "/en/blog/ai-sdk.md",
+    "/blog/rss.xml",
+    "/en/blog/rss.xml",
+    "/opengraph-image",
+    "/show/opengraph-image",
+    "/Blog",
+    "/EN/Show/OpenGraph-Image",
+    "/Assets/Foo.webp",
+    "/Fonts/Pretendard-LICENSE.txt",
+    "/_Next/static/ChunkA.js",
+    "/API/Search",
+  ])("matches %s for locale/rewrite/case handling", (path) => {
+    expect(matcherRegex.test(path)).toBe(true);
   });
 });

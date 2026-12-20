@@ -272,14 +272,14 @@ export const createOgImageResponse = async ({
       ],
       headers: {
         "Cache-Control":
-          "public, s-maxage=86400, stale-while-revalidate=604800",
+          "public, s-maxage=2592000, stale-while-revalidate=31536000",
       },
     }
   );
 };
 
 const OG_IMAGE_HEADERS = {
-  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+  "Cache-Control": "public, s-maxage=2592000, stale-while-revalidate=31536000",
   "Content-Type": "image/png",
 };
 

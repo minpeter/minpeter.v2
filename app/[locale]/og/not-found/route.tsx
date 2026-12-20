@@ -5,7 +5,7 @@ import { resolveLocale } from "@/shared/utils/metadata";
 
 async function getNotFoundOgImage(locale: string) {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   return await createOgImageBytes({
     locale,

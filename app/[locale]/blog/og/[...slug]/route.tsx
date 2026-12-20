@@ -14,7 +14,7 @@ const publishedIsoFormatter = new Intl.DateTimeFormat("sv-SE", {
 
 async function getPostOgImage(locale: string, slug: string[]) {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   const post = getLocalizedPost(slug, locale);
 
