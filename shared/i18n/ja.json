@@ -32,6 +32,10 @@
     "copyAnchorLink": "見出しリンクをコピー",
     "copyCode": "コードをコピー",
     "imageViewer": "画像ビューアー",
+    "onGitHub": "(GitHub)",
+    "onLinkedIn": "(LinkedIn)",
+    "onThreads": "(Threads)",
+    "onX": "(X)",
     "table": "表",
     "tabs": "タブ"
   },

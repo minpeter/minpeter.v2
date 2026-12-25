@@ -32,6 +32,10 @@
     "copyAnchorLink": "Copy anchor link",
     "copyCode": "Copy code",
     "imageViewer": "Image viewer",
+    "onGitHub": "(on GitHub)",
+    "onLinkedIn": "(on LinkedIn)",
+    "onThreads": "(on Threads)",
+    "onX": "(on X)",
     "table": "Table",
     "tabs": "Tabs"
   },

@@ -448,7 +448,10 @@
       0 3px 0 var(--tw-prose-kbd-shadows);
   }
 
-  & :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  &
+    :where(code):not(
+      :where([class~="not-prose"], [class~="not-prose"] *, [data-social-link] *)
+    ) {
     padding: calc(3px * var(--tw-prose-size));
     font-size: calc(13px * var(--tw-prose-size));
     font-weight: 400;
@@ -518,7 +521,7 @@
   }
 
   &
-    :where(a:not([data-card])):not(
+    :where(a:not([data-card], [data-social-link])):not(
       :where([class~="not-prose"], [class~="not-prose"] *)
     ) {
     font-weight: 500;
@@ -530,7 +533,7 @@
   }
 
   &
-    :where(a:not([data-card]):hover):not(
+    :where(a:not([data-card], [data-social-link]):hover):not(
       :where([class~="not-prose"], [class~="not-prose"] *)
     ) {
     opacity: 0.8;

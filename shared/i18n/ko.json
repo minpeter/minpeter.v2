@@ -32,6 +32,10 @@
     "copyAnchorLink": "섹션 링크 복사",
     "copyCode": "코드 복사",
     "imageViewer": "이미지 뷰어",
+    "onGitHub": "(GitHub)",
+    "onLinkedIn": "(LinkedIn)",
+    "onThreads": "(Threads)",
+    "onX": "(X)",
     "table": "표",
     "tabs": "탭"
   },
