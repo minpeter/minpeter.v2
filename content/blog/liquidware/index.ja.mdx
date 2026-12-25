@@ -20,7 +20,7 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 
 発端は短いUIデモひとつだった。12月22日（UTC、日本時間23日未明）、ワルシャワを拠点とするデザインエンジニアのMaksym Kunytsia（[`@marten_maxxx`](https://x.com/marten_maxxx)）が、[`subscription calendar interaction 📆`](https://x.com/marten_maxxx/status/2135395547121176906)という一文とともにサブスクリプション管理カレンダーのインタラクション動画を投稿した。Figmaでデザインし、CodexとHTML・CSS・JSで紙の卓上カレンダーをめくるようなモーションをつけたプロトタイプだった（[実装スタックの返信](https://x.com/marten_maxxx/status/2135695339965358489)、[Figma + Codex](https://x.com/marten_maxxx/status/2135800500100772120)）。
 
-反応は一瞬で広がった。投稿から2日で閲覧数は210万回を超え、ブックマークも8,000件以上に達した。投稿からわずか1時間46分後、Viktor Seraleev（[`@seraleev`](https://x.com/seraleev/status/2135422259775012899)）は予言めいた引用ポストを残している。
+反応は一瞬で広がった。投稿から3日で閲覧数は280万回を超え、ブックマークも9,200件以上に達した。投稿からわずか1時間46分後、Viktor Seraleev（[`@seraleev`](https://x.com/seraleev/status/2135422259775012899)）は予言めいた引用ポストを残している。
 
 > このコンセプト、本当に好きだ。誰かがマクシムのデザインを実際のアプリにしてApp Storeに出してしまう前に、本人が直接作ってくれたらいいのに。今の世界はそれくらい速い。
 
@@ -28,12 +28,12 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 
 ## 悪意のない複製の津波
 
-元の投稿から約12時間後、Roy（[`@BETBIGROY`](https://x.com/BETBIGROY/status/2135583212772429996)）がログイン不要ですぐ試せるモバイルWeb版（[`subcal-d93.pages.dev`](https://subcal-d93.pages.dev/)）をCloudflare Pagesにデプロイしてリプライに貼った。ページめくりとローカル保存まで備えた無料デモだった。この時点ではまだ空気は和やかで、[`@marten_maxxx`](https://x.com/marten_maxxx)も[「めちゃくちゃ速い、クレジットありがとう」](https://x.com/marten_maxxx/status/2135698404902658413)と笑いながら応じていた。
+元の投稿から約12時間後、Roy（[`@BETBIGROY`](https://x.com/BETBIGROY/status/2135583212772429996)）がログイン不要ですぐ試せるモバイルWeb版（[`subcal-d93.pages.dev`](https://subcal-d93.pages.dev/)）をCloudflare Pagesにデプロイしてリプライに貼った。ページめくりとローカル保存まで備えた無料デモだった。この時点ではまだ空気は和やかで、[`@marten_maxxx`](https://x.com/marten_maxxx)も[「めちゃくちゃ速い、クレジットありがとう」](https://x.com/marten_maxxx/status/2135698404902658413)と笑いながら応じていた。2日後の12月25日には「最初のページめくりで固まる、典型的なスロップ（definition of slop）だ」と指摘されると、[自らジェスチャーのバグを修正して再デプロイ](https://x.com/BETBIGROY/status/2136366761402392689)までしてみせた。
 
 本当に異質な光景が広がったのは引用タイムラインだった。英語・日本語・中国語・アラビア語圏のユーザーが、[`@marten_maxxx`](https://x.com/marten_maxxx)の投稿リンクをMuse、Codex、Claude、Grok、SpacefastといったAIエージェントにそのまま放り込み、数分で自分用のサブスクカレンダーを量産し始めたのである。
 
-- 日本の[`@BlueSnyaiper`](https://x.com/BlueSnyaiper/status/2135691862912672032)（閲覧数72万回、いいね4,100+）：*「可愛くて良さそうだったからMuseに投げたら一瞬でスペース（MuseのWebアプリ）ができてしまって罪悪感がある。」*
-- 米国の[`@hauntedbrowser`](https://x.com/hauntedbrowser/status/2135762633420837019)（閲覧数3.8万回）：*「これは自分がパクった。アイデアとクレジットは[`@marten_maxxx`](https://x.com/marten_maxxx)に。エージェントが数分でアプリをホスティングしてくれた。」*
+- 日本の[`@BlueSnyaiper`](https://x.com/BlueSnyaiper/status/2135691862912672032)（閲覧数73万回、いいね4,100+）：*「可愛くて良さそうだったからMuseに投げたら一瞬でスペース（MuseのWebアプリ）ができてしまって罪悪感がある。」*
+- 米国の[`@hauntedbrowser`](https://x.com/hauntedbrowser/status/2135762633420837019)（閲覧数4万回）：*「これは自分がパクった。アイデアとクレジットは[`@marten_maxxx`](https://x.com/marten_maxxx)に。エージェントが数分でアプリをホスティングしてくれた。」*
 - 中国の[`@simplege2023`](https://x.com/simplege2023/status/2135948981431898454)は、Museに貼り付ければ一発で複製できるプロンプトまで共有した。
 - アラビア語圏の[`@aalghu`](https://x.com/aalghu/status/2136074499418112207)：*「昨日サブスク管理のデザインを見て、真っ先にAIへ投げて動くバージョンを出した。そのあとで制作者が有料サービスとして売るためにウェイトリストを開いていると知った。複雑なアプリは別だが、価値のすべてが『アイデアひとつと綺麗なUI』にあるアプリは今いちばん複製しやすい。10個のサブスクの代わりにAIのサブスクが1つあれば十分だ。」*
 
@@ -45,7 +45,7 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 
 ## 73分差の合わせ鏡：誰が被害者で、誰が原作者なのか
 
-[`@marten_maxxx`](https://x.com/marten_maxxx)も最初は寛大だった。12月23日の夜までは[「みんなが自分のコンセプトからそれぞれのバージョンを作っているのを見るのは嬉しい。僕たちはオリジナルを本物のiPhoneアプリとして作っている」](https://x.com/marten_maxxx/status/2135809796477477100)と語り、[Rema](https://getrema.app/)のウェイトリストを案内していた。
+[`@marten_maxxx`](https://x.com/marten_maxxx)も最初は寛大だった。12月23日の夜までは[「みんなが自分のコンセプトからそれぞれのバージョンを作っているのを見るのは嬉しい。僕たちはオリジナルを本物のアプリにしている」](https://x.com/marten_maxxx/status/2135809796477477100)と語り、[Rema](https://getrema.app/)のiPhoneアプリ向けウェイトリストを案内していた。
 
 亀裂が入ったのは翌12月24日の午後（UTC）。わずか3時間のあいだに、上と下の両方から同時に火がついた。
 
@@ -69,6 +69,8 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 
 直後にコミュニティから強い批判が集まり（[`@heyDotun`](https://x.com/heyDotun/status/2136144352569369047)、[`@scorched_water`](https://x.com/scorched_water/status/2136151167495249957)）、[`@uixsantos`](https://x.com/uixsantos)は関連投稿を消したうえでアカウント自体を閉鎖した。
 
+余震はそこで終わらなかった。わずか2時間後の19時46分、[`@ciphertoone`](https://x.com/ciphertoone/status/2136186810975793442)がChatGPT Spacesで**54秒**で複製した個人用バージョンを引用ポストすると、[`@marten_maxxx`](https://x.com/marten_maxxx)は[「54秒で他人の仕事をコピーして自慢するのは本当に恥ずかしい」](https://x.com/marten_maxxx/status/2136190838913003963)と、今度は個人用のAIクローンにも刃を向けた。翌12月25日には「真似されたくないなら公開するな」という指摘に対し、[「インスピレーションを得ることとピクセル単位でコピーすることは違う。デザイナーに作品を共有するなと助言するなら、本質を完全に見落としている」](https://x.com/marten_maxxx/status/2136256308093329478)と反論した。最初は寛容だった「個人用の悪意なき複製」と「侵害」の境界さえ、1日で崩れ去ったことになる。
+
 ### 掘るほど底が抜けていく「オリジナル」
 
 ところが、オリジナルをもう一層さかのぼると構図がもう一度ひっくり返る。
@@ -81,9 +83,9 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 | --- | --- | --- | --- |
 | **Layer 0** | 2024-09-17 ~ 09-30 | [`@hellodaniella`](https://x.com/hellodaniella)（当時`@dana_daniellaa`）静的原案 → [`@KumailNanji`](https://x.com/KumailNanji) アニメーション拡散 → [`@ln_dev7`](https://x.com/ln_dev7) Web実装 | [原案](https://x.com/hellodaniella/status/1836014255138615529)（93万回） · [アニメーション](https://x.com/KumailNanji/status/1837108447642538368)（66万回） · [`Subscriptions Calendar`](https://x.com/ln_dev7/status/1840727292948914553)（41.9万回） |
 | **Layer 1** | 2025-03-22 | [`@dmitriychuta`](https://x.com/dmitriychuta)、macOSメニューバーアプリ`Subscription Day`（現SubsDay）をリリース | [App Store](https://apps.apple.com/us/app/subsday-subscription-calendar/id6743316600) · [リリースポスト](https://x.com/dmitriychuta/status/1905164221727621197) |
-| **Layer 2** | 2026-12-22 15:22 | [`@marten_maxxx`](https://x.com/marten_maxxx)、Figma + Codexでサブスクカレンダーのインタラクションデモを投稿 | [元投稿](https://x.com/marten_maxxx/status/2135395547121176906)（12/25時点で213万回超、ブックマーク8,030） |
+| **Layer 2** | 2026-12-22 15:22 | [`@marten_maxxx`](https://x.com/marten_maxxx)、Figma + Codexでサブスクカレンダーのインタラクションデモを投稿 | [元投稿](https://x.com/marten_maxxx/status/2135395547121176906)（12/25 UTC時点で281万回超、ブックマーク9,200+） |
 | **Layer 3** | 2026-12-23 ~ 24 | [`@BETBIGROY`](https://x.com/BETBIGROY)が12時間でWeb公開、世界中でAIエージェントによる悪意なきクローンが噴出 | [`@BETBIGROY`](https://x.com/BETBIGROY/status/2135583212772429996) · [`@BlueSnyaiper`](https://x.com/BlueSnyaiper/status/2135691862912672032) · [`@hauntedbrowser`](https://x.com/hauntedbrowser/status/2135762633420837019) |
-| **Layer 4** | 2026-12-24 14:59 ~ 17:44 | [`@dmitriychuta`](https://x.com/dmitriychuta) ↔ [`@marten_maxxx`](https://x.com/marten_maxxx) ↔ [`@uixsantos`](https://x.com/uixsantos) 73分差の合わせ鏡論争 | [Dmytro 16:31](https://x.com/dmitriychuta/status/2136137739146043696) · [Maksym 17:28](https://x.com/marten_maxxx/status/2136152071812296866) · [Maksym 17:44](https://x.com/marten_maxxx/status/2136156146129949177) |
+| **Layer 4** | 2026-12-24 ~ 25 | [`@dmitriychuta`](https://x.com/dmitriychuta) ↔ [`@marten_maxxx`](https://x.com/marten_maxxx) ↔ [`@uixsantos`](https://x.com/uixsantos) 73分差の合わせ鏡論争、続けて[`@ciphertoone`](https://x.com/ciphertoone)の54秒個人用クローン衝突 | [Dmytro 16:31](https://x.com/dmitriychuta/status/2136137739146043696) · [Maksym 17:44](https://x.com/marten_maxxx/status/2136156146129949177) · [54秒クローン反論](https://x.com/marten_maxxx/status/2136256308093329478) |
 
 ここで誰か一方を加害者や被害者と決めつけるのは本質からずれている。[Xに書いた短い投稿](https://x.com/minpeter/status/2136164341858922655)の補足にも記したとおり、それぞれの立場でプロダクトを作っているビルダーを非難したいわけではない。[`@marten_maxxx`](https://x.com/marten_maxxx)は下側に対しては明らかに理不尽な被害者に見えるが、上側からはまったく同じ構文で追及されていた。[`@dmitriychuta`](https://x.com/dmitriychuta)も実際に1年9か月以上アプリを運営してきた開発者ではあるものの、「上部に残額＋日付セルにロゴ＋下部に一覧」というレイアウトを独占できると言い切るには、その背後にも数多くの先行コンセプトが重なっている。
 
@@ -93,11 +95,11 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 
 ハードウェア（hardware）は物理的に硬いからそう呼ばれた。ソフトウェア（software）はハードウェアの上で直し書き換えられるほど柔らかいからそう呼ばれた。
 
-だが今、私たちの目の前で起きている状態は「修正できる柔らかさ」の次元を超えている。誰かが30秒のインタラクション動画を1本投稿すると、そのコンセプトと手触りはソースコードのリポジトリも、パッケージマネージャも、App Storeの審査も通らないまま何千人もの作業環境へ流れ込み、各自のツールになる。流通はパッケージ化された成果物をダウンロードする行為から離れ、**画面に映った感触ひとつがエージェントを経て即席の道具として固まる現象**へと変わった。
+だが今、私たちの目の前で起きている状態は「修正できる柔らかさ」の次元を超えている。誰かがわずか数秒のインタラクション動画を1本投稿すると、そのコンセプトと手触りはソースコードのリポジトリも、パッケージマネージャも、App Storeの審査も通らないまま何千人もの作業環境へ流れ込み、各自のツールになる。流通はパッケージ化された成果物をダウンロードする行為から離れ、**画面に映った感触ひとつがエージェントを経て即席の道具として固まる現象**へと変わった。
 
 この状態のソフトウェアは、もはや単にソフトなだけではない。いっそ**リキッドウェア（Liquidware）**と呼ぶほうが正確だろう。
 
-振り返ってみると、この言葉を思いついたのは自分だけではなかった。Xのアーカイブから同名のVDI企業（Liquidware）に関する言及を除いて探してみると、2024年から世界中の開発者がそれぞれの文脈で同じ言葉を取り出していた。とりわけ今回のサブスクカレンダー騒動が起きるわずか1週間前には、ParadigmのCTOであるGeorgios Konstantopoulos（[`@gakonst`](https://x.com/gakonst/status/2133596759859327200)）が***「THE DAWN OF LIQUID SOFTWARE」***（12月17日）を投稿し、3日前にはShopify CEOのTobi Lütke（[`@tobi`](https://x.com/tobi/status/2135028385739080110)）が[`shell.app`](https://shell.app)を公開しながら「ビジネス向けの最初の真に可変なソフトウェア（malleable software）」を宣言していた。
+振り返ってみると、この言葉を思いついたのは自分だけではなかった。同名のVDI企業（Liquidware）や、DevOpsの継続的アップデートを指した[JFrogの2018年の著書『Liquid Software』](https://liquidsoftware.com/)を除いてXのアーカイブをたどると、2024年から世界中の開発者がそれぞれの文脈で同じ言葉を取り出していた。とりわけ2026年秋以降は象徴的な宣言が立て続けに出ている。10月31日にはStripe CEOのPatrick Collison（[`@patrickc`](https://x.com/patrickc/status/2116636967517798672)）が、個人用アプリにエージェント直結の改善入力欄を置くパターンを*「liquid software?」*と呼んで50万回以上の反響を集め、12月17日にはParadigmのCTOであるGeorgios Konstantopoulos（[`@gakonst`](https://x.com/gakonst/status/2133596759859327200)）がそれを直接引用しながら***「THE DAWN OF LIQUID SOFTWARE」***を投稿した。そしてサブスクカレンダーのデモが投稿されるちょうど前日の12月21日には、Shopify CEOのTobi Lütke（[`@tobi`](https://x.com/tobi/status/2135028385739080110)）が[`shell.app`](https://shell.app)を公開し、「ビジネス向けの最初の完全に可変なソフトウェア（malleable software）」を宣言していた。
 
 <LiquidwareMatchCut />
 
@@ -114,10 +116,10 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 | 2026-10-08 | [`@aaronbyrne00`](https://x.com/aaronbyrne00/status/2108304080997368126) | Claudeが即席の電卓ウィジェットを出してくれる様子を見て*「もうソフトウェアではなくliquidwareと呼ぶべきかも」* |
 | 2026-11-04 | [`@tainanfidelis`](https://x.com/tainanfidelis/status/2117948113910657483) | *「あまりにメタ化して、どこまでがsoftwareでどこからがliquidwareか区別がつかない」* |
 | 2026-11-10 | [`@kiter_js`](https://x.com/kiter_js/status/2120092554800644449) | ハードウェア・ソフトウェアの次の段階として液体を挙げ、*「必要なときに機能を足し、不要になれば外して数分で形を変える」* |
-| 2026-12-17 | [`@amdaddeo`](https://x.com/amdaddeo/status/2133601787299197397) · [`@Ben8t`](https://x.com/Ben8t/status/2133632935253160080) | [`@gakonst`](https://x.com/gakonst)のLiquid Software宣言とFluid Interfacesの議論に対し*「phase shift from software to liquidware」* |
+| 2026-12-17 | [`@amdaddeo`](https://x.com/amdaddeo/status/2133601787299197397) · [`@Ben8t`](https://x.com/Ben8t/status/2133632935253160080) | [`@gakonst`](https://x.com/gakonst)のLiquid Software宣言に*「phase shift from software to liquidware」*（`@amdaddeo`）、Fluid Interfacesの議論に*「Liquidware ?」*（`@Ben8t`） |
 | 2026-12-21 | [`@steve_dv`](https://x.com/steve_dv/status/2135091822238027918) | [`@thekitze`](https://x.com/thekitze)（「malleable software」）を引用し、**Liquidware**（大量パーソナライズ消耗品）・**Sandware**（使い捨ての砂の城）・**Glassware**（耐久的な工芸品）に分類 |
 
-もうひとつ目を引く点がある。Xや検索インデックスを見渡しても、韓国語で「리퀴드웨어」がこの文脈で使われた公開記事はほとんど見当たらなかった。そして先行する英語圏の議論、とくに[`@kiter_js`](https://x.com/kiter_js)や[`@gakonst`](https://x.com/gakonst)は、主に**コードを書き直すコストがゼロへ収束する技術的な流動性**に焦点を当てていた。
+もうひとつ目を引く点がある。Xや検索インデックスを見渡しても、韓国語で「리퀴드웨어」がこの文脈で使われた公開記事はほとんど見当たらなかった。そして[Robin Sloanの「手料理アプリ」（2020）](https://www.robinsloan.com/notes/home-cooked-app/)や[Ink & Switchの『Malleable Software』（2025）](https://www.inkandswitch.com/essay/malleable-software/)から[`@patrickc`](https://x.com/patrickc)、[`@kiter_js`](https://x.com/kiter_js)、[`@gakonst`](https://x.com/gakonst)へと続く先行議論は、主に**ユーザーの主体性と、コードを書き直すコストがゼロへ収束する技術的な流動性**に焦点を当てていた。
 
 一方、今回のサブスクカレンダー騒動が浮かび上がらせたのは、その技術的な流動性が外側の人間社会とぶつかったときに何が起きるかという現実だ。**流通、所有権、オリジナル性、そして収益モデルが一気に溶け出す経済的・社会的な流動性**を、48時間に圧縮して見せつけたリアルタイムの事例だった。
 
@@ -164,7 +166,8 @@ import { LiquidwareMatchCut } from "./liquidware-match-cut";
 - [`@marten_maxxx`：subscription calendar interaction 📆](https://x.com/marten_maxxx/status/2135395547121176906) · [Rema ウェイトリスト](https://getrema.app/)
 - [`@BETBIGROY`：12時間でのモバイルWebクローン公開](https://x.com/BETBIGROY/status/2135583212772429996) · [`@marten_maxxx` の返信](https://x.com/marten_maxxx/status/2135698404902658413)
 - [`@dmitriychuta`：SubsDay（App Store）](https://apps.apple.com/us/app/subsday-subscription-calendar/id6743316600) · [100以上のアプリ削除に言及したポスト](https://x.com/dmitriychuta/status/2136137739146043696)
-- [`@marten_maxxx`：`@uixsantos` への取り下げ要求ポスト](https://x.com/marten_maxxx/status/2136152071812296866) · [ビジュアルデザイン所有権を主張したポスト](https://x.com/marten_maxxx/status/2136156146129949177)
+- [`@marten_maxxx`：`@uixsantos` への取り下げ要求ポスト](https://x.com/marten_maxxx/status/2136152071812296866) · [ビジュアルデザイン所有権を主張したポスト](https://x.com/marten_maxxx/status/2136156146129949177) · [`@ciphertoone` の54秒クローンへの反論](https://x.com/marten_maxxx/status/2136256308093329478)
 - [2024年9月のサブスクカレンダー原案系譜：`@hellodaniella` 静的コンセプト](https://x.com/hellodaniella/status/1836014255138615529) · [`@KumailNanji` アニメーション](https://x.com/KumailNanji/status/1837108447642538368) · [`@ln_dev7` Webデモ](https://x.com/ln_dev7/status/1840727292948914553)
+- [`@patrickc`：Stripe CEO Patrick Collison — liquid software?（2026-10-31）](https://x.com/patrickc/status/2116636967517798672)
 - [`@gakonst`：THE DAWN OF LIQUID SOFTWARE（2026-12-17）](https://x.com/gakonst/status/2133596759859327200)
 - [`@tobi`：Shopify `shell.app` / malleable software（2026-12-21）](https://x.com/tobi/status/2135028385739080110)

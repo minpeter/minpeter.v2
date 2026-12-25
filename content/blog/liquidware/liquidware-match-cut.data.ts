@@ -186,13 +186,13 @@ export const LIQUIDWARE_QUOTES: readonly LiquidwareQuote[] = [
     lang: "EN",
     paperTone: "c",
     paragraphsAfter: [
-      "As generative tooling dissolves rigid boundaries between specification, implementation, and runtime, engineering shifts from static craftsmanship to continuous phase navigation.",
+      'It would be appropriate to call it "liquidware" to signify that it is even more fluid and adaptable than software (which is flexible compared to hardware), and that it perfectly fits the user.',
     ],
-    publication: "Neo Cybernetics · Medium",
+    publication: "Neo-Cybernetics · Medium",
     targetAfter: " Era",
     targetBefore: "The Omnidirectional Engineer in the ",
     tiltDeg: 0.7,
-    timestampLabel: "Jul 28, 2025 · 6 min read",
+    timestampLabel: "Jul 28, 2025 · 11 min read",
     url: "https://x.com/katoshi_mfacet/status/1949969239575507102",
     zoom: 1.04,
   },
@@ -209,8 +209,8 @@ export const LIQUIDWARE_QUOTES: readonly LiquidwareQuote[] = [
     kind: "x",
     lang: "EN",
     linkCard: {
-      domain: "splectrum.fr",
-      title: "AI and Liquidware — Build your own GUI on structured data",
+      domain: "www.splectrum.fr",
+      title: "/ai-and-liquidware/",
     },
     metrics: { likes: "1", replies: "0", retweets: "0", views: "24" },
     paperTone: "a",
@@ -237,16 +237,16 @@ export const LIQUIDWARE_QUOTES: readonly LiquidwareQuote[] = [
     metrics: { likes: "2", replies: "0", retweets: "0", views: "434" },
     paperTone: "b",
     paragraphsAfter: [
-      "Los desarrolladores actuales todavía tienen el lujo de inspeccionar el código. Los del futuro cercano ni eso. Es lo que les pasó a los desarrolladores de Deep Blue vs Alpha Zero.",
+      "Los desarrolladores actuales todavía tienen el lujo de inspeccionar el código. Los del futuro cercano ni eso. Es lo que les pasó a los desarrolladores de Deep Blue vs Alpha Zero (para mi, momento fundacional del mundo moderno).",
     ],
     paragraphsBefore: [
-      "Tienes toda la razón y será el comportamiento by default de lo que llamamos software (será liquidware?). Creo que hay análogia con TCP/IP para la reducción del paquete de información a su expresión mínima.",
+      "Tienes toda la razón y será el comportamiento by default de lo que llamamos software (será liquidware?). Creo que hay análogia con el modelo clásico de telecomunicaciones y lo que supuso TCP/IP para la reducción del paquete de información a su expresión mínima.",
     ],
     replyingTo: "@javilop",
     targetAfter:
-      " ya se encargará de ponerlo en un docker y lanzarlo a demanda. Sobre todo si se le pide eficiencia de consumo de tokens.",
+      " ya se encargará de ponerlo en un docker y lanzarlo a demanda. Sobre todo si se le pide eficiencia de consumo de tokens…",
     targetBefore:
-      "Va a haber algunos casos de uso que podría compensar ejecutar en software. Aunque imagino que el ",
+      "… Va a haber algunos casos de uso que, por repetitivos, podría llegar a compensar ejecutar en software. Aunque imagino que el ",
     tiltDeg: 1.5,
     timestampLabel: "1:37 PM · Apr 23, 2026",
     url: "https://x.com/mjaureguizar/status/2047308772154950036",
@@ -362,7 +362,9 @@ export const LIQUIDWARE_QUOTES: readonly LiquidwareQuote[] = [
     paperTone: "a",
     paragraphsAfter: [
       "Hardware was called hardware because it was rigid. Software was called software because it was flexible.",
-      "But what we have now is a step beyond: liquid. Add features I need temporarily, remove them when I don't, and reshape the entire thing in minutes.",
+      "But what we have now is a step beyond: liquid.",
+      "I can build an app, add features I need temporarily, remove them when I don't, and reshape the entire thing around my current needs.",
+      "All in minutes, with almost no effort.",
     ],
     targetAfter: ".",
     targetBefore: "I'm going to stop calling it software and start calling it ",
@@ -528,7 +530,7 @@ export const LIQUIDWARE_QUOTES: readonly LiquidwareQuote[] = [
     ],
     paragraphsBefore: [
       "Software has gone beyond just being soft",
-      "When someone posts a 30-second interaction clip, the concept and feel flow into thousands of workspaces without passing through a repository or App Store review.",
+      "When someone posts a short interaction clip, the concept and feel flow into thousands of workspaces without passing through a repository or App Store review.",
     ],
     publication: "minpeter.com / en / blog / liquidware",
     targetAfter: ".",
