@@ -3,6 +3,7 @@ import { defineDocs } from "fumadocs-mdx/macro";
 import { cacheLife } from "next/cache";
 
 import { blogFrontmatterSchema } from "./blog-frontmatter-schema";
+import { blogMdxOptions } from "./blog-mdx-options";
 import { decodeSlugs } from "./decode-slugs";
 import { getTranslatedLocales, isTranslated } from "./i18n/post-locales";
 import { routing } from "./i18n/routing";
@@ -13,6 +14,7 @@ const blogDocs = defineDocs({
   dir: "content/blog",
   docs: {
     lastModified: true,
+    mdxOptions: blogMdxOptions,
     schema: blogFrontmatterSchema,
   },
 });
