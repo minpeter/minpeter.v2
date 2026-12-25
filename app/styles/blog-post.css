@@ -16,7 +16,6 @@
     line-height: 1.1;
     color: hsl(var(--foreground) / 0.9);
     letter-spacing: -0.025em;
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
@@ -25,7 +24,6 @@
     font-size: 0.9375rem;
     line-height: 1.5;
     color: hsl(var(--foreground) / 0.78);
-    word-break: keep-all;
     overflow-wrap: break-word;
   }
 
@@ -441,6 +439,21 @@
   .blog-post-page > section:last-child > hr {
     border-color: hsl(var(--border));
     opacity: 0.6;
+  }
+
+  html[lang="ko"] .blog-post-page .home-section-title,
+  html[lang="ko"] .blog-post-page [data-blog-body] {
+    word-break: keep-all;
+  }
+
+  html[lang="ja"] .blog-post-page .home-section-title {
+    overflow-wrap: break-word;
+  }
+
+  @supports (text-wrap: balance) {
+    html[lang="ja"] .blog-post-page .home-section-title {
+      text-wrap: balance;
+    }
   }
 
   html[lang="ko"] .blog-post-page,
