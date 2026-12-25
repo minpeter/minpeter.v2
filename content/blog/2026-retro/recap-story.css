@@ -369,6 +369,7 @@
 .rs .rs-trip {
   display: grid;
   grid-template-columns: 4.5em 11em minmax(0, 1fr) 4.5em;
+  column-gap: 0.55em;
   align-items: center;
   min-height: min(3.6em, 6.2cqh);
   font-size: clamp(0.8125rem, 1.35cqw, 1.25rem);
@@ -398,6 +399,7 @@
 
 .rs-trip-line {
   display: block;
+  min-width: 2px;
   height: 2px;
   background: var(--rs-ink);
 }
@@ -456,11 +458,14 @@
 
 .rs-field {
   align-self: end;
+  min-height: 0;
+  max-height: 100%;
 }
 
 .rs-field svg {
   width: 100%;
   height: auto;
+  max-height: 100%;
   overflow: visible;
 }
 
@@ -1133,13 +1138,13 @@
 
 @media (max-width: 760px) {
   .rs-stage {
-    height: clamp(27rem, 53svh, 30rem);
+    height: clamp(32rem, 72svh, 35.5rem);
     border: 1px solid var(--line);
     border-radius: 0.625rem;
   }
 
   .rs-away {
-    height: calc(clamp(27rem, 53svh, 30rem) + 3.625rem);
+    height: calc(clamp(32rem, 72svh, 35.5rem) + 3.625rem);
   }
 
   .rs-plate,
@@ -1205,17 +1210,17 @@
   .rs .rs-wish-figure {
     position: static;
     align-self: flex-end;
-    font-size: min(42cqw, 31cqh);
+    font-size: min(44cqw, 30cqh);
     line-height: 0.88;
   }
 
   .rs-repos {
-    gap: 0.1rem 0.5rem;
+    gap: 0.1rem 0.45rem;
   }
 
   .rs .rs-repo {
-    font-size: max(0.72rem, calc(var(--rs-size) * 3.1cqw));
-    line-height: 1.24;
+    font-size: max(0.65rem, calc(var(--rs-size) * min(2.55cqw, 1.85cqh)));
+    line-height: 1.18;
   }
 
   .rs .rs-trip {
@@ -1344,7 +1349,7 @@
 
   .rs-phones {
     --rs-visible: 100cqw;
-    --rs-screen: min(33cqw, 21.5cqh);
+    --rs-screen: min(36cqw, 23cqh);
 
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
@@ -1429,11 +1434,11 @@
   }
 
   .rs-closing {
-    padding-bottom: calc(var(--rs-pad) + 3rem);
+    padding-bottom: calc(var(--rs-pad) + 3.25rem);
   }
 
   .rs .rs-closing-quote {
-    font-size: clamp(1.125rem, 4.7cqw, 1.4rem);
+    font-size: clamp(1.1875rem, 5cqw, 1.5rem);
     line-height: 1.22;
   }
 
@@ -1442,13 +1447,13 @@
   }
 
   .rs-ledger-row {
-    padding-block: 0.22em;
-    font-size: clamp(0.72rem, 3cqw, 0.82rem);
-    line-height: 1.28;
+    padding-block: 0.28em;
+    font-size: clamp(0.75rem, 3.1cqw, 0.85rem);
+    line-height: 1.32;
   }
 
   .rs-actions {
-    bottom: calc(var(--rs-pad) * 0.65);
+    bottom: calc(var(--rs-pad) * 0.75);
     gap: 0.25rem;
   }
 

@@ -3109,7 +3109,7 @@ function MovesGlobeFallback({
       <svg
         aria-hidden="true"
         className="rs-globe-fallback-svg"
-        viewBox="0 0 320 320"
+        viewBox="32 34 256 252"
       >
         <circle
           className="rs-globe-fallback-body"
@@ -3155,30 +3155,38 @@ function MovesGlobeFallback({
           }
           return <path className={cls} d={arc.d} key={arc.id} />;
         })}
-        {markers.map((marker) => (
-          <g key={marker.id}>
-            <circle
-              className="rs-globe-fallback-ring"
-              cx={marker.x}
-              cy={marker.y}
-              r="6"
-            />
-            <circle
-              className="rs-globe-fallback-beacon"
-              cx={marker.x}
-              cy={marker.y}
-              r="2.3"
-            />
-            <text
-              className="rs-globe-fallback-label"
-              textAnchor={marker.id === "seoul" ? "end" : "start"}
-              x={marker.id === "seoul" ? marker.x - 9 : marker.x + 9}
-              y={marker.id === "tokyo" ? marker.y + 8 : marker.y - 6}
-            >
-              {marker.label}
-            </text>
-          </g>
-        ))}
+        {markers.map((marker) => {
+          let labelDy = 13;
+          if (marker.id === "seoul") {
+            labelDy = -7;
+          } else if (marker.id === "sf") {
+            labelDy = 15;
+          }
+          return (
+            <g key={marker.id}>
+              <circle
+                className="rs-globe-fallback-ring"
+                cx={marker.x}
+                cy={marker.y}
+                r="6"
+              />
+              <circle
+                className="rs-globe-fallback-beacon"
+                cx={marker.x}
+                cy={marker.y}
+                r="2.3"
+              />
+              <text
+                className="rs-globe-fallback-label"
+                textAnchor={marker.id === "tokyo" ? "start" : "end"}
+                x={marker.id === "tokyo" ? marker.x + 8 : marker.x - 8}
+                y={marker.y + labelDy}
+              >
+                {marker.label}
+              </text>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
