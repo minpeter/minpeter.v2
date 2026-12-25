@@ -22,7 +22,6 @@ type EventKey =
   | "pokemonTrainerHarness"
   | "bwUltrawork"
   | "hermesAgentSeoul"
-  | "cmuxAimHackathon"
   | "omoconSeoulHashed"
   | "ralphthonUlwWrapup"
   | "omoconSf1st"
@@ -127,17 +126,6 @@ export const EVENTS: readonly EventItem[] = [
     startIso: "2026-05-09T13:00:00+09:00",
   },
   {
-    attendees: 356,
-    cover: "/assets/events/cmux-aim-hackathon-seoul.webp",
-    date: "2026-04-26",
-    endIso: "2026-04-26T20:00:00+09:00",
-    key: "cmuxAimHackathon",
-    lumaUrl: "https://luma.com/zun4wf73",
-    roles: ["co-host"],
-    slug: "cmux-aim-hackathon-seoul",
-    startIso: "2026-04-26T08:00:00+09:00",
-  },
-  {
     attendees: 252,
     cover: "/assets/events/omocon-seoul-hashed.webp",
     date: "2026-04-25",
@@ -183,7 +171,7 @@ export const EVENTS: readonly EventItem[] = [
   },
 ] as const;
 
-const TOTAL_HOSTED_ON_LUMA = 15;
+const TOTAL_HOSTED_ON_LUMA = 14;
 
 export const EVENT_STATS = {
   privateCount: TOTAL_HOSTED_ON_LUMA - EVENTS.length,

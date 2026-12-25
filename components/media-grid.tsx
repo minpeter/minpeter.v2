@@ -4,6 +4,7 @@ import { cn } from "@/shared/utils/tailwind";
 
 const columnClasses = {
   featured: "grid-cols-1 sm:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]",
+  four: "grid-cols-2 sm:grid-cols-4",
   overview:
     "grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,0.75fr)]",
   two: "grid-cols-1 sm:grid-cols-2",

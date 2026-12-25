@@ -1,0 +1,323 @@
+/* 3D Globe + South Korea Map zoom-in route lines for MovesPlate.
+   Isolated stylesheet so sibling plates remain untouched. Transparent canvas
+   floats cleanly on the page background with zero card/box chrome. */
+
+.rs-moves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.8cqw, 2.5rem);
+  align-items: stretch;
+}
+
+.rs-moves-copy {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.65rem, 2.2cqh, 1.35rem);
+  min-width: 0;
+  min-height: 0;
+}
+
+.rs-moves-head {
+  display: grid;
+  gap: clamp(0.45rem, 1.2cqh, 0.8rem);
+}
+
+.rs-moves-copy .rs-trips {
+  align-content: end;
+}
+
+.rs .rs-moves-copy .rs-trip {
+  grid-template-columns: 3.8em 9.4em minmax(0, 1fr) 4.4em;
+  min-height: min(2.15em, 4.35cqh);
+  font-size: clamp(0.75rem, 1.08cqw, 1rem);
+  transition:
+    color 260ms ease,
+    border-color 260ms ease;
+}
+
+.rs .rs-moves-copy .rs-trip[data-active="true"] {
+  border-top-color: var(--rs-blue);
+}
+
+.rs .rs-moves-copy .rs-trip[data-active="true"] .rs-trip-place,
+.rs .rs-moves-copy .rs-trip[data-active="true"] .rs-trip-km {
+  color: var(--rs-ink);
+}
+
+@keyframes rs-trip-shimmer {
+  0% {
+    background-position: 180% 0;
+  }
+
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+.rs .rs-moves-copy .rs-trip[data-active="true"] .rs-trip-line {
+  background: linear-gradient(
+    90deg,
+    var(--rs-blue) 0%,
+    color-mix(in srgb, var(--rs-blue) 52%, white) 50%,
+    var(--rs-blue) 100%
+  );
+  background-size: 200% 100%;
+  animation: rs-trip-shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs .rs-moves-copy .rs-trip[data-active="true"] .rs-trip-line {
+    background: var(--rs-blue);
+    animation: none;
+  }
+}
+
+.rs-moves-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+
+/* Globe host & canvas ------------------------------------------------------ */
+
+.rs-globe {
+  --rs-globe-halo: #f6f6f4;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  pointer-events: none;
+}
+
+.dark .rs-globe {
+  --rs-globe-halo: #0b0e15;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light, .dark) .rs-globe {
+    --rs-globe-halo: #0b0e15;
+  }
+}
+
+@supports (user-select: none) {
+  .rs-globe {
+    user-select: none;
+  }
+}
+
+.rs-globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rs-globe-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Projected city callouts -------------------------------------------------- */
+
+.rs-globe-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rs-globe-callout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: center;
+  font-family: var(--font-geist-mono), SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.625rem, 0.9cqw, 0.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--rs-muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px var(--rs-globe-halo),
+    0 0 7px var(--rs-globe-halo),
+    0 0 12px var(--rs-globe-halo);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  transition: color 240ms ease;
+  will-change: transform, opacity;
+}
+
+.rs-globe-callout[data-active="true"] {
+  font-weight: 600;
+  color: var(--rs-ink);
+}
+
+.rs-globe-callout[data-hub="true"] {
+  color: var(--rs-ink);
+}
+
+.rs-globe-callout-km {
+  font-weight: 400;
+  color: var(--rs-muted);
+  letter-spacing: 0.02em;
+}
+
+.rs-globe-callout[data-compact="true"] .rs-globe-callout-km {
+  display: none;
+}
+
+/* Reduced-motion & no-WebGL SVG fallback ----------------------------------- */
+
+.rs-globe-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rs-globe-fallback-svg {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+
+.rs-globe-fallback-body {
+  fill: #f5f5f4;
+  stroke: var(--rs-rule);
+  stroke-width: 1;
+}
+
+.rs-globe-fallback-graticule {
+  opacity: 0.5;
+  fill: none;
+  stroke: var(--rs-rule);
+  stroke-width: 0.65;
+}
+
+.rs-globe-fallback-rim {
+  opacity: 0.4;
+  fill: none;
+  stroke: var(--rs-blue);
+  stroke-width: 1.5;
+}
+
+.rs-globe-fallback-land {
+  opacity: 0.56;
+  fill: var(--rs-ink);
+}
+
+.rs-globe-fallback-arc {
+  opacity: 0.45;
+  fill: none;
+  stroke: var(--rs-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3;
+}
+
+.rs-globe-fallback-arc-hero {
+  fill: none;
+  stroke: var(--rs-blue);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rs-globe-fallback-arc-return {
+  opacity: 0.78;
+  fill: none;
+  stroke: var(--rs-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 3.5 2.5;
+}
+
+.rs-globe-fallback-beacon {
+  fill: var(--rs-blue);
+}
+
+.rs-globe-fallback-ring {
+  opacity: 0.5;
+  fill: none;
+  stroke: var(--rs-blue);
+  stroke-width: 1;
+}
+
+.rs-globe-fallback-label {
+  font-family: var(--font-geist-mono), SFMono-Regular, Menlo, monospace;
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: var(--rs-ink);
+}
+
+.dark .rs-globe-fallback-body {
+  fill: #0a0a0d;
+}
+
+.dark .rs-globe-fallback-land {
+  opacity: 0.68;
+  fill: #e8eef8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light, .dark) .rs-globe-fallback-body {
+    fill: #0a0a0d;
+  }
+
+  :root:not(.light, .dark) .rs-globe-fallback-land {
+    opacity: 0.68;
+    fill: #e8eef8;
+  }
+}
+
+/* Narrow stage layout ------------------------------------------------------ */
+
+@container rs-stage (max-width: 759px) {
+  .rs-moves {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .rs-moves-visual {
+    order: -1;
+    height: clamp(9.5rem, 28cqh, 14.5rem);
+  }
+
+  .rs-moves-copy {
+    gap: 0.45rem;
+  }
+
+  .rs .rs-moves-copy .rs-trip {
+    grid-template-columns: 3.5em 9.4em minmax(0, 1fr) 4.2em;
+    min-height: min(1.55rem, 3.35cqh);
+    font-size: clamp(0.6875rem, 2.55cqw, 0.84rem);
+  }
+
+  .rs-globe {
+    min-height: 100%;
+  }
+
+  .rs-globe-callout {
+    font-size: 0.625rem;
+  }
+
+  .rs-globe-callout-km {
+    display: none;
+  }
+}

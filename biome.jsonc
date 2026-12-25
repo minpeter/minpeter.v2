@@ -7,7 +7,11 @@
     "ultracite/biome/vitest"
   ],
   "files": {
-    "includes": ["!public/fonts/*.css", "!public/assets/drive-lab"]
+    "includes": [
+      "!public/fonts/*.css",
+      "!public/assets/drive-lab",
+      "!public/assets/book-2026"
+    ]
   },
   "linter": {
     "rules": {

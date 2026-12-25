@@ -561,7 +561,7 @@ test("events page scrubs events, filters via index drawer, and switches locale c
   await expect(eventsPage.getByTestId("events-readout")).toBeVisible();
   await expect(
     eventsPage.getByTestId("events-scrubber").getByRole("radio")
-  ).toHaveCount(10);
+  ).toHaveCount(9);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth
@@ -579,7 +579,7 @@ test("events page scrubs events, filters via index drawer, and switches locale c
 
   await eventsPage.getByTestId("events-index-toggle").click();
   await expect(eventsPage.getByTestId("events-index-drawer")).toBeVisible();
-  await expect(eventsPage.getByTestId("event-item")).toHaveCount(10);
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(9);
 
   await eventsPage.getByTestId("events-filter-speaker").click();
   await expect(page).toHaveURL("/events?role=speaker");
@@ -591,7 +591,7 @@ test("events page scrubs events, filters via index drawer, and switches locale c
 
   await eventsPage.getByTestId("events-filter-all").click();
   await expect(page).toHaveURL("/events");
-  await expect(eventsPage.getByTestId("event-item")).toHaveCount(10);
+  await expect(eventsPage.getByTestId("event-item")).toHaveCount(9);
 
   await eventsPage.getByTestId("language-selector").click();
   await page.getByRole("menuitem", { name: "English" }).click();
@@ -599,7 +599,7 @@ test("events page scrubs events, filters via index drawer, and switches locale c
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(
     eventsPage.getByTestId("events-scrubber").getByRole("radio")
-  ).toHaveCount(10);
+  ).toHaveCount(9);
 });
 
 test("blog navigation and language menu preserve the current page", async ({

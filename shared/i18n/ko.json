@@ -143,12 +143,6 @@
         "talk": "",
         "description": "아시아 최초 Nous Research Hermes Agent 커뮤니티 밋업."
       },
-      "cmuxAimHackathon": {
-        "title": "CMUX × AIM 해커톤",
-        "location": "서울 서초 부띠크모나코",
-        "talk": "",
-        "description": "IDE 없이 터미널과 코딩 에이전트만으로 빌드하는 원데이 해커톤."
-      },
       "omoconSeoulHashed": {
         "title": "OmOCon Seoul with Hashed",
         "location": "서울 Hashed Lounge 20F",
@@ -677,6 +671,20 @@
       "replace": "라이터 교체 시 바닥 중앙의 분리 홀(Ø 7 mm)을 볼펜이나 손가락으로 밀어 올리세요.",
       "heat": "55℃ 이상 고온(차량 내부, 직사광선)에서 변형될 수 있으며, 부드러운 마른 천으로 닦아 관리해 주세요."
     }
+  },
+  "book2026": {
+    "navigationLabel": "2026 모노그래프 페이지 탐색",
+    "kicker": "2026 모노그래프",
+    "title": "minpeter 2026",
+    "metadataDescription": "서울·샌프란시스코·도쿄·대전을 거친 2026년 20개 스프레드 인터랙티브 3D 하드커버 회고 모노그래프.",
+    "view3d": "3D 북",
+    "viewGallery": "2D 갤러리",
+    "fallbackNotice": "현재 환경에서는 WebGL2 또는 모션 감소 설정으로 인해 2D 스프레드 갤러리로 표시합니다.",
+    "gallerySubtitle": "20개 스프레드 · 59개 스크랩 · 서울, 샌프란시스코, 도쿄, 대전",
+    "openSpread": "크게 보기",
+    "closeViewer": "닫기",
+    "viewerTitle": "minpeter 2026 인터랙티브 3D 하드커버 모노그래프",
+    "loadingBook": "3D 모노그래프 불러오는 중…"
   },
   "notFound": {
     "navigationLabel": "404 페이지 탐색",

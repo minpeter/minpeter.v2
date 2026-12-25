@@ -143,12 +143,6 @@
         "talk": "",
         "description": "アジア初のNous Research Hermes Agentコミュニティミートアップ。"
       },
-      "cmuxAimHackathon": {
-        "title": "CMUX × AIM ハッカソン",
-        "location": "ソウル ブティックモナコ",
-        "talk": "",
-        "description": "IDEを使わずターミナルとエージェントだけで挑むワンデーハッカソン。"
-      },
       "omoconSeoulHashed": {
         "title": "OmOCon Seoul with Hashed",
         "location": "ソウル Hashed Lounge 20F",
@@ -677,6 +671,20 @@
       "replace": "ライター交換時は底面中央の7mmホールからペンや指で押し上げてください。",
       "heat": "55℃以上の高温（車内や直射日光）を避け、乾いた柔らかい布でお手入れしてください。"
     }
+  },
+  "book2026": {
+    "navigationLabel": "2026 モノグラフページのナビゲーション",
+    "kicker": "2026 モノグラフ",
+    "title": "minpeter 2026",
+    "metadataDescription": "ソウル・サンフランシスコ・東京・大田を巡る2026年の20見開きインタラクティブ3Dハードカバー回顧モノグラフ。",
+    "view3d": "3Dブック",
+    "viewGallery": "2Dギャラリー",
+    "fallbackNotice": "WebGL2が利用できない、または視覚効果を減らす設定のため、2D見開きギャラリーを表示しています。",
+    "gallerySubtitle": "20見開き · 59スクラップ · ソウル、サンフランシスコ、東京、大田",
+    "openSpread": "拡大表示",
+    "closeViewer": "閉じる",
+    "viewerTitle": "minpeter 2026 インタラクティブ3Dハードカバーモノグラフ",
+    "loadingBook": "3Dモノグラフを読み込み中…"
   },
   "notFound": {
     "navigationLabel": "404ページのナビゲーション",

@@ -143,12 +143,6 @@
         "talk": "",
         "description": "Asia's first Nous Research Hermes Agent community meetup."
       },
-      "cmuxAimHackathon": {
-        "title": "CMUX × AIM Hackathon Seoul",
-        "location": "Boutique Monaco, Seoul",
-        "talk": "",
-        "description": "One-day no-IDE hackathon built purely with terminals and agents."
-      },
       "omoconSeoulHashed": {
         "title": "OmOCon Seoul with Hashed",
         "location": "Hashed Lounge 20F, Seoul",
@@ -677,6 +671,20 @@
       "replace": "To replace the lighter, push gently upward through the 7 mm release hole at the base using a pen or fingertip.",
       "heat": "Avoid temperatures above 55°C (such as a parked car or direct sunlight) and wipe clean with a soft dry cloth."
     }
+  },
+  "book2026": {
+    "navigationLabel": "2026 monograph navigation",
+    "kicker": "2026 Monograph",
+    "title": "minpeter 2026",
+    "metadataDescription": "Interactive 3D hardcover retrospective monograph of 2026 — 20 spreads across Seoul, San Francisco, Tokyo, and Daejeon.",
+    "view3d": "3D Book",
+    "viewGallery": "2D Gallery",
+    "fallbackNotice": "Showing the 2D spread gallery because WebGL2 is unavailable or reduced motion is preferred.",
+    "gallerySubtitle": "20 spreads · 59 tipped-in scraps · Seoul, San Francisco, Tokyo, Daejeon",
+    "openSpread": "Inspect",
+    "closeViewer": "Close",
+    "viewerTitle": "minpeter 2026 interactive 3D hardcover monograph",
+    "loadingBook": "Loading 3D monograph…"
   },
   "notFound": {
     "navigationLabel": "404 page navigation",

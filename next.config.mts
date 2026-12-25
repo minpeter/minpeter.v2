@@ -100,6 +100,24 @@ const nextConfig: NextConfig = {
       ],
       source: "/assets/events/:path*",
     },
+    {
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+      source: "/assets/book-2026/assets/:path*",
+    },
+    {
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=0, must-revalidate",
+        },
+      ],
+      source: "/assets/book-2026/viewer.html",
+    },
   ],
   images: {
     formats: ["image/avif", "image/webp"],

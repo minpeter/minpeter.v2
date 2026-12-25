@@ -34,7 +34,7 @@ function renderStage(searchParams?: string) {
 }
 
 describe("app/[locale]/events/events-marquee-section.tsx", () => {
-  it("renders the focused event readout, links, and 10-tick scrubber without a vertical list", () => {
+  it("renders the focused event readout, links, and 9-tick scrubber without a vertical list", () => {
     renderStage();
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
@@ -44,7 +44,7 @@ describe("app/[locale]/events/events-marquee-section.tsx", () => {
 
     const scrubber = screen.getByTestId("events-scrubber");
     const ticks = scrubber.querySelectorAll('[role="radio"]');
-    expect(ticks).toHaveLength(10);
+    expect(ticks).toHaveLength(9);
     expect(
       screen
         .getByTestId("events-tick-omarchy-seoul-meetup-001")
@@ -86,7 +86,7 @@ describe("app/[locale]/events/events-marquee-section.tsx", () => {
 
     fireEvent.click(screen.getByTestId("events-index-toggle"));
     expect(screen.getByTestId("events-index-drawer")).toBeDefined();
-    expect(screen.getAllByTestId("event-item")).toHaveLength(10);
+    expect(screen.getAllByTestId("event-item")).toHaveLength(9);
 
     fireEvent.click(screen.getByTestId("events-filter-speaker"));
     expect(screen.getAllByTestId("event-item")).toHaveLength(2);
@@ -115,13 +115,13 @@ describe("app/[locale]/events/events-marquee-section.tsx", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "OmOCon Seoul with Hashed"
     );
-    expect(screen.getByText("07 / 10")).toBeDefined();
+    expect(screen.getByText("06 / 09")).toBeDefined();
 
     fireEvent.click(screen.getByTestId("events-next"));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
       "Ralphthon × ULW Wrapup"
     );
-    expect(screen.getByText("08 / 10")).toBeDefined();
+    expect(screen.getByText("07 / 09")).toBeDefined();
 
     fireEvent.keyDown(window, { key: "ArrowLeft" });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(

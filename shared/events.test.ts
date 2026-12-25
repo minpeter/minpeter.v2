@@ -15,12 +15,12 @@ import ko from "@/shared/i18n/ko.json";
 import { formatDateLong } from "@/shared/utils/date";
 
 describe("shared/events", () => {
-  it("lists all 10 public events in reverse chronological order with unique slugs and valid URLs", () => {
-    expect(EVENTS).toHaveLength(10);
+  it("lists all 9 public events in reverse chronological order with unique slugs and valid URLs", () => {
+    expect(EVENTS).toHaveLength(9);
     expect(EVENT_STATS).toEqual({
       privateCount: 5,
-      publicCount: 10,
-      totalHosted: 15,
+      publicCount: 9,
+      totalHosted: 14,
     });
 
     const slugs = new Set(EVENTS.map((event) => event.slug));
@@ -53,8 +53,8 @@ describe("shared/events", () => {
 
   it("filters and counts events accurately by role", () => {
     expect(countEventsByFilter(EVENTS)).toEqual({
-      all: 10,
-      "co-host": 9,
+      all: 9,
+      "co-host": 8,
       created: 3,
       speaker: 2,
     });
