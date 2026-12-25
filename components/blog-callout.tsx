@@ -20,6 +20,26 @@ const MARKERS: Record<BlogCalloutType, string> = {
   warning: "!",
 };
 
+function getCalloutSurfaceClasses(type: BlogCalloutType): string {
+  if (type === "info" || type === "tip") {
+    return "border-[hsl(204_30%_43%/0.16)] bg-[hsl(204_38%_52%/0.055)] dark:border-[hsl(204_38%_68%/0.18)] dark:bg-[hsl(204_38%_68%/0.07)]";
+  }
+  if (type === "warn" || type === "warning") {
+    return "border-[hsl(39_44%_44%/0.18)] bg-[hsl(42_52%_52%/0.06)] dark:border-[hsl(42_48%_62%/0.18)] dark:bg-[hsl(42_48%_62%/0.07)]";
+  }
+  return "border-foreground/10 bg-foreground/[0.025]";
+}
+
+function getCalloutMarkerClasses(type: BlogCalloutType): string {
+  if (type === "info" || type === "tip") {
+    return "border-[hsl(204_30%_43%/0.28)] text-[hsl(204_34%_34%)] dark:border-[hsl(204_38%_68%/0.28)] dark:text-[hsl(204_44%_72%)]";
+  }
+  if (type === "warn" || type === "warning") {
+    return "border-[hsl(39_44%_44%/0.28)] text-[hsl(39_36%_34%)] dark:border-[hsl(42_48%_62%/0.28)] dark:text-[hsl(42_48%_68%)]";
+  }
+  return "border-foreground/16 text-muted-foreground";
+}
+
 export function BlogCallout({
   children,
   className,
@@ -30,7 +50,8 @@ export function BlogCallout({
   return (
     <div
       className={cn(
-        "blog-callout not-prose border-foreground/10 bg-foreground/[0.025] text-foreground/76 grid grid-cols-[1.125rem_minmax(0,1fr)] items-start gap-2.5 rounded-lg border px-4 py-3.5",
+        "blog-callout not-prose text-foreground/76 grid grid-cols-[1.125rem_minmax(0,1fr)] items-start gap-2.5 rounded-lg border px-4 py-3.5",
+        getCalloutSurfaceClasses(type),
         className
       )}
       data-callout-type={type}
@@ -39,10 +60,12 @@ export function BlogCallout({
     >
       <span
         aria-hidden="true"
-        className="blog-callout-marker border-foreground/16 text-muted-foreground mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] leading-none font-medium"
-      >
-        {MARKERS[type]}
-      </span>
+        className={cn(
+          "blog-callout-marker mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] leading-none font-medium before:content-[attr(data-marker)]",
+          getCalloutMarkerClasses(type)
+        )}
+        data-marker={MARKERS[type]}
+      />
       <div className="blog-callout-content min-w-0">
         {title ? (
           <p className="blog-callout-title text-foreground/82 m-0 text-[13px] leading-[1.55] font-medium tracking-[-0.012em]">
