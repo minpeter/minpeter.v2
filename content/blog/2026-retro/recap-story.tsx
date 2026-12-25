@@ -23,6 +23,8 @@ const SWIPE_PX = 44;
 const LAST_INDEX = CHAPTERS.length - 1;
 
 interface StoryState {
+  /** Set once a visitor under prefers-reduced-motion explicitly taps Play. */
+  readonly hasEnabledMotion: boolean;
   readonly index: number;
   readonly isIndexOpen: boolean;
   readonly isPaused: boolean;
@@ -35,6 +37,7 @@ type StoryAction =
   | {
       readonly type:
         | "closeIndex"
+        | "enableMotion"
         | "next"
         | "prev"
         | "restart"
@@ -43,6 +46,7 @@ type StoryAction =
     };
 
 const INITIAL_STATE: StoryState = {
+  hasEnabledMotion: false,
   index: 0,
   isIndexOpen: false,
   isPaused: false,
@@ -64,7 +68,18 @@ function storyReducer(state: StoryState, action: StoryAction): StoryState {
         ? { ...state, run: state.run + 1 }
         : { ...state, index: state.index - 1 };
     case "restart":
-      return { ...INITIAL_STATE, run: state.run + 1 };
+      return {
+        ...INITIAL_STATE,
+        hasEnabledMotion: state.hasEnabledMotion,
+        run: state.run + 1,
+      };
+    case "enableMotion":
+      return {
+        ...state,
+        hasEnabledMotion: true,
+        isPaused: false,
+        run: state.run + 1,
+      };
     case "togglePause":
       return { ...state, isPaused: !state.isPaused };
     case "toggleIndex":
@@ -87,7 +102,8 @@ function ownsSpaceKey(target: EventTarget | null): boolean {
 
 function handleStoryKey(
   event: KeyboardEvent,
-  dispatch: React.Dispatch<StoryAction>
+  dispatch: React.Dispatch<StoryAction>,
+  isMotionBlocked: boolean
 ): void {
   if (event.altKey || event.ctrlKey || event.metaKey) {
     return;
@@ -105,7 +121,7 @@ function handleStoryKey(
       if (!ownsSpaceKey(event.target)) {
         event.preventDefault();
         if (!event.repeat) {
-          dispatch({ type: "togglePause" });
+          dispatch({ type: isMotionBlocked ? "enableMotion" : "togglePause" });
         }
       }
       break;
@@ -121,6 +137,23 @@ function handleStoryKey(
   }
 }
 
+function usePrefersReducedMotion(): boolean {
+  const [prefersReduced, setPrefersReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") {
+      return;
+    }
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPrefersReduced(media.matches);
+    sync();
+    media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+
+  return prefersReduced;
+}
+
 /** True while the story is mostly on screen and the tab is in front. */
 function useIsWatched(ref: React.RefObject<HTMLElement | null>): boolean {
   const [isInView, setIsInView] = useState(false);
@@ -133,7 +166,7 @@ function useIsWatched(ref: React.RefObject<HTMLElement | null>): boolean {
     }
     const observer = new IntersectionObserver(
       ([entry]) => setIsInView(entry?.isIntersecting ?? false),
-      { threshold: 0.6 }
+      { threshold: 0.35 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -436,22 +469,27 @@ function Player({
   onTheaterChange,
   state,
 }: PlayerProps) {
-  const { index, isIndexOpen, isPaused, run } = state;
+  const { hasEnabledMotion, index, isIndexOpen, isPaused, run } = state;
   const rootRef = useRef<HTMLElement>(null);
   const [isHolding, setIsHolding] = useState(false);
   const isWatched = useIsWatched(rootRef);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const chapter = CHAPTERS[index] ?? CHAPTERS[0];
   const isLast = index === LAST_INDEX;
-  const isPlaying = isWatched && !(isPaused || isHolding || isIndexOpen);
+  const isMotionBlocked = prefersReducedMotion && !hasEnabledMotion;
+  const isEffectivelyPaused = isPaused || isMotionBlocked;
+  const allowMotion = !prefersReducedMotion || hasEnabledMotion;
+  const isPlaying =
+    isWatched && !(isEffectivelyPaused || isHolding || isIndexOpen);
 
   useEffect(() => {
     const target = isTheater ? window : rootRef.current;
     const onKeyDown = (event: Event) =>
-      handleStoryKey(event as KeyboardEvent, dispatch);
+      handleStoryKey(event as KeyboardEvent, dispatch, isMotionBlocked);
     target?.addEventListener("keydown", onKeyDown);
     return () => target?.removeEventListener("keydown", onKeyDown);
-  }, [dispatch, isTheater]);
+  }, [dispatch, isMotionBlocked, isTheater]);
 
   const runCommand = useCommands(dispatch);
   const advance = useCallback(() => dispatch({ type: "next" }), [dispatch]);
@@ -469,6 +507,7 @@ function Player({
       aria-label="2026년 스토리"
       aria-roledescription="carousel"
       className="rs not-prose"
+      data-motion={hasEnabledMotion ? "force" : undefined}
       data-playing={isPlaying}
       data-testid="recap-story"
       data-theater={isTheater ? "" : undefined}
@@ -496,7 +535,11 @@ function Player({
               inert={!isCurrent || isIndexOpen}
               key={`${item.id}-${run}`}
             >
-              <ChapterPlate id={item.id} isCurrent={isCurrent} />
+              <ChapterPlate
+                allowMotion={allowMotion}
+                id={item.id}
+                isCurrent={isCurrent}
+              />
               {item.id === "closing" ? (
                 <ClosingActions
                   onCommand={runCommand}
@@ -534,13 +577,13 @@ function Player({
                 <ChevronLeft aria-hidden="true" strokeWidth={1.75} />
               </button>
               <button
-                aria-label={isPaused ? "재생" : "일시정지"}
+                aria-label={isEffectivelyPaused ? "재생" : "일시정지"}
                 className="rs-control rs-control-play"
-                data-command="togglePause"
+                data-command={isMotionBlocked ? "enableMotion" : "togglePause"}
                 onClick={runCommand}
                 type="button"
               >
-                {isPaused ? (
+                {isEffectivelyPaused ? (
                   <Play aria-hidden="true" strokeWidth={1.75} />
                 ) : (
                   <Pause aria-hidden="true" strokeWidth={1.75} />

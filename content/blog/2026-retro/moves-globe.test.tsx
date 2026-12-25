@@ -422,4 +422,18 @@ describe("MovesGlobe component fallbacks", () => {
 
     getContextSpy.mockRestore();
   });
+
+  it("bypasses reduced-motion lock when allowMotion is explicitly enabled", () => {
+    stubMatchMedia(true);
+    const getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockReturnValue(null);
+
+    render(<MovesGlobe allowMotion={true} isActive={true} />);
+
+    const fallback = screen.getByTestId("moves-globe-fallback");
+    expect(fallback.dataset.fallbackReason).toBe("no-webgl");
+
+    getContextSpy.mockRestore();
+  });
 });

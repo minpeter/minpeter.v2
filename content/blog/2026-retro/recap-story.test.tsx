@@ -121,4 +121,31 @@ describe("RecapStory", () => {
     expect(currentChapter()).toBe("closing");
     expect(deckNext.disabled).toBe(true);
   });
+
+  it("starts paused under prefers-reduced-motion and enables playback when Play is clicked", () => {
+    cleanup();
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        addEventListener: vi.fn(),
+        addListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+        matches: query.includes("prefers-reduced-motion"),
+        media: query,
+        onchange: null,
+        removeEventListener: vi.fn(),
+        removeListener: vi.fn(),
+      }))
+    );
+
+    render(<RecapStory />);
+    const story = screen.getByTestId("recap-story");
+    expect(story.dataset.playing).toBe("false");
+    expect(story.dataset.motion).toBeUndefined();
+
+    const playBtn = screen.getByRole("button", { name: "재생" });
+    fireEvent.click(playBtn);
+    expect(story.dataset.motion).toBe("force");
+    expect(story.dataset.playing).toBe("true");
+  });
 });

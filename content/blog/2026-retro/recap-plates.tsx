@@ -90,10 +90,11 @@ function UpstreamPlate() {
 }
 
 interface PlateProps {
+  readonly allowMotion?: boolean;
   readonly isCurrent?: boolean;
 }
 
-function MovesPlate({ isCurrent = false }: PlateProps) {
+function MovesPlate({ allowMotion = false, isCurrent = false }: PlateProps) {
   const [activeLegId, setActiveLegId] = useState<string | null>(null);
 
   return (
@@ -147,16 +148,29 @@ function MovesPlate({ isCurrent = false }: PlateProps) {
         </ol>
       </div>
       <div className="rs-moves-visual">
-        <MovesGlobe isActive={isCurrent} onActiveLegChange={setActiveLegId} />
+        <MovesGlobe
+          allowMotion={allowMotion}
+          isActive={isCurrent}
+          onActiveLegChange={setActiveLegId}
+        />
       </div>
     </div>
   );
 }
 
 const STAGE_POSTER_GAP_PCT = 1.6;
-const STAGE_POSTER_MOBILE_GAP_PCT = 2.5;
+const STAGE_POSTER_MOBILE_GAP_PCT = 2.4;
 
-const STAGE_POSTER_ITEMS = STAGE_POSTERS.map((poster) => ({
+const STAGE_POSTER_RANK_DESC = [...STAGE_POSTERS]
+  .map((poster, index) => ({ attendees: poster.attendees, index }))
+  .sort((a, b) => b.attendees - a.attendees);
+
+const STAGE_POSTER_MOBILE_ORDER = new Map<number, number>(
+  STAGE_POSTER_RANK_DESC.map((entry, rank) => [entry.index, rank + 1])
+);
+
+const STAGE_POSTER_ITEMS = STAGE_POSTERS.map((poster, index) => ({
+  mobileOrder: STAGE_POSTER_MOBILE_ORDER.get(index) ?? index + 1,
   poster,
   weight: Math.sqrt(poster.attendees),
 }));
@@ -170,12 +184,15 @@ function computeStagePosterMetrics() {
   // height on wide/short viewports so the tallest poster never clips `.rs-head`.
   const rowSpan = totalWeight / (maxWeight * netRatio);
 
-  // Pick the two-row split that maximizes poster scale on narrow viewports.
-  let bestSplit = Math.ceil(weights.length / 2);
+  // On narrow viewports, sort descending into two width-balanced rows
+  // (252 + 162 on row 1; 129 + 113 + 17 + 14 on row 2) so area stays strictly
+  // proportional to attendance while eliminating empty right-hand holes.
+  const sortedWeights = [...weights].sort((a, b) => b - a);
+  let bestSplit = 2;
   let bestUnitPct = 0;
-  for (let split = 1; split < weights.length; split += 1) {
-    const first = weights.slice(0, split);
-    const second = weights.slice(split);
+  for (let split = 1; split < sortedWeights.length; split += 1) {
+    const first = sortedWeights.slice(0, split);
+    const second = sortedWeights.slice(split);
     const firstSum = first.reduce((sum, weight) => sum + weight, 0);
     const secondSum = second.reduce((sum, weight) => sum + weight, 0);
     const firstUnit =
@@ -191,8 +208,8 @@ function computeStagePosterMetrics() {
 
   // Subpixel floor margin keeps row 1 from wrapping onto a third line.
   const mobileUnitPct = bestUnitPct * 0.998;
-  const firstMax = Math.max(...weights.slice(0, bestSplit));
-  const secondMax = Math.max(...weights.slice(bestSplit));
+  const firstMax = Math.max(...sortedWeights.slice(0, bestSplit));
+  const secondMax = Math.max(...sortedWeights.slice(bestSplit));
   const mobileSpan = 100 / ((firstMax + secondMax) * mobileUnitPct);
 
   return {
@@ -231,13 +248,14 @@ function StagesPlate() {
             } as React.CSSProperties
           }
         >
-          {STAGE_POSTER_ITEMS.map(({ poster, weight }, index) => (
+          {STAGE_POSTER_ITEMS.map(({ mobileOrder, poster, weight }, index) => (
             <li
               className="rs-poster rs-rise"
               key={poster.slug}
               style={
                 {
                   "--rs-i": 2 + index * 0.8,
+                  "--rs-mobile-order": mobileOrder,
                   "--rs-size": weight.toFixed(4),
                 } as React.CSSProperties
               }
@@ -507,9 +525,15 @@ function RelayPlate() {
       </div>
       <Photo
         alt="12월 25일 밤의 Leaseline 콘솔. 24시간 요청 78,212건, 토큰 14B, 캐시 유지율 80.4%."
-        className="rs-relay-screen"
+        className="rs-relay-screen rs-relay-screen-wide"
         sizes="(max-width: 760px) 780px, 1440px"
         src={`${PHOTO_ROOT}/leaseline-live.webp`}
+      />
+      <Photo
+        alt="12월 25일 밤의 Leaseline 콘솔. 24시간 요청 78,212건, 캐시 유지율 80.4%, Gateway Pulse 24시간 그래프 및 72시간 가용성 바."
+        className="rs-relay-screen rs-relay-screen-narrow"
+        sizes="(max-width: 760px) 100vw, 480px"
+        src={`${PHOTO_ROOT}/leaseline-live-mobile.webp`}
       />
     </div>
   );
@@ -744,12 +768,14 @@ const PLATES: Record<ChapterId, (props: PlateProps) => React.ReactNode> = {
 };
 
 export function ChapterPlate({
+  allowMotion = false,
   id,
   isCurrent = false,
 }: {
+  readonly allowMotion?: boolean;
   readonly id: ChapterId;
   readonly isCurrent?: boolean;
 }) {
   const Plate = PLATES[id];
-  return <Plate isCurrent={isCurrent} />;
+  return <Plate allowMotion={allowMotion} isCurrent={isCurrent} />;
 }

@@ -70,6 +70,7 @@ export interface FlightSample {
 }
 
 export interface MovesGlobeProps {
+  readonly allowMotion?: boolean;
   readonly isActive: boolean;
   readonly onActiveLegChange?: (legId: string | null) => void;
   readonly onActivePlaceChange?: (place: string | null) => void;
@@ -3157,10 +3158,16 @@ function MovesGlobeFallback({
         })}
         {markers.map((marker) => {
           let labelDy = 13;
+          let labelX = marker.x + 8;
+          let anchor: "end" | "middle" | "start" = "start";
           if (marker.id === "seoul") {
-            labelDy = -7;
+            labelDy = -11;
+            labelX = marker.x + 2;
+            anchor = "middle";
           } else if (marker.id === "sf") {
             labelDy = 15;
+            labelX = marker.x - 8;
+            anchor = "end";
           }
           return (
             <g key={marker.id}>
@@ -3178,8 +3185,8 @@ function MovesGlobeFallback({
               />
               <text
                 className="rs-globe-fallback-label"
-                textAnchor={marker.id === "tokyo" ? "start" : "end"}
-                x={marker.id === "tokyo" ? marker.x + 8 : marker.x - 8}
+                textAnchor={anchor}
+                x={labelX}
                 y={marker.y + labelDy}
               >
                 {marker.label}
@@ -3197,6 +3204,7 @@ function MovesGlobeFallback({
 /* -------------------------------------------------------------------------- */
 
 export function MovesGlobe({
+  allowMotion = false,
   isActive,
   onActiveLegChange,
   onActivePlaceChange,
@@ -3219,7 +3227,7 @@ export function MovesGlobe({
 
   useEffect(() => {
     const [initialLeg] = FLIGHT_LEGS;
-    if (detectReducedMotion()) {
+    if (!allowMotion && detectReducedMotion()) {
       setFallbackReason("reduced-motion");
       onLegChangeRef.current?.(initialLeg.id);
       onPlaceChangeRef.current?.(initialLeg.place);
@@ -3230,6 +3238,18 @@ export function MovesGlobe({
       setFallbackReason("no-webgl");
       onLegChangeRef.current?.(initialLeg.id);
       onPlaceChangeRef.current?.(initialLeg.place);
+      return;
+    }
+
+    setFallbackReason(null);
+  }, [allowMotion]);
+
+  useEffect(() => {
+    if (fallbackReason !== null) {
+      return;
+    }
+    const [initialLeg] = FLIGHT_LEGS;
+    if ((!allowMotion && detectReducedMotion()) || !detectWebGLSupport()) {
       return;
     }
 
@@ -3303,7 +3323,7 @@ export function MovesGlobe({
       handle.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [allowMotion, fallbackReason]);
 
   useEffect(() => {
     if (fallbackReason !== null) {
