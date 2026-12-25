@@ -132,13 +132,13 @@ const GLOBAL_CALLOUT_ANCHORS: Partial<Record<GlobePlaceId, CalloutAnchor>> = {
 };
 
 const KOREA_CALLOUT_ANCHORS: Partial<Record<GlobePlaceId, CalloutAnchor>> = {
-  chungbuk: { alignRight: false, dx: 12, dy: -2 },
-  daejeon: { alignRight: true, dx: -12, dy: 4 },
+  chungbuk: { alignRight: false, dx: 12, dy: 0 },
+  daejeon: { alignRight: true, dx: -12, dy: 5 },
   gapyeong: { alignRight: false, dx: 12, dy: -12 },
   haenam: { alignRight: true, dx: -11, dy: 2 },
   jeju: { alignRight: false, dx: 10, dy: 2 },
-  seoul: { alignRight: true, dx: -11, dy: -4 },
-  yongin: { alignRight: false, dx: 11, dy: 8 },
+  seoul: { alignRight: true, dx: -11, dy: -7 },
+  yongin: { alignRight: true, dx: -11, dy: 10 },
 };
 
 export const GLOBE_PLACES: Record<GlobePlaceId, GlobePlace> = {
@@ -259,12 +259,12 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.42,
-    durationSec: 2.0,
+    durationSec: 0.92,
     from: "seoul",
     id: "seoul-jeju-1",
     km: 454,
     lateralOffset: 0.0074,
-    leadInRatio: 0.26,
+    leadInRatio: 0.45,
     peakAltitude: 0.028,
     place: "제주",
     returnAltitude: 0.018,
@@ -274,7 +274,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.415,
-    durationSec: 1.5,
+    durationSec: 0.5,
     from: "seoul",
     id: "seoul-jeju-2",
     km: 454,
@@ -289,7 +289,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.37,
-    durationSec: 1.3,
+    durationSec: 0.44,
     from: "seoul",
     id: "seoul-yongin",
     km: 32,
@@ -304,7 +304,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.375,
-    durationSec: 1.3,
+    durationSec: 0.44,
     from: "seoul",
     id: "seoul-gapyeong",
     km: 55,
@@ -319,7 +319,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.415,
-    durationSec: 1.5,
+    durationSec: 0.5,
     from: "seoul",
     id: "seoul-haenam",
     km: 366,
@@ -334,7 +334,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.385,
-    durationSec: 1.2,
+    durationSec: 0.4,
     from: "seoul",
     id: "seoul-daejeon",
     km: 140,
@@ -349,7 +349,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.385,
-    durationSec: 1.6,
+    durationSec: 0.54,
     from: "daejeon",
     id: "daejeon-seoul",
     km: 140,
@@ -364,7 +364,7 @@ export const FLIGHT_LEGS: readonly FlightLeg[] = [
   },
   {
     cameraAlt: 0.375,
-    durationSec: 1.5,
+    durationSec: 0.5,
     from: "daejeon",
     id: "daejeon-chungbuk",
     km: 86,
@@ -1852,7 +1852,7 @@ function computeAfterglowOpacity(
   if (elapsedSinceEnd < 0) {
     elapsedSinceEnd += CYCLE_DURATION_SEC;
   }
-  const decaySec = entry.leg.scope === "korea" ? 7.8 : 2.8;
+  const decaySec = entry.leg.scope === "korea" ? 3.6 : 2.8;
   if (elapsedSinceEnd <= 0 || elapsedSinceEnd >= decaySec) {
     return 0;
   }
@@ -2032,19 +2032,23 @@ function syncCurrentArcEntry(
   groundShadowOpacity: number,
   glowFactor: number
 ): void {
+  const isKorea = entry.leg.scope === "korea";
+  const pulseOut = isKorea ? 22.0 : 13.5;
+  const pulseRet = isKorea ? 23.0 : 14.0;
+
   const outOpacity = computeOutboundDim(sample) * scopeVisibility;
   const showOut = sample.outboundProgress > 0.002 && outOpacity > 0.01;
   entry.outboundMesh.visible = showOut;
   entry.outboundMaterial.uniforms.uProgress.value = sample.outboundProgress;
   entry.outboundMaterial.uniforms.uOpacity.value = outOpacity;
-  entry.outboundMaterial.uniforms.uPulseSpeed.value = 13.5;
+  entry.outboundMaterial.uniforms.uPulseSpeed.value = pulseOut;
   entry.outboundMaterial.uniforms.uTipGlow.value =
     sample.phase === "outbound" ? 1.35 : 0.3;
 
   entry.outboundGlowMesh.visible = showOut;
   entry.outboundGlowMaterial.uniforms.uProgress.value = sample.outboundProgress;
   entry.outboundGlowMaterial.uniforms.uOpacity.value = outOpacity * glowFactor;
-  entry.outboundGlowMaterial.uniforms.uPulseSpeed.value = 13.5;
+  entry.outboundGlowMaterial.uniforms.uPulseSpeed.value = pulseOut;
   entry.outboundGlowMaterial.uniforms.uTipGlow.value =
     sample.phase === "outbound" ? 1.4 : 0.25;
 
@@ -2065,7 +2069,7 @@ function syncCurrentArcEntry(
   entry.returnMesh.visible = showRet;
   entry.returnMaterial.uniforms.uProgress.value = sample.returnProgress;
   entry.returnMaterial.uniforms.uOpacity.value = retOpacity;
-  entry.returnMaterial.uniforms.uPulseSpeed.value = 14.0;
+  entry.returnMaterial.uniforms.uPulseSpeed.value = pulseRet;
   entry.returnMaterial.uniforms.uTipGlow.value =
     sample.phase === "return" ? 1.35 : 0.25;
 
@@ -2074,7 +2078,7 @@ function syncCurrentArcEntry(
     entry.returnGlowMaterial.uniforms.uProgress.value = sample.returnProgress;
     entry.returnGlowMaterial.uniforms.uOpacity.value =
       retOpacity * glowFactor * 0.72;
-    entry.returnGlowMaterial.uniforms.uPulseSpeed.value = 14.0;
+    entry.returnGlowMaterial.uniforms.uPulseSpeed.value = pulseRet;
     entry.returnGlowMaterial.uniforms.uTipGlow.value =
       sample.phase === "return" ? 1.4 : 0.2;
   }
@@ -2811,7 +2815,9 @@ function createGlobeScene(
       smoothFocusLon = sample.focusLon;
       smoothLogAlt = targetLogAlt;
     } else {
-      const damp = 1 - Math.exp(-8.2 * deltaSec);
+      const dampRate =
+        sample.leg.scope === "korea" && sample.phase !== "lead-in" ? 13.5 : 8.2;
+      const damp = 1 - Math.exp(-dampRate * deltaSec);
       smoothCamLat = lerp(smoothCamLat, sample.cameraLat, damp);
       smoothCamLon = lerp(smoothCamLon, sample.cameraLon, damp);
       smoothFocusLat = lerp(smoothFocusLat, sample.focusLat, damp);

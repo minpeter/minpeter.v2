@@ -44,7 +44,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     date: "2026-03-27",
-    holdMs: 18_500,
+    holdMs: 11_500,
     id: "moves",
     title: "백팩 하나 메고 샌프란시스코에 갔다",
     tone: "page",

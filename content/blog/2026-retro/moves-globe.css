@@ -31,8 +31,8 @@
   min-height: min(2.15em, 4.35cqh);
   font-size: clamp(0.75rem, 1.08cqw, 1rem);
   transition:
-    color 260ms ease,
-    border-color 260ms ease;
+    color 120ms ease,
+    border-color 120ms ease;
 }
 
 .rs .rs-moves-copy .rs-trip[data-active="true"] {
@@ -155,7 +155,7 @@
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-999px, -999px, 0);
-  transition: color 240ms ease;
+  transition: color 120ms ease;
   will-change: transform, opacity;
 }
 

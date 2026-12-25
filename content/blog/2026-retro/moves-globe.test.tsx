@@ -251,8 +251,8 @@ describe("MovesGlobe spherical geometry, round-trips & continuous East Asia zoom
     expect(outMid.distanceTo(retMid)).toBeGreaterThan(0.08);
   });
 
-  it("choreographs energetic round-trips on the globe and smooth East Asia zoom-in with live camera tracking", () => {
-    expect(CYCLE_DURATION_SEC).toBeCloseTo(17.1, 4);
+  it("choreographs energetic round-trips on the globe and snappy 3x East Asia zoom-in with live camera tracking", () => {
+    expect(CYCLE_DURATION_SEC).toBeCloseTo(9.44, 4);
     expect(FLIGHT_LEGS).toHaveLength(10);
     expect(FLIGHT_LEGS[0]?.id).toBe("seoul-sf");
     expect(FLIGHT_LEGS[0]?.roundTrip).toBe(true);
@@ -287,54 +287,54 @@ describe("MovesGlobe spherical geometry, round-trips & continuous East Asia zoom
     expect(tokyoRet.phase).toBe("return");
     expect(tokyoRet.zoomFactor).toBe(0);
 
-    // Smooth dive zoom into East Asia during Jeju #1 lead-in (5.2 .. 5.72s)
-    const zoomingIn = sampleFlightCycle(5.42);
+    // Smooth dive zoom into East Asia during Jeju #1 lead-in (5.2 .. 5.614s)
+    const zoomingIn = sampleFlightCycle(5.4);
     expect(zoomingIn.leg.id).toBe("seoul-jeju-1");
     expect(zoomingIn.phase).toBe("lead-in");
     expect(zoomingIn.zoomFactor).toBeGreaterThan(0.02);
     expect(zoomingIn.zoomFactor).toBeLessThan(0.98);
 
-    // Zoomed into East Asia / Korea for Jeju #1 and Jeju #2 separately
-    const jeju1Out = sampleFlightCycle(6.05);
+    // Zoomed into East Asia / Korea at ~3x cadence for Jeju #1 and Jeju #2 separately
+    const jeju1Out = sampleFlightCycle(5.72);
     expect(jeju1Out.leg.id).toBe("seoul-jeju-1");
     expect(jeju1Out.phase).toBe("outbound");
     expect(jeju1Out.zoomFactor).toBe(1);
 
-    const jeju2Ret = sampleFlightCycle(8.25);
+    const jeju2Ret = sampleFlightCycle(6.48);
     expect(jeju2Ret.leg.id).toBe("seoul-jeju-2");
     expect(jeju2Ret.phase).toBe("return");
     expect(jeju2Ret.zoomFactor).toBe(1);
 
-    // Yongin round-trip (8.7 .. 10.0s)
-    const yonginOut = sampleFlightCycle(9.1);
+    // Yongin round-trip (6.62 .. 7.06s)
+    const yonginOut = sampleFlightCycle(6.74);
     expect(yonginOut.leg.id).toBe("seoul-yongin");
     expect(yonginOut.phase).toBe("outbound");
     expect(yonginOut.zoomFactor).toBe(1);
 
-    // Camera actively tracks between Gapyeong (10.0 .. 11.3s) and Haenam (11.3 .. 12.8s)
-    const gapyeongMid = sampleFlightCycle(10.5);
-    const haenamMid = sampleFlightCycle(11.9);
+    // Camera actively tracks between Gapyeong (7.06 .. 7.50s) and Haenam (7.50 .. 8.00s)
+    const gapyeongMid = sampleFlightCycle(7.24);
+    const haenamMid = sampleFlightCycle(7.72);
     expect(gapyeongMid.leg.id).toBe("seoul-gapyeong");
     expect(haenamMid.leg.id).toBe("seoul-haenam");
     expect(gapyeongMid.focusLat).toBeGreaterThan(haenamMid.focusLat + 0.3);
 
-    // Daejeon one-way move (12.8 .. 14.0s, no return phase)
-    const daejeonSettle = sampleFlightCycle(13.85);
+    // Daejeon one-way move (8.00 .. 8.40s, no return phase)
+    const daejeonSettle = sampleFlightCycle(8.34);
     expect(daejeonSettle.leg.id).toBe("seoul-daejeon");
     expect(daejeonSettle.phase).toBe("settle");
     expect(daejeonSettle.returnProgress).toBe(0);
     expect(daejeonSettle.zoomFactor).toBe(1);
 
-    // Daejeon -> Seoul round-trip (14.0 .. 15.6s)
-    const seoulTripsRet = sampleFlightCycle(15.1);
+    // Daejeon -> Seoul round-trip (8.40 .. 8.94s)
+    const seoulTripsRet = sampleFlightCycle(8.78);
     expect(seoulTripsRet.leg.id).toBe("daejeon-seoul");
     expect(seoulTripsRet.leg.from).toBe("daejeon");
     expect(seoulTripsRet.leg.to).toBe("seoul");
     expect(seoulTripsRet.phase).toBe("return");
     expect(seoulTripsRet.zoomFactor).toBe(1);
 
-    // Chungbuk round-trip originating from Daejeon (15.6 .. 17.1s)
-    const chungbukRet = sampleFlightCycle(16.65);
+    // Chungbuk round-trip originating from Daejeon (8.94 .. 9.44s)
+    const chungbukRet = sampleFlightCycle(9.3);
     expect(chungbukRet.leg.id).toBe("daejeon-chungbuk");
     expect(chungbukRet.leg.from).toBe("daejeon");
     expect(chungbukRet.leg.to).toBe("chungbuk");
