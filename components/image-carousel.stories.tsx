@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { ImageCarousel } from "./image-carousel";
 
@@ -28,4 +29,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const secondSlide = canvas.getByRole("tab", { name: "Go to slide 2" });
+    await userEvent.click(secondSlide);
+    await waitFor(() => {
+      expect(secondSlide).toHaveAttribute("aria-selected", "true");
+    });
+  },
+};

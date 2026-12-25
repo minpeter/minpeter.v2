@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { CSSProperties } from "react";
+import { expect, userEvent, within } from "storybook/test";
 
 import {
   CodeBlock,
@@ -12,6 +13,9 @@ import {
 import { Heading } from "./heading";
 import { ImageZoom } from "./image-zoom";
 import { Tab, Tabs } from "./tabs";
+
+const PNPM_ADD_PATTERN = /add @ui-sdk\/react @ui-sdk\/core/iu;
+const CLIENT_ISLANDS_PATTERN = /Client islands wrap interactive controls/iu;
 
 const SHIKI_COMMAND = {
   "--shiki-dark": "#B392F0",
@@ -117,6 +121,13 @@ export const PackageManagerTabs: Story = {
       </CodeBlockTab>
     </CodeBlockTabs>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const pnpmTab = canvas.getByRole("tab", { name: "pnpm" });
+    await userEvent.click(pnpmTab);
+    await expect(pnpmTab).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByText(PNPM_ADD_PATTERN)).toBeVisible();
+  },
 };
 
 export const TitledCodeBlock: Story = {
@@ -149,6 +160,13 @@ export const TitledCodeBlock: Story = {
 };
 
 export const ContentTabs: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const clientTab = canvas.getByRole("tab", { name: "Client" });
+    await userEvent.click(clientTab);
+    await expect(clientTab).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByText(CLIENT_ISLANDS_PATTERN)).toBeVisible();
+  },
   render: () => (
     <Tabs items={["Server", "Client"]}>
       <Tab>
