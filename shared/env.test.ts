@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const ENVIRONMENT_KEYS = [
+  "NEXT_PUBLIC_GA_MEASUREMENT_ID",
   "NEXT_PUBLIC_VERCEL_ENV",
   "NODE_ENV",
   "PORT",
@@ -78,17 +79,74 @@ describe("environment configuration", () => {
 
   it("treats empty optional values as undefined", async () => {
     const { env, getBaseUrl } = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "",
       NEXT_PUBLIC_VERCEL_ENV: "",
       PUBLIC_BASE_URL: "",
       VERCEL_ENV: "",
       VERCEL_URL: "",
     });
 
+    expect(env.NEXT_PUBLIC_GA_MEASUREMENT_ID).toBeUndefined();
     expect(env.NEXT_PUBLIC_VERCEL_ENV).toBeUndefined();
     expect(env.PUBLIC_BASE_URL).toBeUndefined();
     expect(env.VERCEL_ENV).toBeUndefined();
     expect(env.VERCEL_URL).toBeUndefined();
     expect(getBaseUrl()).toBe("http://localhost:3000");
+  });
+
+  it("accepts a valid GA4 measurement ID", async () => {
+    const { env } = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-PM2026ABCD",
+    });
+
+    expect(env.NEXT_PUBLIC_GA_MEASUREMENT_ID).toBe("G-PM2026ABCD");
+  });
+
+  it.each(["UA-123456-1", "g-lowercase", "G-123-456", "G-"])(
+    "rejects invalid GA4 measurement ID %s",
+    async (invalidId) => {
+      await expect(
+        loadEnvironment({ NEXT_PUBLIC_GA_MEASUREMENT_ID: invalidId })
+      ).rejects.toThrow();
+    }
+  );
+
+  it("returns the GA4 measurement ID only for Vercel production builds", async () => {
+    const { getGaMeasurementId } = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-PM2026ABCD",
+      NODE_ENV: "production",
+      VERCEL_ENV: "production",
+    });
+
+    expect(getGaMeasurementId()).toBe("G-PM2026ABCD");
+  });
+
+  it("omits the GA4 measurement ID on preview, local, and non-production builds", async () => {
+    const preview = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-PM2026ABCD",
+      NODE_ENV: "production",
+      VERCEL_ENV: "preview",
+    });
+    expect(preview.getGaMeasurementId()).toBeUndefined();
+
+    const localProd = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-PM2026ABCD",
+      NODE_ENV: "production",
+    });
+    expect(localProd.getGaMeasurementId()).toBeUndefined();
+
+    const dev = await loadEnvironment({
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-PM2026ABCD",
+      NODE_ENV: "development",
+      VERCEL_ENV: "production",
+    });
+    expect(dev.getGaMeasurementId()).toBeUndefined();
+
+    const unset = await loadEnvironment({
+      NODE_ENV: "production",
+      VERCEL_ENV: "production",
+    });
+    expect(unset.getGaMeasurementId()).toBeUndefined();
   });
 
   it("rejects invalid values when validation is enabled", async () => {
