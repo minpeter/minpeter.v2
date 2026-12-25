@@ -38,6 +38,12 @@
     line-height: 1.6;
   }
 
+  @supports (text-wrap: pretty) {
+    .blog-post-page [data-blog-body] :is(p, li) {
+      text-wrap: pretty;
+    }
+  }
+
   .blog-post-page > header > div:last-child > p {
     margin-top: 0.75rem;
     font-family: var(--font-geist), Arial, sans-serif;
