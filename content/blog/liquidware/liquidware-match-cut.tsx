@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import type { CSSProperties } from "react";
 import {
   startTransition,
@@ -68,7 +69,26 @@ const PAGES = QUOTES.map((quote, index) => {
   );
 });
 
-const SUMMARY = `2024–2026년 사이 "Liquidware"라는 단어가 등장한 기록 ${QUOTES.length}건의 매치컷 몽타주 (클릭해 일시정지, 좌우 드래그로 탐색)`;
+const MATCH_CUT_COPY = {
+  en: {
+    srOnly: `An infinite-loop match-cut montage of ${QUOTES.length} primary-source captures from ${QUOTES[0].authorLabel} to ${QUOTES[LAST].authorLabel}, locked to the centered keyword.`,
+    summary: `Match-cut montage of ${QUOTES.length} posts mentioning "Liquidware" from 2024–2026 (click to pause, drag horizontally to scrub)`,
+  },
+  ja: {
+    srOnly: `${QUOTES[0].authorLabel}から${QUOTES[LAST].authorLabel}まで${QUOTES.length}件の一次記録を中央のキーワード基準でつないだ無限ループのマッチカットです。`,
+    summary: `2024–2026年に「Liquidware」が登場した記録${QUOTES.length}件のマッチカットモンタージュ（クリックで一時停止、左右ドラッグでシーク）`,
+  },
+  ko: {
+    srOnly: `${QUOTES[0].authorLabel}부터 ${QUOTES[LAST].authorLabel}까지 ${QUOTES.length}건의 원문 기록을 가운데 키워드 기준으로 이어 붙인 무한 루프 매치컷입니다.`,
+    summary: `2024–2026년 사이 "Liquidware"라는 단어가 등장한 기록 ${QUOTES.length}건의 매치컷 몽타주 (클릭해 일시정지, 좌우 드래그로 탐색)`,
+  },
+} as const;
+
+type MatchCutLocale = keyof typeof MATCH_CUT_COPY;
+
+function resolveCopy(locale: string) {
+  return MATCH_CUT_COPY[locale as MatchCutLocale] ?? MATCH_CUT_COPY.ko;
+}
 
 /* -------------------------------------------------------------------------- */
 /* Montage                                                                    */
@@ -86,6 +106,8 @@ const readStill = () => window.matchMedia(REDUCED_MOTION).matches;
 const serverStill = (): boolean => false;
 
 export function LiquidwareMatchCut() {
+  const locale = useLocale();
+  const copy = resolveCopy(locale);
   const stageId = useId();
   const figureRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -142,13 +164,13 @@ export function LiquidwareMatchCut() {
 
   return (
     <figure
-      aria-label={SUMMARY}
+      aria-label={copy.summary}
       className={cn("not-prose", styles.figure)}
       data-state="waiting"
       ref={figureRef}
     >
       <div
-        aria-label={SUMMARY}
+        aria-label={copy.summary}
         className={styles.stage}
         id={stageId}
         ref={stageRef}
@@ -159,11 +181,7 @@ export function LiquidwareMatchCut() {
         <style ref={rulesRef}>{openingRules(stageId)}</style>
         <div aria-hidden="true">{isLoaded ? PAGES : PAGES.slice(0, 1)}</div>
       </div>
-      <span className="sr-only">
-        {QUOTES[0].authorLabel}부터 {QUOTES[LAST].authorLabel}까지{" "}
-        {QUOTES.length}건의 원문 기록을 가운데 키워드 기준으로 이어 붙인 무한
-        루프 매치컷입니다.
-      </span>
+      <span className="sr-only">{copy.srOnly}</span>
     </figure>
   );
 }
