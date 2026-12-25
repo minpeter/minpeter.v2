@@ -1,0 +1,172 @@
+---
+title: "Liquidware: Software in an Era Where Nobody Can Tell the Original"
+description: "A 48-hour flare-up sparked by a subscription calendar demo, and the paradox of an era when ideas flow like liquid"
+published: 2026-12-26
+tags: ["ai", "software", "liquidware", "distribution"]
+lang:
+  - en
+---
+
+import { LiquidwareMatchCut } from "./liquidware-match-cut";
+
+What does it feel like to post a single app demo, watch millions of people view it, and see thousands clone it the same day?
+
+What if one of them ships a live web version to the public within twelve hours? And what if someone else steps forward claiming they have been selling the same concept long before you, only for an even earlier design concept to resurface from the timeline? Who, at that point, is the real original?
+
+In late December 2026, a small 48-hour storm on X laid that exact question bare.
+
+## A 48-Hour Subscription Calendar Storm
+
+It started with one short UI demo. On December 22 (UTC), Warsaw-based design engineer Maksym Kunytsia ([`@marten_maxxx`](https://x.com/marten_maxxx)) posted a subscription calendar interaction clip captioned [`subscription calendar interaction 📆`](https://x.com/marten_maxxx/status/2135395547121176906). It was a prototype designed in Figma and animated with Codex plus HTML, CSS, and JavaScript to mimic flipping through a paper desk calendar ([stack reply](https://x.com/marten_maxxx/status/2135695339965358489), [Figma + Codex](https://x.com/marten_maxxx/status/2135800500100772120)).
+
+The post blew up almost immediately. Within three days it crossed 2.8 million views and gathered more than 9,200 bookmarks. Just one hour and forty-six minutes after it went live, Viktor Seraleev ([`@seraleev`](https://x.com/seraleev/status/2135422259775012899)) left a quote tweet that read like a prophecy:
+
+> Love this concept. Hope Maksym builds it into a real app and ships it to the App Store before someone else does. That is how fast the world moves now.
+
+That prophecy came true in less than 48 hours. What actually unfolded, though, was far stranger than an ordinary plagiarism dispute.
+
+## A Tsunami of Malice-Free Clones
+
+About twelve hours after the original post, Roy ([`@BETBIGROY`](https://x.com/BETBIGROY/status/2135583212772429996)) replied with a live mobile web version deployed on Cloudflare Pages ([`subcal-d93.pages.dev`](https://subcal-d93.pages.dev/)) that anyone could try without signing in, complete with page flipping and local storage. At that point, the mood was still light. [`@marten_maxxx`](https://x.com/marten_maxxx) laughed it off, replying ["so fast, thanks for the credit"](https://x.com/marten_maxxx/status/2135698404902658413). Two days later, on December 25, when someone called it the "definition of slop" because it froze on the first page flip, he [fixed the gesture bug and shipped an update](https://x.com/BETBIGROY/status/2136366761402392689) the same day.
+
+The genuinely unfamiliar scene unfolded in the quote-tweet timeline. Users across English, Japanese, Chinese, and Arabic feeds began dropping [`@marten_maxxx`](https://x.com/marten_maxxx)'s post link straight into AI agents like Muse, Codex, Claude, Grok, and Spacefast, spinning up their own working subscription calendars in minutes.
+
+- [`@BlueSnyaiper`](https://x.com/BlueSnyaiper/status/2135691862912672032) in Japan (730K views, 4,100+ likes): *"It looked so cute and nice that I tossed it into Muse, and it spun up a Space (Muse web app) in an instant. I actually feel guilty."*
+- [`@hauntedbrowser`](https://x.com/hauntedbrowser/status/2135762633420837019) in the US (40K views): *"I stole this. Idea and credit go to [`@marten_maxxx`](https://x.com/marten_maxxx). My agent hosted an app for me in minutes."*
+- [`@simplege2023`](https://x.com/simplege2023/status/2135948981431898454) in China went as far as sharing a ready-made prompt you could paste into Muse to clone it in one shot.
+- [`@aalghu`](https://x.com/aalghu/status/2136074499418112207) in the Arabic-speaking community: *"Yesterday I saw a subscription tracker design and the very first thing I did was send it to AI to generate a working version. Only later did I realize the creator had opened a waitlist to sell it as a paid service. Complex apps are different, but apps whose entire value is 'one idea plus a pretty UI' are now the easiest to replicate. Instead of ten subscriptions, one AI subscription is enough."*
+
+Watching from the sidelines, a Japanese developer ([`@nmdev_v`](https://x.com/nmdev_v/status/2136058882028171604)) summed up the mood in a single line:
+
+> The quote tweets are a lawless hellscape, I can barely look. Nobody even seems to have bad intentions... Guess I really should wait until after a proper release before posting anything.
+
+In the past, a copycat spent time and money imitating someone else's product to sell it on the market. The thousands of clones pouring down the timeline here did not even carry malice. People saw an interaction video they liked and simply told an agent, "Make me one of those."
+
+## A Double Mirror 73 Minutes Apart: Who Is the Victim, Who Is the Original?
+
+[`@marten_maxxx`](https://x.com/marten_maxxx) stayed generous at first. As late as the evening of December 23, he wrote ["Love seeing people build their own versions of my concept! We're turning the original into a real app"](https://x.com/marten_maxxx/status/2135809796477477100) and pointed people to the [Rema](https://getrema.app/) iPhone app waitlist.
+
+The fracture hit the very next afternoon, December 24 (UTC), erupting from both above and below within a span of just three hours.
+
+### The Upper Front: The SubsDay Creator vs. Maksym
+
+Ukraine-based indie developer Dmytro Chuta ([`@dmitriychuta`](https://x.com/dmitriychuta)) was already selling a subscription calendar app for Mac and iOS called [SubsDay (formerly Subscription Day)](https://apps.apple.com/us/app/subsday-subscription-calendar/id6743316600). Once the demo went viral, he went thread by thread across English, Japanese, Chinese, and Arabic clone posts replying ["I already built the original app"](https://x.com/dmitriychuta/status/2136131061826678921) with his App Store link.
+
+At 14:59 UTC on December 24, [`@marten_maxxx`](https://x.com/marten_maxxx) drew a line, telling him to ["promote it on your own posts, not under mine"](https://x.com/marten_maxxx/status/2136114433239789997), and an argument broke out. [`@dmitriychuta`](https://x.com/dmitriychuta) shot back that ["the current concept is too close to my app and violates App Store Review Guideline 4.1"](https://x.com/dmitriychuta/status/2136129370754543740), while [`@marten_maxxx`](https://x.com/marten_maxxx) countered that ["I didn't even know your app existed, and you don't own the subscription tracker concept"](https://x.com/marten_maxxx/status/2136134126726177059). At 16:31 UTC, [`@dmitriychuta`](https://x.com/dmitriychuta) replied ([tweet](https://x.com/dmitriychuta/status/2136137739146043696)):
+
+> Nobody owns an idea or a concept, but over the past three years, my lawyers have had more than 100 apps removed for copying my app's design and layout. Showing the remaining spend for the month at the top, placing subscription logos inside date cells, and listing them underneath is the exact same structure as your concept.
+
+### The Lower Front: Maksym vs. an App Store Clone
+
+By sheer coincidence, the exact same fight was playing out right below [`@marten_maxxx`](https://x.com/marten_maxxx) at the very same time. An account named [`@uixsantos`](https://x.com/uixsantos) shipped a free App Store app replicating [`@marten_maxxx`](https://x.com/marten_maxxx)'s typography, colors, and UI elements verbatim and announced it directly under the original post.
+
+At 15:14 UTC, [`@marten_maxxx`](https://x.com/marten_maxxx) snapped, saying it was ["shameless to copy my design down to typography, colors, and UI elements and then promote the clone under my original post"](https://x.com/marten_maxxx/status/2136118357321830689). At 17:12 UTC he pushed back with ["sharing my design publicly doesn't mean you can copy it, and making the app free doesn't change that"](https://x.com/marten_maxxx/status/2136147996337463472), and at 17:28 UTC he directly demanded a takedown: ["now that you know, take the app down"](https://x.com/marten_maxxx/status/2136152071812296866).
+
+Then at 17:44 UTC, **exactly 73 minutes after** [`@dmitriychuta`](https://x.com/dmitriychuta)'s reply, [`@marten_maxxx`](https://x.com/marten_maxxx) wrote this to [`@uixsantos`](https://x.com/uixsantos) ([tweet](https://x.com/marten_maxxx/status/2136156146129949177)):
+
+> I'm not claiming I own the subscription tracker idea. I'm talking about my specific visual design, which you just admitted using. Make your own design and stop promoting your app with my work.
+
+Community backlash immediately followed ([`@heyDotun`](https://x.com/heyDotun/status/2136144352569369047), [`@scorched_water`](https://x.com/scorched_water/status/2136151167495249957)), and [`@uixsantos`](https://x.com/uixsantos) deleted the tweets before deactivating the account altogether.
+
+The aftershocks did not stop there. Just two hours later, at 19:46 UTC, when [`@ciphertoone`](https://x.com/ciphertoone/status/2136186810975793442) quoted the original post with a personal clone built in **54 seconds** on ChatGPT Spaces, [`@marten_maxxx`](https://x.com/marten_maxxx) turned sharply against personal AI clones too, calling it ["fucking embarrassing"](https://x.com/marten_maxxx/status/2136190838913003963) to copy someone else's work in 54 seconds and flex about it. The next day, December 25, when told not to go public if he did not want to be copied, he pushed back: ["there's a difference between being inspired by someone's work and copying it pixel for pixel. if your advice to designers is to never share their work, you've completely missed the point"](https://x.com/marten_maxxx/status/2136256308093329478). Even the line between "harmless personal clones" and outright infringement collapsed within a day.
+
+### The Deeper You Dig, the Less Floor "Original" Has
+
+Go just one layer further back and the picture flips one more time.
+
+Across several replies, [`@dmitriychuta`](https://x.com/dmitriychuta) claimed he built the app "three years ago," yet according to Apple App Store's official `releaseDate` metadata, the first release of SubsDay (`id6743316600`) was **March 22, 2025**. On his own X timeline as well, the beta call went out on [March 7, 2025](https://x.com/dmitriychuta/status/1898034490645397960), the launch announcement on [March 27](https://x.com/dmitriychuta/status/1905164221727621197), and the Product Hunt launch on [April 1](https://x.com/dmitriychuta/status/1906968680162054653).
+
+Six months earlier, in **mid-September 2024**, [daniella](https://x.com/hellodaniella/status/1836014255138615529) (then `@dana_daniellaa`, now [`@hellodaniella`](https://x.com/hellodaniella)) had already posted a static concept putting subscription logos inside a 7-column dark grid of date cells (930K views), and three days later [`@KumailNanji`](https://x.com/KumailNanji/status/1837108447642538368) quoted it with a monthly total header and animation (660K views). Soon after, [`@ln_dev7`](https://x.com/ln_dev7/status/1840727292948914553) implemented that concept in Tailwind and Framer Motion as `Subscriptions Calendar` (2024-09-30), racking up over 410K views and 5,600 likes. [`@dmitriychuta`](https://x.com/dmitriychuta) himself had even commented under [`@ln_dev7`](https://x.com/ln_dev7)'s [May 2025 follow-up demo](https://x.com/ln_dev7/status/1919425963227513037), pitching ["Here's the real product, not a design concept"](https://x.com/dmitriychuta/status/1919686325940453718).
+
+| Layer | Date (UTC) | People & Events | Primary Record |
+| --- | --- | --- | --- |
+| **Layer 0** | 2024-09-17 ~ 09-30 | [`@hellodaniella`](https://x.com/hellodaniella) (then `@dana_daniellaa`) static concept → [`@KumailNanji`](https://x.com/KumailNanji) animated quote → [`@ln_dev7`](https://x.com/ln_dev7) web demo | [Static concept](https://x.com/hellodaniella/status/1836014255138615529) (930K views) · [Animation](https://x.com/KumailNanji/status/1837108447642538368) (660K views) · [`Subscriptions Calendar`](https://x.com/ln_dev7/status/1840727292948914553) (419K views) |
+| **Layer 1** | 2025-03-22 | [`@dmitriychuta`](https://x.com/dmitriychuta) launches macOS menu-bar app `Subscription Day` (now SubsDay) | [App Store](https://apps.apple.com/us/app/subsday-subscription-calendar/id6743316600) · [Launch tweet](https://x.com/dmitriychuta/status/1905164221727621197) |
+| **Layer 2** | 2026-12-22 15:22 | [`@marten_maxxx`](https://x.com/marten_maxxx) posts subscription calendar interaction demo built with Figma + Codex | [Original post](https://x.com/marten_maxxx/status/2135395547121176906) (2.81M+ views as of Dec 25 UTC, 9,200+ bookmarks) |
+| **Layer 3** | 2026-12-23 ~ 24 | [`@BETBIGROY`](https://x.com/BETBIGROY) ships a web clone in 12 hours; global wave of malice-free AI agent clones | [`@BETBIGROY`](https://x.com/BETBIGROY/status/2135583212772429996) · [`@BlueSnyaiper`](https://x.com/BlueSnyaiper/status/2135691862912672032) · [`@hauntedbrowser`](https://x.com/hauntedbrowser/status/2135762633420837019) |
+| **Layer 4** | 2026-12-24 ~ 25 | [`@dmitriychuta`](https://x.com/dmitriychuta) ↔ [`@marten_maxxx`](https://x.com/marten_maxxx) ↔ [`@uixsantos`](https://x.com/uixsantos) double-mirror dispute 73 minutes apart, followed by the [`@ciphertoone`](https://x.com/ciphertoone) 54-second personal clone clash | [Dmytro 16:31](https://x.com/dmitriychuta/status/2136137739146043696) · [Maksym 17:44](https://x.com/marten_maxxx/status/2136156146129949177) · [54-second clone reply](https://x.com/marten_maxxx/status/2136256308093329478) |
+
+Pointing at any one person here as the villain or the victim misses the point. As I noted in the follow-up to my [short post on X](https://x.com/minpeter/status/2136164341858922655), this is not about blaming builders working hard in their own corners. Looking downward, [`@marten_maxxx`](https://x.com/marten_maxxx) clearly looks like an aggrieved victim; looking upward, he was confronted with the exact same sentence structure. [`@dmitriychuta`](https://x.com/dmitriychuta) genuinely ran his app for over a year and nine months, yet claiming exclusive ownership over "monthly total on top + logos in date cells + list below" runs straight into a stack of prior concepts right behind it.
+
+This is not a problem personal morality can solve. **The physical and temporal friction that used to separate an original from its copy has simply vanished.**
+
+## Software Has Gone Beyond Just Being Soft: Liquidware
+
+Hardware was called hardware because it was physically rigid. Software was called software because it was flexible enough to modify and rewrite on top of that hardware.
+
+What we are witnessing now goes well past "editable softness." Someone posts a short interaction clip, and without passing through a source repository, a package manager, or an App Store review, its concept and feel flow straight into thousands of personal workspaces and turn into working tools. Distribution has shifted away from downloading packaged artifacts toward **an impression on screen solidifying into a working tool on demand through an agent**.
+
+Software in this state has gone beyond simply being soft. Calling it **Liquidware** feels far more accurate.
+
+Looking back, I was hardly the first person to reach for that word. Once you filter out the VDI vendor (Liquidware) and [JFrog's 2018 book *Liquid Software*](https://liquidsoftware.com/) (which used the phrase for continuous DevOps updates), developers around the world have been pulling out the same term across X since 2024 in different contexts. Starting in autumn 2026, major declarations arrived back to back. On October 31, Stripe CEO Patrick Collison ([`@patrickc`](https://x.com/patrickc/status/2116636967517798672)) asked whether personal apps wired to an agent-backed improvement box amounted to *"liquid software?"*—a post that drew over 500K views. On December 17, Paradigm CTO Georgios Konstantopoulos ([`@gakonst`](https://x.com/gakonst/status/2133596759859327200)) linked directly to it in ***"THE DAWN OF LIQUID SOFTWARE."*** And on December 21—just one day before the subscription calendar demo went live—Shopify CEO Tobi Lütke ([`@tobi`](https://x.com/tobi/status/2135028385739080110)) unveiled [`shell.app`](https://shell.app) as "the first fully malleable software for businesses."
+
+<LiquidwareMatchCut />
+
+Here are the key posts from that archive that specifically describe the fluidity of software, in chronological order.
+
+| Date | Author | Context & Core Quote |
+| --- | --- | --- |
+| 2024-03-26 | [`@fortysevenfx`](https://x.com/fortysevenfx/status/1772492722269512153) | Referring to serverless, on-demand Elixir nodes spinning up and down with load: *"Liquidware?"* |
+| 2024-08-21 | [`@Altimor`](https://x.com/Altimor/status/1826312445130145915) | Quoting Meter Command (generative UI): *"Software is about to become so malleable it feels like we need a new word for it — liquidware?"* |
+| 2025-07-28 | [`@katoshi_mfacet`](https://x.com/katoshi_mfacet/status/1949969239575507102) | Shared the essay *The Omnidirectional Engineer in the Liquidware Era* |
+| 2026-03-03 | [`@CLVPTY`](https://x.com/CLVPTY/status/2028850459272675681) | *"The #liquidware is real. Build your own GUI to access and create data. But you won't benefit if you can't access #structured data."* |
+| 2026-04-23 | [`@mjaureguizar`](https://x.com/mjaureguizar/status/2047308772154950036) | Replying to [`@javilop`](https://x.com/javilop) ("software will become a commodity like electricity"): just as TCP/IP minimized information packets, on-demand execution becomes the default, and just as chess moved from Deep Blue to AlphaZero, developers lose the luxury of inspecting code. |
+| 2026-08-15 / 20 | [`@acercamientos`](https://x.com/acercamientos/status/2088560264098583020) | Replied *"Liquidware"* to [`@badlogicgames`](https://x.com/badlogicgames) hacking together an extension in 10 minutes, and five days later wrote *"We live in the Liquidware era"* ([reply](https://x.com/acercamientos/status/2090343630762389828)) |
+| 2026-10-08 | [`@aaronbyrne00`](https://x.com/aaronbyrne00/status/2108304080997368126) | Watching Claude conjure an instant calculator widget: *"We should probably call it liquidware instead of software now"* |
+| 2026-11-04 | [`@tainanfidelis`](https://x.com/tainanfidelis/status/2117948113910657483) | *"It has gotten so meta that it's hard to tell where software ends and liquidware begins"* |
+| 2026-11-10 | [`@kiter_js`](https://x.com/kiter_js/status/2120092554800644449) | Pointing to liquid as the phase after hardware and software: *"attach features when you need them, drop them when you don't, reshaping it in minutes"* |
+| 2026-12-17 | [`@amdaddeo`](https://x.com/amdaddeo/status/2133601787299197397) · [`@Ben8t`](https://x.com/Ben8t/status/2133632935253160080) | *"phase shift from software to liquidware"* quoting [`@gakonst`](https://x.com/gakonst) (`@amdaddeo`), and *"Liquidware ?"* on a Fluid Interfaces thread (`@Ben8t`) |
+| 2026-12-21 | [`@steve_dv`](https://x.com/steve_dv/status/2135091822238027918) | Quoting [`@thekitze`](https://x.com/thekitze) ("malleable software"), splitting software into **Liquidware** (mass-personalized consumables), **Sandware** (disposable sandcastles), and **Glassware** (durable craft) |
+
+One more detail stood out. Searching across X and web indexes, it was hard to find any public Korean writing using "리퀴드웨어" in this sense yet. And the lineage running from [Robin Sloan's "home-cooked app" (2020)](https://www.robinsloan.com/notes/home-cooked-app/) and [Ink & Switch's *Malleable Software* (2025)](https://www.inkandswitch.com/essay/malleable-software/) through [`@patrickc`](https://x.com/patrickc), [`@kiter_js`](https://x.com/kiter_js), and [`@gakonst`](https://x.com/gakonst) focused primarily on **user agency and technical fluidity: the cost of rewriting code collapsing toward zero**.
+
+What the subscription calendar episode revealed instead is what happens when that technical fluidity collides with human society outside the IDE. In just 48 hours, it played out a live case study of **economic and social fluidity, where distribution, ownership, originality, and business models melt all at once**.
+
+## The Triple Dilemma of Ideas and the Paradox of the Slop Web
+
+Most people react to this scene the same way: *"Guess you can't safely post app demos anymore."* [`@nmdev_v`](https://x.com/nmdev_v) literally wrote that he would wait until a full release before sharing.
+
+Let's be honest, though. Would waiting until you ship on the App Store actually keep you safe? [`@dmitriychuta`](https://x.com/dmitriychuta) had already launched and was selling his app, and the cloning still did not stop. Even after a full release, the moment your screens and flows are visible, someone can recreate them the same day.
+
+Delaying the launch announcement will not fix this. The real shift is that **the business value of software built solely on one neat idea and a slick interaction is coming undone at the foundation**.
+
+It helps to split "value" into two halves:
+
+- **Intrinsic value of the idea**: its power to make someone's life a little easier. That has not disappeared. If anything, now that anyone can spin up a personal version in minutes, a whole new world has opened up for users.
+- **Business value**: the power to implement, package, and capture exclusive payment for that idea. As implementation friction approaches zero, this value evaporates fast. For creators and indie developers, it opens up a nightmare.
+
+At that point, a creator is trapped inside **three interlocking dilemmas**:
+
+1. **Impossibility of monetization**: even a sharp idea can no longer easily turn into revenue on its own.
+2. **The paradox of sharing**: the instant you share it with the world, the idea becomes a public good and whatever thin exclusive value remained disappears. (The world may be better off for it, at your expense.)
+3. **The paradox of silence**: if you keep it to yourself instead, the moment someone else shares a similar idea first, you lose even your claim to originality.
+
+When those three conditions lock together, the future is not hard to picture.
+
+**The sharper and more original an idea is, the less likely it is to be shared.** If posting it only guarantees a web clone in twelve hours, an App Store copy in a day, and an authorship fight in the replies, the reason to put it on a public timeline evaporates.
+
+What gets left behind on the open web is ordinary, disposable output nobody minds seeing copied: **slop**. Meanwhile, genuinely valuable information, experiments, ideas, and tools retreat from the open web into **closed networks backed by capital, dense information, and high execution power**.
+
+## Its Form Grew Freer, Yet
+
+That is the most bitter paradox of the liquidware era.
+
+Software's form is freer than at any point in history. A sketch in your head becomes a working tool in minutes, shedding what you do not need and flowing cleanly to fit your hand.
+
+> Its form became freer than ever, yet it could not put true freedom inside.
+
+Of course, not all software will dissolve overnight. The rigorous specifications and invariants [`@gakonst`](https://x.com/gakonst) pointed to, the structured data [`@CLVPTY`](https://x.com/CLVPTY) emphasized, and the layers a single prompt cannot clone (payment and bank integrations, ongoing operational accountability, and earned trust) are likely to grow even heavier.
+
+Still, the grammar of "carefully crafting one small, good idea, sharing it with the world, and building a business out of it" has already changed beyond return. The 48-hour subscription calendar storm on X was the clearest first glimpse of what the landscape looks like the moment software melts into liquid.
+
+## Related Links
+
+- [minpeter's original X post and Liquidware precursors thread](https://x.com/minpeter/status/2136164341858922655)
+- [`@marten_maxxx`: subscription calendar interaction 📆](https://x.com/marten_maxxx/status/2135395547121176906) · [Rema waitlist](https://getrema.app/)
+- [`@BETBIGROY`: mobile web clone shipped in 12 hours](https://x.com/BETBIGROY/status/2135583212772429996) · [`@marten_maxxx` reply](https://x.com/marten_maxxx/status/2135698404902658413)
+- [`@dmitriychuta`: SubsDay (App Store)](https://apps.apple.com/us/app/subsday-subscription-calendar/id6743316600) · [100+ removed apps tweet](https://x.com/dmitriychuta/status/2136137739146043696)
+- [`@marten_maxxx`: takedown request to `@uixsantos`](https://x.com/marten_maxxx/status/2136152071812296866) · [visual design ownership tweet](https://x.com/marten_maxxx/status/2136156146129949177) · [reply on `@ciphertoone`'s 54-second clone](https://x.com/marten_maxxx/status/2136256308093329478)
+- [September 2024 subscription calendar lineage: `@hellodaniella` static concept](https://x.com/hellodaniella/status/1836014255138615529) · [`@KumailNanji` animation](https://x.com/KumailNanji/status/1837108447642538368) · [`@ln_dev7` web demo](https://x.com/ln_dev7/status/1840727292948914553)
+- [`@patrickc`: Stripe CEO Patrick Collison — liquid software? (2026-10-31)](https://x.com/patrickc/status/2116636967517798672)
+- [`@gakonst`: THE DAWN OF LIQUID SOFTWARE (2026-12-17)](https://x.com/gakonst/status/2133596759859327200)
+- [`@tobi`: Shopify `shell.app` / malleable software (2026-12-21)](https://x.com/tobi/status/2135028385739080110)

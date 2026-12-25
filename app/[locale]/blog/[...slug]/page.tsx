@@ -127,6 +127,12 @@ export async function PostBody({
 
   const { body: MDX, toc } = await post.data.load();
   const blogMdxComponents = createBlogMdxComponents({
+    socialLinkLabels: {
+      github: t("mdx.onGitHub"),
+      linkedin: t("mdx.onLinkedIn"),
+      threads: t("mdx.onThreads"),
+      x: t("mdx.onX"),
+    },
     tableLabel: t("mdx.table"),
   });
   const resolvedLocale = resolveLocale(locale);
@@ -173,16 +179,7 @@ export async function PostBody({
 
       <PostToc toc={toc} />
       <div className="prose mx-auto w-full max-w-2xl flex-1">
-        <div
-          className="[&_a]:[overflow-wrap:anywhere] [&_code]:[overflow-wrap:anywhere] [&_kbd]:[overflow-wrap:anywhere] [&_samp]:[overflow-wrap:anywhere]"
-          data-blog-body=""
-          data-testid="blog-post-content"
-          lang={locale}
-          style={{
-            overflowWrap: "break-word",
-            wordBreak: "keep-all",
-          }}
-        >
+        <div data-blog-body="" data-testid="blog-post-content" lang={locale}>
           <MDX className="mdx" components={blogMdxComponents} />
         </div>
       </div>

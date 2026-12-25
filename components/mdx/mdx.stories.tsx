@@ -11,6 +11,7 @@ import {
 } from "./code-block";
 import { Heading } from "./heading";
 import { ImageZoom } from "./image-zoom";
+import { Mention, SocialLink, XLink } from "./social-link";
 import { Tab, Tabs } from "./tabs";
 
 const SHIKI_COMMAND = {
@@ -187,5 +188,91 @@ export const ZoomableImage: Story = {
       src="/assets/products/skateboard-stand/scenes/scene-wall.webp"
       width={600}
     />
+  ),
+};
+
+export const SocialLinks: Story = {
+  render: () => (
+    <div className="space-y-4">
+      <p>
+        사람 태그와 플랫폼 링크 예시: <Mention x="gakonst" />,{" "}
+        <Mention github="minpeter" />, <Mention linkedin="minpeter" />,{" "}
+        <Mention threads="minpeter" />. 실명 표기도 가능하다:{" "}
+        <Mention linkedin="minpeter">Woonggi Min</Mention>,{" "}
+        <SocialLink href="https://github.com/vllm-project/vllm/pull/16890">
+          vLLM PR #16890
+        </SocialLink>
+        .
+      </p>
+      <p>
+        바르샤바의 디자인 엔지니어 Maksym Kunytsia(
+        <XLink handle="marten_maxxx" />
+        )가{" "}
+        <XLink href="https://x.com/marten_maxxx/status/2135395547121176906">
+          <code>subscription calendar interaction 📆</code>
+        </XLink>
+        를 올렸고, 12시간 뒤{" "}
+        <XLink href="https://x.com/marten_maxxx/status/2136118357321830689">
+          &quot;내 디자인을 타이포그래피, 색상, UI 요소까지 그대로 베껴 놓고 내
+          원본 글 아래에서 복제품을 홍보하다니 염치가 없다&quot;
+        </XLink>
+        고 적었다.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>플랫폼</th>
+            <th>사람 태그</th>
+            <th>링크 예시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>X</td>
+            <td>
+              <Mention x="gakonst" />
+            </td>
+            <td>
+              <XLink href="https://x.com/dmitriychuta/status/1905164221727621197">
+                출시 트윗
+              </XLink>
+            </td>
+          </tr>
+          <tr>
+            <td>GitHub</td>
+            <td>
+              <Mention github="aarnphm" />
+            </td>
+            <td>
+              <SocialLink href="https://github.com/minpeter/minpeter.v2">
+                minpeter/minpeter.v2
+              </SocialLink>
+            </td>
+          </tr>
+          <tr>
+            <td>LinkedIn</td>
+            <td>
+              <Mention linkedin="minpeter" />
+            </td>
+            <td>
+              <SocialLink href="https://www.linkedin.com/in/minpeter/">
+                Woonggi Min
+              </SocialLink>
+            </td>
+          </tr>
+          <tr>
+            <td>Threads</td>
+            <td>
+              <Mention threads="minpeter" />
+            </td>
+            <td>
+              <SocialLink href="https://www.threads.com/@minpeter">
+                Threads 프로필
+              </SocialLink>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   ),
 };

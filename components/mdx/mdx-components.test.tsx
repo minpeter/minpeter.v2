@@ -22,6 +22,7 @@ import {
 } from "./code-block";
 import { Heading } from "./heading";
 import { ImageZoom } from "./image-zoom";
+import { BlogTable, BlogTableCell, BlogTableHeaderCell } from "./table";
 import { Tab, Tabs } from "./tabs";
 
 const clipboardMock = vi.hoisted(() => ({
@@ -214,5 +215,66 @@ describe("MDX ImageZoom", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog", { hidden: true })).toBeNull();
     });
+  });
+});
+
+describe("MDX BlogTable", () => {
+  it("keeps compact metadata cells and date/time tokens unbreakable while marking prose cells", () => {
+    render(
+      <BlogTable label="Timeline">
+        <thead>
+          <tr>
+            <BlogTableHeaderCell>시점</BlogTableHeaderCell>
+            <BlogTableHeaderCell>
+              스케이트보드 전용 바닥 거치대 (피터메이드 PM-SKB-01)
+            </BlogTableHeaderCell>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <BlogTableCell>
+              <strong>Layer 0</strong>
+            </BlogTableCell>
+            <BlogTableCell>2026-08-15 / 20</BlogTableCell>
+          </tr>
+          <tr>
+            <BlogTableCell>2026-12-24 14:59 ~ 17:44</BlogTableCell>
+            <BlogTableCell>
+              수요에 따라 뜨고 사라지는 서버리스·온디맨드 노드를 가리켜
+              리퀴드웨어라 불렀다.
+            </BlogTableCell>
+          </tr>
+        </tbody>
+      </BlogTable>
+    );
+
+    const region = screen.getByRole("region", { name: "Timeline" });
+    expect(region.getAttribute("tabindex")).toBe("0");
+
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers[0].hasAttribute("data-table-nowrap")).toBe(true);
+    expect(headers[1].hasAttribute("data-table-nowrap")).toBe(false);
+
+    const cells = screen.getAllByRole("cell");
+    expect(cells[0].hasAttribute("data-table-nowrap")).toBe(true);
+    expect(cells[0].textContent).toBe("Layer 0");
+
+    expect(cells[1].hasAttribute("data-table-nowrap")).toBe(false);
+    expect(cells[1].textContent).toBe("2026-08-15 / 20");
+    expect(
+      [...cells[1].querySelectorAll(".blog-table-token")].map(
+        (el) => el.textContent
+      )
+    ).toEqual(["2026-08-15 / 20"]);
+
+    expect(cells[2].textContent).toBe("2026-12-24 14:59 ~ 17:44");
+    expect(
+      [...cells[2].querySelectorAll(".blog-table-token")].map(
+        (el) => el.textContent
+      )
+    ).toEqual(["2026-12-24", "14:59 ~ 17:44"]);
+
+    expect(cells[3].hasAttribute("data-table-nowrap")).toBe(false);
+    expect(cells[3].hasAttribute("data-table-prose")).toBe(true);
   });
 });

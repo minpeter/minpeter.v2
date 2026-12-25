@@ -13,16 +13,31 @@ import {
 } from "@/components/mdx/code-block";
 import { Heading } from "@/components/mdx/heading";
 import { ImageZoom } from "@/components/mdx/image-zoom";
+import type { SocialSrLabels } from "@/components/mdx/social-link";
+import {
+  Mention,
+  parseSocialUrl,
+  SocialLink,
+  XLink,
+} from "@/components/mdx/social-link";
+import {
+  BlogTable,
+  BlogTableCell,
+  BlogTableHeaderCell,
+} from "@/components/mdx/table";
 import { Tab, Tabs } from "@/components/mdx/tabs";
+import { extractNodeText } from "@/components/mdx/text-metrics";
 import { MediaGrid } from "@/components/media-grid";
 
 interface BlogMdxComponentOptions {
+  socialLinkLabels?: SocialSrLabels;
   tableLabel?: string;
 }
 
 export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
   let firstImageEager = true;
   const tableLabel = options.tableLabel ?? "Table";
+  const { socialLinkLabels } = options;
 
   return {
     a: (anchorProps: ComponentProps<"a">) => {
@@ -31,7 +46,7 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
       if (isInternalLink) {
         return (
           <Link
-            className="text-primary hover:bg-secondary rounded-md px-2 py-1"
+            className="text-primary hover:bg-secondary rounded-md px-2 py-1 [[data-blog-table]_&]:px-[0.1875rem]"
             href={href as Route}
             {...(rest as Record<string, unknown>)}
           >
@@ -46,7 +61,7 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
       if (isSameTabScheme) {
         return (
           <a
-            className="text-primary hover:bg-secondary rounded-md px-2 py-1"
+            className="text-primary hover:bg-secondary rounded-md px-2 py-1 [[data-blog-table]_&]:px-[0.1875rem]"
             href={href}
             {...rest}
           >
@@ -54,9 +69,16 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
           </a>
         );
       }
+      if (parseSocialUrl(href) && extractNodeText(children).trim().length > 0) {
+        return (
+          <SocialLink href={href} srLabels={socialLinkLabels} {...rest}>
+            {children}
+          </SocialLink>
+        );
+      }
       return (
         <a
-          className="text-primary hover:bg-secondary rounded-md px-2 py-1"
+          className="text-primary hover:bg-secondary rounded-md px-2 py-1 [[data-blog-table]_&]:px-[0.1875rem]"
           href={href}
           rel="noopener noreferrer"
           target="_blank"
@@ -89,23 +111,21 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
       );
     },
     MediaGrid,
+    Mention,
     pre: ({ children, ...props }: ComponentProps<typeof CodeBlock>) => (
       <CodeBlock {...props}>
         <Pre>{children}</Pre>
       </CodeBlock>
     ),
     RelatedLink: BlogRelatedLink,
+    SocialLink,
     Tab,
     Tabs,
     table: (tableProps: ComponentProps<"table">) => (
-      <section
-        aria-label={tableLabel}
-        className="prose-no-margin relative my-6 overflow-auto"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus under WCAG 2.1.1.
-        tabIndex={0}
-      >
-        <table {...tableProps} />
-      </section>
+      <BlogTable label={tableLabel} {...tableProps} />
     ),
+    td: BlogTableCell,
+    th: BlogTableHeaderCell,
+    XLink,
   };
 }
