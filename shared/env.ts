@@ -3,6 +3,10 @@ import { z } from "zod";
 
 export const env = createEnv({
   client: {
+    NEXT_PUBLIC_GA_MEASUREMENT_ID: z
+      .string()
+      .regex(/^G-[A-Z0-9]+$/u)
+      .optional(),
     NEXT_PUBLIC_VERCEL_ENV: z
       .enum(["production", "preview", "development"])
       .optional(),
@@ -11,6 +15,7 @@ export const env = createEnv({
   emptyStringAsUndefined: true,
 
   experimental__runtimeEnv: {
+    NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
     NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
   },
   server: {
@@ -25,6 +30,18 @@ export const env = createEnv({
 
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });
+
+/**
+ * Return the GA4 measurement ID only for Vercel production deployments so
+ * local, test, and preview traffic never pollutes the production property.
+ */
+export function getGaMeasurementId(): string | undefined {
+  if (env.NODE_ENV !== "production" || env.VERCEL_ENV !== "production") {
+    return undefined;
+  }
+
+  return env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+}
 
 /**
  * Get the base URL for the current environment

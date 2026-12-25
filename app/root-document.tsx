@@ -10,7 +10,7 @@ import { AiReferralTracker } from "@/components/ai-referral-tracker";
 import Footer from "@/components/footer";
 import { ThemeFavicon } from "@/components/theme-favicon";
 import { ThemeProvider } from "@/components/theme-provider";
-import { env } from "@/shared/env";
+import { env, getGaMeasurementId } from "@/shared/env";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/shared/theme-init";
 import { cn } from "@/shared/utils/tailwind";
 
@@ -33,6 +33,7 @@ interface RootDocumentProps {
 export function RootDocument({ children, lang }: RootDocumentProps) {
   const isProduction = env.NODE_ENV === "production";
   const isVercel = !!env.VERCEL_ENV;
+  const gaId = getGaMeasurementId();
 
   preload("/fonts/deferred-fonts.css", { as: "style" });
 
@@ -88,7 +89,7 @@ export function RootDocument({ children, lang }: RootDocumentProps) {
         ) : null}
         <AiReferralTracker />
       </body>
-      <GoogleAnalytics gaId="G-8L34G6HSJS" />
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   );
 }
