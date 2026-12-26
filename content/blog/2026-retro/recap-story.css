@@ -510,6 +510,11 @@
   fill: var(--rs-ink);
 }
 
+.rs-field-leader {
+  stroke: var(--rs-muted);
+  stroke-width: 1px;
+}
+
 /* 10.30 repair ------------------------------------------------------------- */
 
 .rs .rs-figure {
@@ -1213,7 +1218,7 @@
   }
 
   .rs-index {
-    padding: 0.375rem var(--rs-pad);
+    padding: 0.25rem var(--rs-pad);
   }
 
   .rs[data-theater] .rs-stage {
@@ -1266,7 +1271,7 @@
     position: static;
     align-self: flex-end;
     font-size: min(44cqw, 30cqh);
-    line-height: 0.88;
+    line-height: 1;
   }
 
   .rs-repos {
@@ -1330,7 +1335,7 @@
 
   .rs-field-count,
   .rs-field-month {
-    font-size: 4.9px;
+    font-size: 4.6px;
   }
 
   .rs-split[data-photo] {
@@ -1429,7 +1434,7 @@
   }
 
   .rs-phones {
-    --rs-visible: 100cqw;
+    --rs-visible: calc(100cqw - var(--rs-pad) * 2);
     --rs-screen: min(36cqw, 23cqh);
 
     grid-template-rows: auto minmax(0, 1fr);
@@ -1486,12 +1491,12 @@
   }
 
   .rs-runs {
-    gap: clamp(0.6rem, 2.5cqh, 1.1rem);
+    gap: clamp(1.25rem, 4.4cqh, 2rem);
   }
 
   .rs .rs-run {
-    grid-template-columns: 2.8em minmax(0, 1fr) auto;
-    gap: 0.25rem 0;
+    grid-template-columns: 2.35em minmax(0, 1fr) auto;
+    gap: 0.375rem;
     font-size: clamp(0.75rem, 3.2cqw, 0.875rem);
   }
 
@@ -1500,7 +1505,7 @@
   }
 
   .rs .rs-run-ticks {
-    height: 1.65rem;
+    height: clamp(2.6rem, 8.6cqh, 3.8rem);
   }
 
   .rs-index-list {
@@ -1510,7 +1515,7 @@
 
   .rs-index-item {
     grid-template-columns: 4.75rem minmax(0, 1fr);
-    min-height: 2.125rem;
+    min-height: 2rem;
     font-size: var(--text-meta);
   }
 

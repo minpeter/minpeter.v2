@@ -148,4 +148,16 @@ describe("RecapStory", () => {
     expect(story.dataset.motion).toBe("force");
     expect(story.dataset.playing).toBe("true");
   });
+
+  it("renders a leader tick only on the narrow shell chart when the edge label clears a taller neighbor", () => {
+    const progress = screen.getByRole("group", { name: "스토리 진행" });
+    const segments = progress.querySelectorAll<HTMLButtonElement>("button");
+    fireEvent.click(segments[4] as HTMLButtonElement);
+    expect(currentChapter()).toBe("shell");
+
+    const wide = document.querySelector(".rs-field-wide");
+    const tall = document.querySelector(".rs-field-tall");
+    expect(wide?.querySelectorAll(".rs-field-leader")).toHaveLength(0);
+    expect(tall?.querySelectorAll(".rs-field-leader")).toHaveLength(1);
+  });
 });

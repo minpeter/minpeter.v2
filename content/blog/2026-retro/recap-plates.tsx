@@ -296,13 +296,16 @@ function CommandField({ className, columns, patternId }: CommandFieldProps) {
   const slot = columns + 2;
   const rows = Math.ceil(BUSIEST_WEEK / columns);
   const width = WEEKLY_COMMANDS.length * slot - 2;
+  const isNarrow = columns < 8;
+  const labelClearance = isNarrow ? 3.2 : 2;
+  const monthBaseline = rows + (isNarrow ? 5.2 : 4.2);
 
   return (
     <svg
       aria-label="주마다 직접 친 명령어 수. 7월 마지막 주 531개에서 12월 넷째 주 15개로 줄었다."
       className={className}
       role="img"
-      viewBox={`0 -4 ${width} ${rows + 9}`}
+      viewBox={`0 -4 ${width} ${rows + (isNarrow ? 10 : 9)}`}
     >
       <defs>
         <pattern
@@ -318,11 +321,14 @@ function CommandField({ className, columns, patternId }: CommandFieldProps) {
         const x = week * slot;
         const fullRows = Math.floor(count / columns);
         const rest = count % columns;
+        const barTop = rows - Math.ceil(count / columns);
         const isFirst = week === 0;
         const isEdge = isFirst || week === WEEKLY_COMMANDS.length - 1;
         // A narrow column can't hold its label, so it clears the neighbour too.
         const neighbour = WEEKLY_COMMANDS[isFirst ? 1 : week - 1] ?? 0;
-        const labelled = columns < 8 ? Math.max(count, neighbour) : count;
+        const labelled = isNarrow ? Math.max(count, neighbour) : count;
+        const labelY = rows - labelled / columns - labelClearance;
+        const needsLeader = isEdge && labelled - count > columns * 4;
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: The index is the week itself.
           <g key={week}>
@@ -340,12 +346,22 @@ function CommandField({ className, columns, patternId }: CommandFieldProps) {
               x={x}
               y={rows - fullRows - 1}
             />
+            {needsLeader ? (
+              <line
+                className="rs-field-leader"
+                vectorEffect="non-scaling-stroke"
+                x1={x + columns / 2}
+                x2={x + columns / 2}
+                y1={labelY + 1.8}
+                y2={barTop - 1.5}
+              />
+            ) : null}
             {isEdge ? (
               <text
                 className="rs-field-count"
                 textAnchor={isFirst ? "start" : "end"}
                 x={isFirst ? x : x + columns}
-                y={rows - labelled / columns - 2}
+                y={labelY}
               >
                 {count}개
               </text>
@@ -358,7 +374,7 @@ function CommandField({ className, columns, patternId }: CommandFieldProps) {
           className="rs-field-month"
           key={label}
           x={week * slot}
-          y={rows + 4.2}
+          y={monthBaseline}
         >
           {label}
         </text>
@@ -391,7 +407,7 @@ function ShellPlate() {
         />
         <CommandField
           className="rs-field-tall"
-          columns={6}
+          columns={5}
           patternId="rs-dot-tall"
         />
       </div>
