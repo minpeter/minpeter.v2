@@ -297,11 +297,11 @@ export const STORE_LOG = [
 ] as const;
 
 export const PHONE_SCREENS = [
-  { app: "Wikipedia", slug: "wikipedia" },
-  { app: "NetNewsWire", slug: "netnewswire" },
-  { app: "Home Assistant", slug: "home-assistant" },
-  { app: "Element X", slug: "element-x" },
-  { app: "Signal", slug: "signal" },
+  { app: "KB스타뱅킹", file: "bank-kb-som.webp", slug: "kb" },
+  { app: "토스증권", file: "bank-toss-som.webp", slug: "toss" },
+  { app: "카카오페이", file: "bank-kakaopay-som.webp", slug: "kakaopay" },
+  { app: "네이버페이", file: "bank-naverpay-som.webp", slug: "naverpay" },
+  { app: "하나은행", file: "bank-hana-som.webp", slug: "hana" },
 ] as const;
 
 export interface ModelRun {

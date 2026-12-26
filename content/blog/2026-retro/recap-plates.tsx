@@ -612,8 +612,8 @@ function PhonesPlate() {
           별은 227개, 뒤이어 만든 agent-android는 71개, iosmux는 119개를 받았다.
         </p>
         <p className="rs-text rs-rise" style={order(2)}>
-          이 화면들은 에이전트가 며칠 동안 앱 362개를 혼자 눌러 가며 모은
-          3,245장 중 다섯 장이다.
+          실제 아이폰에서 agent-iphone으로 금융·혜택 앱을 훑은 화면 다섯 장이다.
+          파란 박스가 AetherUI가 찾아낸 버튼이다.
         </p>
       </div>
       <div className="rs-screens-window">
@@ -625,13 +625,13 @@ function PhonesPlate() {
               style={order(1 + index * 0.7)}
             >
               <Image
-                alt={`${screen.app} iOS 앱 화면`}
+                alt={`${screen.app} 실제 아이폰 화면 (AetherUI UI 감지 박스 표시)`}
                 className="rs-screen-image"
-                height={1044}
+                height={1171}
                 loading="eager"
                 sizes="260px"
-                src={`${PHOTO_ROOT}/openmobbin-${screen.slug}.webp`}
-                width={480}
+                src={`${PHOTO_ROOT}/${screen.file}`}
+                width={540}
               />
             </li>
           ))}

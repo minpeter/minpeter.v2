@@ -74,7 +74,7 @@ describe("2026 story data", () => {
 
   it("ships every phone screen it names", () => {
     for (const screen of PHONE_SCREENS) {
-      const file = `public/assets/blog/2026-retro/openmobbin-${screen.slug}.webp`;
+      const file = `public/assets/blog/2026-retro/${screen.file}`;
       expect(existsSync(path.join(process.cwd(), file))).toBe(true);
     }
   });
