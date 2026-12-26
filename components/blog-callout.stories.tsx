@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, within } from "storybook/test";
 
 import { BlogCallout, BlogRelatedLink } from "./blog-callout";
 
@@ -20,7 +21,9 @@ const meta = {
     (Story) => (
       <div className="blog-post-page">
         <div className="prose m-0 max-w-2xl p-6">
-          <Story />
+          <div data-blog-body="">
+            <Story />
+          </div>
         </div>
       </div>
     ),
@@ -32,7 +35,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const callout = canvas.getByRole("note");
+    const title = canvas.getByText("Design note");
+    const marker = callout.querySelector(".blog-callout-marker");
+
+    await expect(callout).toHaveAttribute("data-callout-type", "info");
+    await expect(title).toBeVisible();
+    await expect(marker).not.toBeNull();
+    const markerRect = (marker as HTMLElement).getBoundingClientRect();
+    const titleRect = title.getBoundingClientRect();
+    await expect(markerRect.left).toBeLessThan(titleRect.left);
+    await expect(Math.abs(markerRect.top - titleRect.top)).toBeLessThan(8);
+  },
+};
 
 export const AllTypes: Story = {
   render: () => (
