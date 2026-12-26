@@ -17,9 +17,9 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=3";
+export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=4";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=3";
+  "/assets/book-2026/viewer.html?bare=1&v=4";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -120,7 +120,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s05",
     id: "summer",
-    image: "/assets/book-2026/assets/spreads-v8/S05-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S05-spread.webp?v=8981181",
     index: 5,
     links: [
       { href: "https://minpeter.com/events", label: "Events" },
@@ -129,7 +129,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "05",
     stock: "Obsidian fiber felt",
     subtitle: "Pokémon agents · OBA · Gapyeong · World Cup Codex Build Day",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-05.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-05.webp?v=8981181",
     title: "05 · May–Jun · Hermes, ULWmon & SF × Seoul",
   },
   {
@@ -232,27 +232,27 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s10",
     id: "daejeon",
-    image: "/assets/book-2026/assets/spreads-v8/S10-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S10-spread.webp?v=8981181",
     index: 10,
     links: [{ href: "https://minpeter.com/blog", label: "Blog" }],
     num: "10",
     stock: "Rippled archival cotton",
     subtitle:
       "Moving day · Bread Festival · DevDay Exchange Seoul · 3D printer repair · tripleS",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-10.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-10.webp?v=8981181",
     title: "10 · Oct · Daejeon & $7.50 an Hour",
   },
   {
     aspectRatio: "spread",
     hash: "#s11",
     id: "stickers",
-    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981181",
     index: 11,
     links: [{ href: "https://minpeter.com/show", label: "Showcase" }],
     num: "11",
     stock: "Charcoal felt",
     subtitle: "ThinkPad X1 lid · die-cut vinyls · field collectibles",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981181",
     title: "11 · Laptop Sticker Wall",
   },
   {
@@ -395,7 +395,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s19",
     id: "petermade",
-    image: "/assets/book-2026/assets/spreads-v8/S19-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S19-spread.webp?v=8981181",
     index: 19,
     links: [
       {
@@ -408,7 +408,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Folded editorial kraft",
     subtitle:
       "Chiikawa · Podium Night · after-school seminar · PM-SKB-01 · 8 days to launch · 5.0★",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-19.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-19.webp?v=8981181",
     title: "19 · Nov–Dec · PETERMADE & Nitro",
   },
   {
