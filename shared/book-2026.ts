@@ -17,9 +17,9 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=2";
+export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=3";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=2";
+  "/assets/book-2026/viewer.html?bare=1&v=3";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
