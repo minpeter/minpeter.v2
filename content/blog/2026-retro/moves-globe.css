@@ -298,41 +298,26 @@
   .rs-moves {
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.45rem;
-  }
-
-  .rs-moves-visual {
-    order: -1;
-    height: clamp(9.25rem, 30.5cqh, 12rem);
+    gap: 0.75rem;
   }
 
   .rs-moves-copy {
-    gap: 0.25rem;
+    grid-template-rows: auto;
+    gap: 0;
   }
 
   .rs-moves-head {
-    gap: 0.18rem;
+    gap: 0.5rem;
   }
 
-  .rs-moves-head .rs-title {
-    font-size: clamp(1.15rem, 5cqw, 1.4rem);
-    line-height: 1.13;
+  .rs-moves-copy .rs-trips,
+  .rs-trips-note {
+    display: none;
   }
 
-  .rs-moves-head .rs-text {
-    font-size: clamp(0.75rem, 3.15cqw, 0.84375rem);
-    line-height: 1.38;
-  }
-
-  .rs .rs-moves-copy .rs-trip {
-    grid-template-columns: 2.9em 9.3em minmax(0, 1fr) 4.1em;
-    column-gap: 0.5em;
-    min-height: min(1.2rem, 3.45cqh);
-    font-size: clamp(0.6875rem, 2.75cqw, 0.8rem);
-  }
-
-  .rs .rs-moves-copy .rs-trip-place {
-    white-space: nowrap;
+  .rs-moves-visual {
+    height: 100%;
+    margin-inline: calc(var(--rs-pad) * -0.5);
   }
 
   .rs-globe {
@@ -340,7 +325,7 @@
   }
 
   .rs-globe-callout {
-    font-size: 0.625rem;
+    font-size: clamp(0.625rem, 2.7cqw, 0.72rem);
   }
 
   .rs-globe-callout-km {

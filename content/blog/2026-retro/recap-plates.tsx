@@ -108,7 +108,11 @@ function MovesPlate({ allowMotion = false, isCurrent = false }: PlateProps) {
           </h2>
           <p className="rs-text rs-rise" style={order(1)}>
             이사 세 번, 해외 두 번, 국내 1박 이상 여섯 번, 대전 이사 뒤 서울
-            상경 네 번. 선 길이는 그때 살던 집에서 잰 직선거리다.
+            상경 네 번.
+            <span className="rs-trips-note">
+              {" "}
+              선 길이는 그때 살던 집에서 잰 직선거리다.
+            </span>
           </p>
         </div>
         <ol className="rs-trips">
