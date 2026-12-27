@@ -17,9 +17,9 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=6";
+export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=7";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=6";
+  "/assets/book-2026/viewer.html?bare=1&v=7";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -60,7 +60,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s02",
     id: "ignition",
-    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981183",
+    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981184",
     index: 2,
     links: [
       {
@@ -77,7 +77,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "5mm archival grid",
     subtitle:
       "vLLM retrospective (PR merged Aug 2025) · plugsuits · first RL run · Jeju ×2 · Ignition 2026",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981183",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981184",
     title: "02 · Jan–Feb · 3× Mad & First RL",
   },
   {
