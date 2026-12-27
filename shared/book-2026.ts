@@ -18,9 +18,9 @@ export interface BookSpreadItem {
 }
 
 export const BOOK_2026_VIEWER_URL =
-  "/assets/book-2026/viewer.html?embed=1&v=13";
+  "/assets/book-2026/viewer.html?embed=1&v=18";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=13";
+  "/assets/book-2026/viewer.html?bare=1&v=18";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -28,7 +28,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     hash: "#cover",
     id: "cover",
     image:
-      "/assets/book-2026/assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp",
+      "/assets/book-2026/assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp?v=8981179",
     index: 0,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
@@ -37,14 +37,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "00",
     stock: "Frosted vellum board",
     subtitle: "Click or drag to open — 23 spreads, 59 scraps",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-00.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-00.webp?v=8981178",
     title: "00 · Cover",
   },
   {
     aspectRatio: "spread",
     hash: "#s01",
     id: "prologue",
-    image: "/assets/book-2026/assets/spreads-v8/S01-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S01-spread.webp?v=8981195",
     index: 1,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
@@ -54,7 +54,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Ivory folio & frosted vellum",
     subtitle:
       "Building whatever I feel like — 35 public repos, 82 merged OSS PRs",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-01.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-01.webp?v=8981195",
     title: "01 · Prologue",
   },
   {
@@ -85,7 +85,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s03",
     id: "sf",
-    image: "/assets/book-2026/assets/spreads-v8/S03-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S03-spread.webp?v=8981195",
     index: 3,
     links: [
       {
@@ -98,14 +98,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Fine white cotton",
     subtitle:
       "OpenClaw Seoul talk · Codex for Open Source · OmOCon SF · Meta · Napa",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-03.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-03.webp?v=8981195",
     title: "03 · Mar · San Francisco & OpenClaw",
   },
   {
     aspectRatio: "spread",
     hash: "#s04",
     id: "tokyo",
-    image: "/assets/book-2026/assets/spreads-v8/S04-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S04-spread.webp?v=8981178",
     index: 4,
     links: [
       { href: "https://vyv.house", label: "VYV House" },
@@ -114,7 +114,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "04",
     stock: "Warm linen cotton",
     subtitle: "Tokyo Tower · N'EX · VYV House · OmOCon Seoul & Ralphthon",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-04.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-04.webp?v=8981178",
     title: "04 · Apr · Tokyo & Seoul",
   },
   {
@@ -137,7 +137,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s06",
     id: "ime",
-    image: "/assets/book-2026/assets/spreads-v8/S06-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S06-spread.webp?v=8981178",
     index: 6,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
@@ -155,14 +155,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Archival off-white grid",
     subtitle:
       "minpeter.com · kiro-lb ★33 · ai-sdk ★94 · pss-runtime · Atuin IME",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-06.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-06.webp?v=8981178",
     title: "06 · Jul · Redesign & OSS Infra",
   },
   {
     aspectRatio: "spread",
     hash: "#s07",
     id: "omarchy",
-    image: "/assets/book-2026/assets/spreads-v8/S07-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S07-spread.webp?v=8981178",
     index: 7,
     links: [
       { href: "https://minpeter.com/blog", label: "Blog" },
@@ -171,14 +171,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "07",
     stock: "Warm stone cotton",
     subtitle: "Seoul Meetup 001 · Linux cycle · Haenam & Gwangju · Reachy Mini",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-07.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-07.webp?v=8981178",
     title: "07 · Aug–Sep · Omarchy & Haenam–Gwangju",
   },
   {
     aspectRatio: "spread",
     hash: "#s08",
     id: "linux",
-    image: "/assets/book-2026/assets/spreads-v8/S08-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S08-spread.webp?v=8981178",
     index: 8,
     links: [
       {
@@ -202,14 +202,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Fog green cotton",
     subtitle:
       "ThinkPad fingerprint LED · LSM · Omarchy IME · AUR · xtool · Wine · HY320",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-08.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-08.webp?v=8981178",
     title: "08 · Linux & Systems Hacking",
   },
   {
     aspectRatio: "spread",
     hash: "#s09",
     id: "receipts",
-    image: "/assets/book-2026/assets/spreads-v8/S09-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S09-spread.webp?v=8981178",
     index: 9,
     links: [
       { href: "https://github.com/pingdotgg/t3code", label: "T3 Code" },
@@ -226,41 +226,41 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "09",
     stock: "Ledger green fold",
     subtitle: "27 upstream repos · npm 84,634 a month · 11 crates · OpenPickle",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-09.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-09.webp?v=8981178",
     title: "09 · 82 Merged PRs & Package Receipts",
   },
   {
     aspectRatio: "spread",
     hash: "#s10",
     id: "daejeon",
-    image: "/assets/book-2026/assets/spreads-v8/S10-spread.webp?v=8981181",
+    image: "/assets/book-2026/assets/spreads-v8/S10-spread.webp?v=8981195",
     index: 10,
     links: [{ href: "https://minpeter.com/blog", label: "Blog" }],
     num: "10",
     stock: "Rippled archival cotton",
     subtitle:
       "Moving day · Bread Festival · DevDay Exchange Seoul · 3D printer repair · tripleS",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-10.webp?v=8981181",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-10.webp?v=8981195",
     title: "10 · Oct · Daejeon & $7.50 an Hour",
   },
   {
     aspectRatio: "spread",
     hash: "#s11",
     id: "stickers",
-    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981188",
+    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981195",
     index: 11,
     links: [{ href: "https://minpeter.com/show", label: "Showcase" }],
     num: "11",
     stock: "Charcoal felt",
     subtitle: "ThinkPad X1 lid · die-cut vinyls · field collectibles",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981188",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981195",
     title: "11 · Laptop Sticker Wall",
   },
   {
     aspectRatio: "spread",
     hash: "#s12",
     id: "homelab",
-    image: "/assets/book-2026/assets/spreads-v8/S12-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S12-spread.webp?v=8981178",
     index: 12,
     links: [
       { href: "https://github.com/minpeter/rocm-gfx803", label: "rocm-gfx803" },
@@ -270,14 +270,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Dark graphite blueprint",
     subtitle:
       "Proxmox VE 9 · Threadripper Pro · ROCm gfx803 · OpenWRT · OCI failover",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-12.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-12.webp?v=8981178",
     title: "12 · Homelab, RX 570 & 256GB ECC",
   },
   {
     aspectRatio: "spread",
     hash: "#s13",
     id: "codecad",
-    image: "/assets/book-2026/assets/spreads-v8/S13-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S13-spread.webp?v=8981178",
     index: 13,
     links: [
       { href: "https://minpeter.com/products/maru60", label: "MARU60" },
@@ -286,14 +286,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     num: "13",
     stock: "Ribbed kraft",
     subtitle: "Bambu X2D · MARU60 · Spine Cup · GYUL #087 · Kinect 3D",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-13.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-13.webp?v=8981178",
     title: "13 · Nov · Code-CAD, GYUL & Spine Cup",
   },
   {
     aspectRatio: "spread",
     hash: "#s14",
     id: "frontier",
-    image: "/assets/book-2026/assets/spreads-v8/S14-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S14-spread.webp?v=8981178",
     index: 14,
     links: [
       {
@@ -313,14 +313,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Folded newsprint",
     subtitle:
       "First RL · Muse Spark kernels 1.54× · Terminal-Bench 51.69% · KoASR · 362 iOS apps",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-14.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-14.webp?v=8981178",
     title: "14 · AI / ML & OpenMobbin",
   },
   {
     aspectRatio: "spread",
     hash: "#s15",
     id: "agents",
-    image: "/assets/book-2026/assets/spreads-v8/S15-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S15-spread.webp?v=8981178",
     index: 15,
     links: [
       {
@@ -340,14 +340,14 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Cool archival grey",
     subtitle:
       "agent-iphone ★227 · agent-android ★71 · iosmux ★119 · AetherUI · HY320",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-15.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-15.webp?v=8981178",
     title: "15 · Nov–Dec · Mobile Agents & AirPods",
   },
   {
     aspectRatio: "spread",
     hash: "#s16",
     id: "studios",
-    image: "/assets/book-2026/assets/spreads-v8/S16-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S16-spread.webp?v=8981178",
     index: 16,
     links: [
       { href: "https://minpeter.com/show", label: "Showcase" },
@@ -357,28 +357,28 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Warm editorial cotton",
     subtitle:
       "OpenGestalt · Weather iPad · CozyClay · Fable · 3D Room · MatchCam",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-16.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-16.webp?v=8981178",
     title: "16 · Dec · OpenGestalt & Studios",
   },
   {
     aspectRatio: "spread",
     hash: "#s17",
     id: "routers",
-    image: "/assets/book-2026/assets/spreads-v8/S17-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S17-spread.webp?v=8981195",
     index: 17,
     links: [{ href: "https://minpeter.com", label: "minpeter.com" }],
     num: "17",
     stock: "Midnight slate",
     subtitle:
       "Leaseline live fleet console: 60/62 leased, 40 providers, 179 model pools, 14B tokens in 24h · Wap · InferX · Token Hub · Lucy",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-17.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-17.webp?v=8981195",
     title: "17 · Routers, Browsers & a Spatial OS",
   },
   {
     aspectRatio: "spread",
     hash: "#s18",
     id: "lab",
-    image: "/assets/book-2026/assets/spreads-v8/S18-spread.webp",
+    image: "/assets/book-2026/assets/spreads-v8/S18-spread.webp?v=8981178",
     index: 18,
     links: [
       { href: "https://used.minpeter.com", label: "used.minpeter.com" },
@@ -389,7 +389,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Blush newsprint",
     subtitle:
       "@ctrld.mag · ANOMALY · used-market radar · ctOS 2.0 · Nocturne · DRIVE LAB",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-18.webp",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-18.webp?v=8981178",
     title: "18 · Dec · Side-Project Lab",
   },
   {
@@ -416,7 +416,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s20",
     id: "drinks",
-    image: "/assets/book-2026/assets/spreads-v8/S20-spread.webp?v=8981187",
+    image: "/assets/book-2026/assets/spreads-v8/S20-spread.webp?v=8981195",
     index: 20,
     links: [
       { href: "https://minpeter.com/blog/2026-retro", label: "2026 Retro" },
@@ -425,7 +425,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "Obsidian fiber felt",
     subtitle:
       "Textbook Pinot Noir · Domaine Carneros · VYV 6-bottle shelf · The Balvenie 12·15·16 · Tokyo, Seoul & Daejeon",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-20.webp?v=8981187",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-20.webp?v=8981195",
     title: "20 · After Hours · 술과 밤",
   },
   {
@@ -480,7 +480,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "single",
     hash: "#back",
     id: "back",
-    image: "/assets/book-2026/assets/spreads-v8/back-cover.webp",
+    image: "/assets/book-2026/assets/spreads-v8/back-cover.webp?v=8981178",
     index: 24,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },

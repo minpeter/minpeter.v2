@@ -92,9 +92,14 @@ function UpstreamPlate() {
 interface PlateProps {
   readonly allowMotion?: boolean;
   readonly isCurrent?: boolean;
+  readonly isPlaying?: boolean;
 }
 
-function MovesPlate({ allowMotion = false, isCurrent = false }: PlateProps) {
+function MovesPlate({
+  allowMotion = false,
+  isCurrent = false,
+  isPlaying = true,
+}: PlateProps) {
   const [activeLegId, setActiveLegId] = useState<string | null>(null);
 
   return (
@@ -155,6 +160,7 @@ function MovesPlate({ allowMotion = false, isCurrent = false }: PlateProps) {
         <MovesGlobe
           allowMotion={allowMotion}
           isActive={isCurrent}
+          isPaused={!isPlaying}
           onActiveLegChange={setActiveLegId}
         />
       </div>
@@ -791,11 +797,19 @@ export function ChapterPlate({
   allowMotion = false,
   id,
   isCurrent = false,
+  isPlaying = true,
 }: {
   readonly allowMotion?: boolean;
   readonly id: ChapterId;
   readonly isCurrent?: boolean;
+  readonly isPlaying?: boolean;
 }) {
   const Plate = PLATES[id];
-  return <Plate allowMotion={allowMotion} isCurrent={isCurrent} />;
+  return (
+    <Plate
+      allowMotion={allowMotion}
+      isCurrent={isCurrent}
+      isPlaying={isPlaying}
+    />
+  );
 }

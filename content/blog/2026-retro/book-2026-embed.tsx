@@ -9,6 +9,7 @@ import {
   BOOK_2026_INLINE_VIEWER_URL,
   BOOK_2026_SPREADS,
 } from "@/shared/book-2026";
+import { Link } from "@/shared/i18n/navigation";
 
 type EffectiveTheme = "dark" | "light";
 
@@ -133,7 +134,7 @@ export function Book2026Embed() {
   let content: React.ReactNode = null;
   if (useFallback) {
     content = (
-      <a
+      <Link
         aria-label="minpeter 2026 모노그래프 열기"
         className="book2026-embed-fallback"
         href="/2026"
@@ -146,7 +147,7 @@ export function Book2026Embed() {
           unoptimized
           width={1000}
         />
-      </a>
+      </Link>
     );
   } else if (viewerSrc) {
     content = (

@@ -75,7 +75,17 @@ body:has(
 }
 
 .book2026-shell[data-book2026-mode="3d"] .book2026-topbar {
-  color: #181715;
+  --foreground: 180 8% 6%;
+  --primary: 240 5.9% 10%;
+  --secondary: 180 5% 91.5%;
+  --muted-foreground: 240 3.8% 44%;
+  --ink: hsl(var(--foreground));
+  --ink-muted: hsl(var(--muted-foreground));
+  color: var(--ink);
+}
+
+.book2026-shell[data-book2026-mode="3d"] .book2026-topbar .site-logo {
+  filter: none;
 }
 
 .book2026-frame {
@@ -214,8 +224,25 @@ body:has(
   z-index: 60;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
   color: #181715;
+  outline: none;
   background: rgba(244, 243, 239, 0.97);
+  border: 0;
+}
+
+.book2026-modal-title {
+  display: inline;
+  margin: 0;
+  font-size: var(--text-ui);
+  font-weight: 500;
 }
 
 @supports (backdrop-filter: blur(12px)) {

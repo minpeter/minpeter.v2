@@ -50,8 +50,6 @@ describe("CatBoxSpin", () => {
   it("ships all 48 progressive-tier WebP frames under public/assets", () => {
     expect(CAT_BOX_SPIN.basePath).toBe("/assets/blog/2026-retro/cat-box-spin");
     expect(CAT_BOX_SPIN.frameCount).toBe(48);
-    expect(CAT_BOX_SPIN.frameCount % 12).toBe(0);
-    expect(CAT_BOX_SPIN.frameCount % 24).toBe(0);
 
     for (let i = 1; i <= CAT_BOX_SPIN.frameCount; i += 1) {
       const file = resolve(SPIN_DIR, `${String(i).padStart(2, "0")}.webp`);

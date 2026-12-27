@@ -539,6 +539,7 @@ function Player({
                 allowMotion={allowMotion}
                 id={item.id}
                 isCurrent={isCurrent}
+                isPlaying={isPlaying}
               />
               {item.id === "closing" ? (
                 <ClosingActions

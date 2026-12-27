@@ -72,6 +72,7 @@ export interface FlightSample {
 export interface MovesGlobeProps {
   readonly allowMotion?: boolean;
   readonly isActive: boolean;
+  readonly isPaused?: boolean;
   readonly onActiveLegChange?: (legId: string | null) => void;
   readonly onActivePlaceChange?: (place: string | null) => void;
 }
@@ -3206,14 +3207,17 @@ function MovesGlobeFallback({
 export function MovesGlobe({
   allowMotion = false,
   isActive,
+  isPaused = false,
   onActiveLegChange,
   onActivePlaceChange,
 }: MovesGlobeProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<GlobeSceneHandle | null>(null);
-  const elapsedRef = useRef<number>(0);
+  const elapsedRef = useRef<number>(HERO_START_SEC);
   const isActiveRef = useRef<boolean>(isActive);
+  const isPausedRef = useRef<boolean>(isPaused);
+  const wasActiveRef = useRef<boolean>(false);
   const onLegChangeRef = useRef(onActiveLegChange);
   const onPlaceChangeRef = useRef(onActivePlaceChange);
 
@@ -3222,6 +3226,7 @@ export function MovesGlobe({
   >(null);
 
   isActiveRef.current = isActive;
+  isPausedRef.current = isPaused;
   onLegChangeRef.current = onActiveLegChange;
   onPlaceChangeRef.current = onActivePlaceChange;
 
@@ -3282,12 +3287,14 @@ export function MovesGlobe({
       handle.resize(rect.width || 320, rect.height || 320);
       if (!isActiveRef.current) {
         handle.renderAt(HERO_STATIC_TIME_SEC, false);
+      } else if (isPausedRef.current) {
+        handle.renderAt(elapsedRef.current, true, 0);
       }
     };
 
     syncSize();
     handle.renderAt(
-      isActiveRef.current ? HERO_START_SEC : HERO_STATIC_TIME_SEC,
+      isActiveRef.current ? elapsedRef.current : HERO_STATIC_TIME_SEC,
       isActiveRef.current
     );
 
@@ -3301,6 +3308,8 @@ export function MovesGlobe({
       handle.applyTheme(resolvePageTheme());
       if (!isActiveRef.current) {
         handle.renderAt(HERO_STATIC_TIME_SEC, false);
+      } else if (isPausedRef.current) {
+        handle.renderAt(elapsedRef.current, true, 0);
       }
     };
 
@@ -3336,11 +3345,23 @@ export function MovesGlobe({
     }
 
     if (!isActive) {
+      wasActiveRef.current = false;
+      elapsedRef.current = HERO_START_SEC;
       handle.renderAt(HERO_STATIC_TIME_SEC, false);
       return;
     }
 
-    elapsedRef.current = HERO_START_SEC;
+    const isFreshEntry = !wasActiveRef.current;
+    if (isFreshEntry) {
+      wasActiveRef.current = true;
+      elapsedRef.current = HERO_START_SEC;
+    }
+
+    if (isPaused) {
+      handle.renderAt(elapsedRef.current, true, isFreshEntry ? undefined : 0);
+      return;
+    }
+
     let rafId = 0;
     let lastNow = performance.now();
 
@@ -3368,7 +3389,7 @@ export function MovesGlobe({
       }
     };
 
-    handle.renderAt(HERO_START_SEC, true);
+    handle.renderAt(elapsedRef.current, true, isFreshEntry ? undefined : 0);
     if (!document.hidden) {
       rafId = window.requestAnimationFrame(tick);
     }
@@ -3380,13 +3401,14 @@ export function MovesGlobe({
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [isActive, fallbackReason]);
+  }, [isActive, isPaused, fallbackReason]);
 
   return (
     <div
       aria-label="2026년 해외·국내 이동 경로 3D 지구본"
       className="rs-globe"
-      data-active={isActive ? "true" : "false"}
+      data-active={isActive && !isPaused ? "true" : "false"}
+      data-paused={isActive && isPaused ? "true" : undefined}
       data-testid="moves-globe"
       role="img"
     >

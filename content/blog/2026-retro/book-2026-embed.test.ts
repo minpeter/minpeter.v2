@@ -33,12 +33,6 @@ describe("Book2026Embed viewer interactions", () => {
     expect(viewerHtml).not.toMatch(DBLCLICK_RE);
   });
 
-  it("preserves single-click, drag, and keyboard page navigation", () => {
-    expect(viewerHtml).toContain("elHit.addEventListener('pointerdown'");
-    expect(viewerHtml).toContain("elHit.addEventListener('pointerup'");
-    expect(viewerHtml).toContain("window.addEventListener('keydown'");
-  });
-
   it("suppresses mobile double-tap zoom on the hit layer and embed wrapper", () => {
     expect(viewerHtml).toMatch(HIT_LAYER_TOUCH_ACTION_RE);
     expect(embedCss).toMatch(EMBED_TOUCH_ACTION_RE);

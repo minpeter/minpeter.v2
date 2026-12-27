@@ -16,8 +16,6 @@
 <link rel="preload" as="image" href="./assets/maru60-caliper-2001mm.avif?v=16" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/page-edges-macro.avif?v=16" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/polaroid-mount.webp?v=16" fetchpriority="high" />
-<link rel="preload" as="image" href="./assets/ticket-x3.webp?v=16" fetchpriority="high" />
-<link rel="preload" as="image" href="./assets/boarding-pass.webp?v=17" fetchpriority="high" />
 <link rel="preload" as="image" href="./assets/fabric-tab.webp?v=16" fetchpriority="high" />
 <style>
   @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: block; src: url("./assets/fonts/instrument-serif-400.woff2") format("woff2"); }
@@ -1181,15 +1179,13 @@
     buckramNormal: 'buckram-obsidian-normal.webp?v=16',
     foreEdge: 'page-edges-macro.avif?v=16',
     caliper: 'maru60-caliper-2001mm.avif?v=16',
-    ticketX3: 'ticket-x3.webp?v=16',
-    boarding: 'boarding-pass.webp?v=17',
     fabricTab: 'fabric-tab.webp?v=16',
-    s01L: 'spreads-v8/S01-L.webp?v=8981178',
-    s01R: 'spreads-v8/S01-R.webp?v=8981178',
+    s01L: 'spreads-v8/S01-L.webp?v=8981195',
+    s01R: 'spreads-v8/S01-R.webp?v=8981195',
     s02L: 'spreads-v8/S02-L.webp?v=8981191',
     s02R: 'spreads-v8/S02-R.webp?v=8981191',
-    s03L: 'spreads-v8/S03-L.webp?v=8981178',
-    s03R: 'spreads-v8/S03-R.webp?v=8981178',
+    s03L: 'spreads-v8/S03-L.webp?v=8981195',
+    s03R: 'spreads-v8/S03-R.webp?v=8981195',
     s04L: 'spreads-v8/S04-L.webp?v=8981178',
     s04R: 'spreads-v8/S04-R.webp?v=8981178',
     s05L: 'spreads-v8/S05-L.webp?v=8981181',
@@ -1202,10 +1198,10 @@
     s08R: 'spreads-v8/S08-R.webp?v=8981178',
     s09L: 'spreads-v8/S09-L.webp?v=8981178',
     s09R: 'spreads-v8/S09-R.webp?v=8981178',
-    s10L: 'spreads-v8/S10-L.webp?v=8981181',
-    s10R: 'spreads-v8/S10-R.webp?v=8981181',
-    s11L: 'spreads-v8/S11-L.webp?v=8981188',
-    s11R: 'spreads-v8/S11-R.webp?v=8981188',
+    s10L: 'spreads-v8/S10-L.webp?v=8981195',
+    s10R: 'spreads-v8/S10-R.webp?v=8981195',
+    s11L: 'spreads-v8/S11-L.webp?v=8981195',
+    s11R: 'spreads-v8/S11-R.webp?v=8981195',
     s12L: 'spreads-v8/S12-L.webp?v=8981178',
     s12R: 'spreads-v8/S12-R.webp?v=8981178',
     s13L: 'spreads-v8/S13-L.webp?v=8981178',
@@ -1216,14 +1212,14 @@
     s15R: 'spreads-v8/S15-R.webp?v=8981178',
     s16L: 'spreads-v8/S16-L.webp?v=8981178',
     s16R: 'spreads-v8/S16-R.webp?v=8981178',
-    s17L: 'spreads-v8/S17-L.webp?v=8981178',
-    s17R: 'spreads-v8/S17-R.webp?v=8981178',
+    s17L: 'spreads-v8/S17-L.webp?v=8981195',
+    s17R: 'spreads-v8/S17-R.webp?v=8981195',
     s18L: 'spreads-v8/S18-L.webp?v=8981178',
     s18R: 'spreads-v8/S18-R.webp?v=8981178',
     s19L: 'spreads-v8/S19-L.webp?v=8981181',
     s19R: 'spreads-v8/S19-R.webp?v=8981181',
-    s20L: 'spreads-v8/S20-L.webp?v=8981187',
-    s20R: 'spreads-v8/S20-R.webp?v=8981187',
+    s20L: 'spreads-v8/S20-L.webp?v=8981195',
+    s20R: 'spreads-v8/S20-R.webp?v=8981195',
     s21L: 'spreads-v8/S21-L.webp?v=8981189',
     s21R: 'spreads-v8/S21-R.webp?v=8981189',
     s22L: 'spreads-v8/S22-L.webp?v=8981190',
@@ -2002,151 +1998,6 @@
     return lines;
   }
 
-  // RIGHT PAGE: Standardized identical editorial sample (Typography + Korean/English + Polaroid Photo + Washi Tape + Boarding Pass + Ink Bar)
-  function drawStandardSampleOverlay(ctx, stock) {
-    const pal = getInkPalette(stock.tone);
-    const padL = 78;
-    const padR = 68;
-    const colW = TEX_W - padL - padR;
-
-    ctx.save();
-    ctx.globalCompositeOperation = pal.blend;
-
-    // 1. Top running spec header
-    ctx.font = '400 13.5px "IBM Plex Mono", monospace';
-    ctx.fillStyle = pal.inkMuted;
-    ctx.textBaseline = 'top';
-    ctx.textAlign = 'left';
-    ctx.fillText(`SPECIMEN ${stock.num} / 15  ·  IDENTICAL LAYOUT TEST`, padL, 54);
-    ctx.textAlign = 'right';
-    ctx.fillText('MINPETER 2026', TEX_W - padR, 54);
-    ctx.fillStyle = pal.rule;
-    ctx.fillRect(padL, 80, colW, 1);
-
-    // 2. Display Title + Subtitle
-    ctx.textAlign = 'left';
-    ctx.fillStyle = pal.ink;
-    ctx.font = '400 74px "Instrument Serif", "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Three hundred', padL, 114);
-    ctx.font = 'italic 400 74px "Instrument Serif", "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('fifty-nine days.', padL, 192);
-
-    // Accent dot + city index
-    ctx.fillStyle = pal.accent;
-    ctx.beginPath();
-    ctx.arc(padL + 6, 294, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = pal.inkSoft;
-    ctx.font = '400 14.5px "IBM Plex Mono", monospace';
-    ctx.fillText('SEOUL  ·  SAN FRANCISCO  ·  TOKYO  ·  DAEJEON', padL + 24, 286);
-
-    // 3. Bilingual Body Sample (Korean Gowun Batang + English Cormorant Garamond)
-    ctx.fillStyle = pal.inkSoft;
-    ctx.font = '400 20.5px "Gowun Batang", Georgia, serif';
-    const krLines = wrapLines(
-      ctx,
-      '한 해의 기록을 하나의 물성으로 묶어내는 일. 빛이 스치는 결, 접힌 자국, 잉크가 종이에 스며드는 미세한 온도까지 모두 책의 언어가 된다.',
-      colW - 10
-    );
-    let cy = 334;
-    for (const line of krLines) {
-      ctx.fillText(line, padL, cy);
-      cy += 34;
-    }
-
-    ctx.fillStyle = pal.inkMuted;
-    ctx.font = 'italic 400 23px "Cormorant Garamond", Georgia, serif';
-    const enLines = wrapLines(
-      ctx,
-      'Quiet rebuilds, late-night builds, and four cities pressed onto tactile stock — testing fiber absorption, legibility, and photographic warmth.',
-      colW - 20
-    );
-    cy += 10;
-    for (const line of enLines) {
-      ctx.fillText(line, padL, cy);
-      cy += 30;
-    }
-
-    // Subtle divider before visual artifacts
-    ctx.fillStyle = pal.rule;
-    ctx.fillRect(padL, 536, colW, 1);
-    ctx.restore();
-
-    // 4. Real Placed Visuals (identical across EVERY paper stock — normal source-over so photos & tickets sit physically ON TOP of the paper!)
-    // 4a. Polaroid snapshot (left-center)
-    if (assets.daejeon) {
-      drawPolaroid(ctx, assets.daejeon, padL + 10, 586, 405, 488, -2.2, 'DAEJEON · AUTUMN', '2026');
-    }
-    // 4b. Translucent washi tape securing Polaroid top edge
-    if (assets.tapeBeige) {
-      drawCutout(ctx, assets.tapeBeige, padL + 128, 562, 168, 38, 1.8, {
-        translucentTape: stock.tone === 'light' || stock.tone === 'mid' || stock.tone === 'kraft',
-        alpha: stock.tone === 'dark' || stock.tone === 'crimson' ? 0.72 : 0.88,
-        shadowSoft: 2,
-        shadowY: 1,
-        shadowOpacity: 0.12,
-        tightAO: 0.14,
-      });
-    }
-    // 4c. Real Air Premia boarding pass stub (right-center)
-    if (assets.boarding) {
-      drawCutout(ctx, assets.boarding, padL + 468, 618, 355, 424, 3.2, {
-        shadowSoft: 18,
-        shadowY: 8,
-        shadowOpacity: 0.24,
-        tightAO: 0.30,
-      });
-    }
-    // 4d. Subtle archival postmark stamped across corner
-    if (assets.postmark) {
-      ctx.save();
-      ctx.globalAlpha = stock.tone === 'dark' || stock.tone === 'crimson' ? 0.28 : 0.42;
-      ctx.globalCompositeOperation = stock.tone === 'dark' || stock.tone === 'crimson' ? 'screen' : 'multiply';
-      drawCutout(ctx, assets.postmark, padL + 372, 956, 152, 94, -8, {
-        shadowSoft: 0, shadowY: 0, shadowOpacity: 0, tightAO: 0,
-      });
-      ctx.restore();
-    }
-
-    // 5. Bottom Typographic & Ink Swatch Specimen Strip
-    ctx.save();
-    ctx.globalCompositeOperation = pal.blend;
-    ctx.fillStyle = pal.rule;
-    ctx.fillRect(padL, 1138, colW, 1);
-
-    ctx.fillStyle = pal.ink;
-    ctx.font = '400 42px "Instrument Serif", Georgia, serif';
-    ctx.textBaseline = 'top';
-    ctx.textAlign = 'left';
-    ctx.fillText('Aa  가나  2026', padL, 1158);
-
-    ctx.fillStyle = pal.inkSoft;
-    ctx.font = '400 14px "IBM Plex Mono", monospace';
-    ctx.fillText(`${stock.kr}`, padL, 1216);
-
-    ctx.fillStyle = pal.inkMuted;
-    ctx.font = '400 13px "IBM Plex Mono", monospace';
-    ctx.fillText(`STOCK ${stock.num}  ·  ${stock.gsm}`, padL, 1244);
-
-    // 4 Ink density test swatches on bottom-right
-    const swX = TEX_W - padR - 148;
-    const swY = 1168;
-    ctx.globalCompositeOperation = 'source-over';
-    pal.swatches.forEach((hex, idx) => {
-      ctx.fillStyle = hex;
-      ctx.fillRect(swX + idx * 38, swY, 28, 28);
-      ctx.strokeStyle = pal.rule;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(swX + idx * 38 + 0.5, swY + 0.5, 27, 27);
-    });
-    ctx.fillStyle = pal.inkMuted;
-    ctx.font = '400 12px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText('INK & CONTRAST BAR', TEX_W - padR, 1212);
-    ctx.fillText('RIGHT · SAMPLE', TEX_W - padR, TEX_H - 80);
-    ctx.restore();
-  }
-
   // Spread 2 Right Page: Crisp 15-Stock Table of Contents
   function drawSpecimenIndexPage(ctx) {
     fillArchesPaper(ctx, 'right');
@@ -2246,14 +2097,25 @@
 
     if (sh.isBackCover) paintBoardRelief(ctxB, 'back');
     paintSheetMaterials(sheetIdx, sh);
-    sh.painted = true;
+    sh.paintedSig = sheetAssetSig(sheetIdx, sh);
+    sh.painted = sh.paintedSig === '1:1';
+  }
+
+  function sheetAssetSig(sheetIdx, sh) {
+    const f = sheetIdx === 0 || !sh.frontKey || !!assets[sh.frontKey] ? 1 : 0;
+    const b = !sh.backKey || !!assets[sh.backKey] ? 1 : 0;
+    return `${f}:${b}`;
   }
 
   function ensureSheetReady(idx) {
     if (idx < 0 || idx >= sheets.length) return;
-    if (!sheets[idx].painted) {
+    const sh = sheets[idx];
+    const sig = sheetAssetSig(idx, sh);
+    if (sh.paintedSig !== sig) {
       paintSheet(idx);
-      if (engine) engine.uploadOrUpdateSheet(idx, sheets[idx]);
+    }
+    if (engine && sh.uploadedSig !== sh.paintedSig) {
+      engine.uploadOrUpdateSheet(idx, sh);
     }
   }
 
@@ -4058,6 +3920,7 @@
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, s.matFront);
         gl.bindTexture(gl.TEXTURE_2D, existing.matBack);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, s.matBack);
+        s.uploadedSig = s.paintedSig;
         return;
       }
       this.sheetTextures[idx] = {
@@ -4066,6 +3929,7 @@
         matFront: this.uploadTexture(s.matFront, false, false),
         matBack: this.uploadTexture(s.matBack, false, false),
       };
+      s.uploadedSig = s.paintedSig;
     }
 
     registerSheets(sheets) {
@@ -5206,8 +5070,8 @@
 
   // --- v7.1 UX: hash deep-linking, spread index drawer, click-to-inspect lightbox
   const SPREAD_LINKS = {"0": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "1": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "2": [["vLLM #16890", "https://github.com/vllm-project/vllm/pull/16890"], ["First RL model", "https://huggingface.co/minpeter/calculator-agent-qwen3-0.6b"], ["Events", "https://minpeter.com/events"]], "3": [["oh-my-openclaw", "https://github.com/minpeter/oh-my-openclaw"], ["Events", "https://minpeter.com/events"]], "4": [["VYV House", "https://vyv.house"], ["Events", "https://minpeter.com/events"]], "5": [["Events", "https://minpeter.com/events"], ["GitHub @minpeter", "https://github.com/minpeter"]], "6": [["minpeter.com", "https://minpeter.com"], ["ai-sdk-tool-call-middleware", "https://github.com/minpeter/ai-sdk-tool-call-middleware"], ["global-egress", "https://github.com/minpeter/global-egress"], ["kiro-lb", "https://github.com/minpeter/kiro-lb"]], "7": [["Blog", "https://minpeter.com/blog"], ["GitHub @minpeter", "https://github.com/minpeter"]], "8": [["omarchy-pkgs #1264", "https://github.com/omacom/omarchy-pkgs/pull/1264"], ["omarchy #21430", "https://github.com/omacom/omarchy/pull/21430"], ["xtool #498", "https://github.com/xtool-org/xtool/pull/498"], ["wine #107", "https://github.com/bottlesdevs/wine/pull/107"]], "9": [["T3 Code", "https://github.com/pingdotgg/t3code"], ["oh-my-openagent", "https://github.com/code-yeongyu/oh-my-openagent"], ["OpenPickle", "https://github.com/junhoyeo/openpickle"], ["@ai-sdk-tool/parser", "https://www.npmjs.com/package/@ai-sdk-tool/parser"]], "10": [["Blog", "https://minpeter.com/blog"]], "11": [["Showcase", "https://minpeter.com/show"]], "12": [["rocm-gfx803", "https://github.com/minpeter/rocm-gfx803"], ["Blog", "https://minpeter.com/blog"]], "13": [["MARU60", "https://minpeter.com/products/maru60"], ["Products", "https://minpeter.com/products"]], "14": [["KoASR-Nano-450M", "https://huggingface.co/minpeter/koasr-nano-450m"], ["koasr-wildbench", "https://huggingface.co/datasets/minpeter/koasr-wildbench"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "15": [["agent-iphone", "https://github.com/minpeter/agent-iphone"], ["agent-android", "https://github.com/minpeter/agent-android"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "16": [["Showcase", "https://minpeter.com/show"], ["GitHub @minpeter", "https://github.com/minpeter"]], "17": [["minpeter.com", "https://minpeter.com"]], "18": [["used.minpeter.com", "https://used.minpeter.com"], ["ANOMALY", "https://anomaly.minpeter.com"], ["Blog", "https://minpeter.com/blog"]], "19": [["PM-SKB-01 Skateboard Stand", "https://minpeter.com/products/skateboard-stand"], ["Products", "https://minpeter.com/products"]], "20": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "21": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "22": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "23": [["Blog", "https://minpeter.com/blog"], ["Resume", "https://minpeter.com/resume"]], "24": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]]};
-  const SPREAD_INSPECT = ["./assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp?v=8981179", "./assets/spreads-v8/S01-spread.webp?v=8981178", "./assets/spreads-v8/S02-spread.webp?v=8981191", "./assets/spreads-v8/S03-spread.webp?v=8981178", "./assets/spreads-v8/S04-spread.webp?v=8981178", "./assets/spreads-v8/S05-spread.webp?v=8981181", "./assets/spreads-v8/S06-spread.webp?v=8981178", "./assets/spreads-v8/S07-spread.webp?v=8981178", "./assets/spreads-v8/S08-spread.webp?v=8981178", "./assets/spreads-v8/S09-spread.webp?v=8981178", "./assets/spreads-v8/S10-spread.webp?v=8981181", "./assets/spreads-v8/S11-spread.webp?v=8981188", "./assets/spreads-v8/S12-spread.webp?v=8981178", "./assets/spreads-v8/S13-spread.webp?v=8981178", "./assets/spreads-v8/S14-spread.webp?v=8981178", "./assets/spreads-v8/S15-spread.webp?v=8981178", "./assets/spreads-v8/S16-spread.webp?v=8981178", "./assets/spreads-v8/S17-spread.webp?v=8981178", "./assets/spreads-v8/S18-spread.webp?v=8981178", "./assets/spreads-v8/S19-spread.webp?v=8981181", "./assets/spreads-v8/S20-spread.webp?v=8981187", "./assets/spreads-v8/S21-spread.webp?v=8981189", "./assets/spreads-v8/S22-spread.webp?v=8981190", "./assets/spreads-v8/S23-spread.webp?v=8981190", "./assets/spreads-v8/back-cover.webp?v=8981178"];
-  const SPREAD_THUMBS = ["./assets/spreads-v8/thumbs/thumb-00.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-01.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-02.webp?v=8981191", "./assets/spreads-v8/thumbs/thumb-03.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-04.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-05.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-06.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-07.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-08.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-09.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-10.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-11.webp?v=8981188", "./assets/spreads-v8/thumbs/thumb-12.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-13.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-14.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-15.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-16.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-17.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-18.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-19.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-20.webp?v=8981187", "./assets/spreads-v8/thumbs/thumb-21.webp?v=8981189", "./assets/spreads-v8/thumbs/thumb-22.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-23.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-24.webp?v=8981190"];
+  const SPREAD_INSPECT = ["./assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp?v=8981179", "./assets/spreads-v8/S01-spread.webp?v=8981195", "./assets/spreads-v8/S02-spread.webp?v=8981191", "./assets/spreads-v8/S03-spread.webp?v=8981195", "./assets/spreads-v8/S04-spread.webp?v=8981178", "./assets/spreads-v8/S05-spread.webp?v=8981181", "./assets/spreads-v8/S06-spread.webp?v=8981178", "./assets/spreads-v8/S07-spread.webp?v=8981178", "./assets/spreads-v8/S08-spread.webp?v=8981178", "./assets/spreads-v8/S09-spread.webp?v=8981178", "./assets/spreads-v8/S10-spread.webp?v=8981195", "./assets/spreads-v8/S11-spread.webp?v=8981195", "./assets/spreads-v8/S12-spread.webp?v=8981178", "./assets/spreads-v8/S13-spread.webp?v=8981178", "./assets/spreads-v8/S14-spread.webp?v=8981178", "./assets/spreads-v8/S15-spread.webp?v=8981178", "./assets/spreads-v8/S16-spread.webp?v=8981178", "./assets/spreads-v8/S17-spread.webp?v=8981195", "./assets/spreads-v8/S18-spread.webp?v=8981178", "./assets/spreads-v8/S19-spread.webp?v=8981181", "./assets/spreads-v8/S20-spread.webp?v=8981195", "./assets/spreads-v8/S21-spread.webp?v=8981189", "./assets/spreads-v8/S22-spread.webp?v=8981190", "./assets/spreads-v8/S23-spread.webp?v=8981190", "./assets/spreads-v8/back-cover.webp?v=8981178"];
+  const SPREAD_THUMBS = ["./assets/spreads-v8/thumbs/thumb-00.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-01.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-02.webp?v=8981191", "./assets/spreads-v8/thumbs/thumb-03.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-04.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-05.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-06.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-07.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-08.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-09.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-10.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-11.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-12.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-13.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-14.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-15.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-16.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-17.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-18.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-19.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-20.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-21.webp?v=8981189", "./assets/spreads-v8/thumbs/thumb-22.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-23.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-24.webp?v=8981190"];
   const btnGrid = document.getElementById('btnGrid');
   const btnZoom = document.getElementById('btnZoom');
   const elThumbDrawer = document.getElementById('thumbDrawer');
@@ -5263,7 +5127,7 @@
     }
     if (window.parent && window.parent !== window) {
       const sp = MONOGRAPH_SPREADS[Math.min(MONOGRAPH_SPREADS.length - 1, Math.max(0, idx))];
-      try { window.parent.postMessage({ type: 'minpeter-book:spread', sheet: idx, hash: hVal, title: sp ? sp.title : '' }, '*'); } catch {}
+      try { window.parent.postMessage({ type: 'minpeter-book:spread', sheet: idx, hash: hVal, title: sp ? sp.title : '' }, window.location.origin); } catch {}
     }
   }
 
@@ -5441,12 +5305,14 @@
     }
   });
   window.addEventListener('message', (e) => {
+    if (e.origin !== window.location.origin) return;
+    if (window.parent && window.parent !== window && e.source !== window.parent) return;
     const d = e.data;
     if (!d || typeof d !== 'object') return;
-    if (d.type === 'minpeter-book:goto' && Number.isFinite(d.sheet)) {
-      jumpToSheet(Number(d.sheet));
+    if (d.type === 'minpeter-book:goto' && Number.isInteger(d.sheet)) {
+      jumpToSheet(d.sheet);
     } else if (d.type === 'minpeter-book:open-lightbox') {
-      setLightboxOpen(true, Number.isFinite(d.sheet) ? Number(d.sheet) : state.currentSheet);
+      setLightboxOpen(true, Number.isInteger(d.sheet) ? d.sheet : state.currentSheet);
     } else if (d.type === 'minpeter-book:toggle-grid') {
       setGridOpen(d.open !== undefined ? !!d.open : !uxState.gridOpen);
     } else if (d.type === 'minpeter-book:theme' && (d.theme === 'dark' || d.theme === 'light')) {
@@ -5455,16 +5321,27 @@
   });
 
   window.addEventListener('keydown', (e) => {
+    const tgt = e.target;
+    const isTextInput = !!(tgt && (
+      tgt.isContentEditable ||
+      (tgt.tagName && /^(INPUT|TEXTAREA|SELECT)$/i.test(tgt.tagName))
+    ));
+    const isActionEl = !!(tgt && tgt.tagName && /^(BUTTON|A)$/i.test(tgt.tagName));
+    const hasMod = e.metaKey || e.ctrlKey || e.altKey;
     if (uxState.lbOpen) {
-      if (e.key === 'Escape' || e.key === 'l' || e.key === 'L') { e.preventDefault(); setLightboxOpen(false); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); if (uxState.lbIdx < MONOGRAPH_SPREADS.length - 1) { renderLightbox(uxState.lbIdx + 1); window.__book.goToSpread(uxState.lbIdx); } }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); if (uxState.lbIdx > 0) { renderLightbox(uxState.lbIdx - 1); window.__book.goToSpread(uxState.lbIdx); } }
+      if (e.key === 'Escape') { e.preventDefault(); setLightboxOpen(false); }
+      else if (!isTextInput && !hasMod && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); setLightboxOpen(false); }
+      else if (!isTextInput && !hasMod && e.key === 'ArrowRight') { e.preventDefault(); if (uxState.lbIdx < MONOGRAPH_SPREADS.length - 1) { renderLightbox(uxState.lbIdx + 1); window.__book.goToSpread(uxState.lbIdx); } }
+      else if (!isTextInput && !hasMod && e.key === 'ArrowLeft') { e.preventDefault(); if (uxState.lbIdx > 0) { renderLightbox(uxState.lbIdx - 1); window.__book.goToSpread(uxState.lbIdx); } }
       return;
     }
     if (uxState.gridOpen) {
-      if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') { e.preventDefault(); setGridOpen(false); }
+      if (e.key === 'Escape') { e.preventDefault(); setGridOpen(false); }
+      else if (!isTextInput && !hasMod && (e.key === 'g' || e.key === 'G')) { e.preventDefault(); setGridOpen(false); }
       return;
     }
+    if (isTextInput || hasMod) return;
+    if (e.key === ' ' && isActionEl) return;
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); startAnimatedTurn(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); startAnimatedTurn(-1); }
     else if (e.key === 'o' || e.key === 'O') setOrbitMode(!state.orbitMode);
@@ -5639,7 +5516,7 @@
     engine = new BookWebGLEngine(document.getElementById('glCanvas'));
     engine.initNormalMaps();
     for (let i = 0; i < sheets.length; i++) {
-      if (sheets[i].painted) engine.uploadOrUpdateSheet(i, sheets[i]);
+      if (sheets[i].paintedSig) engine.uploadOrUpdateSheet(i, sheets[i]);
     }
     engine.registerProtrudingTabs(getAllProtrudingItems(), protrudingEls);
     return engine;
@@ -6098,7 +5975,7 @@
     ]);
 
     // Phase 1: ONLY fetch the 7 tiny hero cover + tab assets (~98 KB total!) — zero bandwidth contention!
-    const HERO_KEYS = ['buckram', 'caliper', 'foreEdge', 'paperBright', 'paperObsidian', 'vellumGrain', 'polaroidMount', 'ticketX3', 'boarding', 'fabricTab'];
+    const HERO_KEYS = ['buckram', 'caliper', 'foreEdge', 'paperBright', 'paperObsidian', 'vellumGrain', 'polaroidMount', 'fabricTab'];
     const BG_KEYS = [
       'paperNormal', 'buckramNormal',
       's01L', 's01R', 's02L', 's02R', 's03L', 's03R', 's04L', 's04R', 's05L', 's05R', 's06L', 's06R', 's07L', 's07R', 's08L', 's08R', 's09L', 's09R', 's10L', 's10R', 's11L', 's11R', 's12L', 's12R', 's13L', 's13R', 's14L', 's14R', 's15L', 's15R', 's16L', 's16R', 's17L', 's17R', 's18L', 's18R', 's19L', 's19R', 's20L', 's20R', 's21L', 's21R', 's22L', 's22R', 's23L', 's23R', 'backCov',
@@ -6113,13 +5990,17 @@
       backHex: '#E3E4E2',
       paperHint: 'light',
     };
-    const initCoverUrl = qsInit.has('cover') ? qsInit.get('cover') : DEFAULT_COVER.url;
+    const rawCoverParam = qsInit.get('cover');
+    const safeCoverParam = rawCoverParam && /^\.\/assets\/(?!.*\.\.)[a-zA-Z0-9._/?=&-]+$/.test(rawCoverParam) ? rawCoverParam : null;
+    const rawBackHex = qsInit.get('backHex');
+    const safeBackHex = rawBackHex && /^#[0-9a-fA-F]{6}$/.test(rawBackHex) ? rawBackHex : null;
+    const initCoverUrl = safeCoverParam || DEFAULT_COVER.url;
     const initCoverPromise = initCoverUrl
       ? loadImage(initCoverUrl).then((img) => {
           customCoverState.img = img;
           customCoverState.url = initCoverUrl;
-          customCoverState.backHex = qsInit.get('backHex') || (qsInit.has('cover') ? '#181817' : DEFAULT_COVER.backHex);
-          customCoverState.paperHint = qsInit.get('paperHint') || (qsInit.has('cover') ? 'dark' : DEFAULT_COVER.paperHint);
+          customCoverState.backHex = safeBackHex || (safeCoverParam ? '#181817' : DEFAULT_COVER.backHex);
+          customCoverState.paperHint = qsInit.get('paperHint') === 'dark' || qsInit.get('paperHint') === 'light' ? qsInit.get('paperHint') : (safeCoverParam ? 'dark' : DEFAULT_COVER.paperHint);
         }).catch(() => {})
       : Promise.resolve();
     await Promise.all([heroFontsPromise, ...heroPromises, initCoverPromise]);
@@ -6209,9 +6090,8 @@
       eng.registerProtrudingTabs(getAllProtrudingItems(), protrudingEls);
     }
     lastTabsKey = '';
-    // Eagerly bake ONLY Sheet 1 (vellum) + Sheet 2 (first open spread) + vellum frosted underlays!
-    // Sheets 3..5 bake lazily in idle slices (or synchronously via ensureSheetReady() if jumped to early!)
-    repaintSheetsWhenIdle([0, 1, 2, 3], false);
+    // Eagerly bake Sheet 0–3 plus any partially painted deep-link wave-1 sheets once restKeys land!
+    repaintSheetsWhenIdle([...new Set([0, 1, 2, 3, ...wave1Sheets])], false);
     eng.canvas.style.visibility = 'hidden';
     try {
       eng.warmup();

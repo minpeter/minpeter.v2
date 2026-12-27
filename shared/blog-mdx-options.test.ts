@@ -68,4 +68,31 @@ describe("blogMdxOptions", () => {
     expect(renderedBody).not.toContain("**");
     expect(renderedBody).not.toContain("~~");
   });
+
+  it("keeps Korean single-tilde date ranges as plain text without rendering <del>", async () => {
+    const { compile } = fumadocsRequire("@mdx-js/mdx") as {
+      compile: (
+        source: string,
+        options: Awaited<ReturnType<typeof blogMdxOptions>>
+      ) => Promise<{ value: string | Uint8Array }>;
+    };
+    const options = await blogMdxOptions();
+
+    const sample = [
+      "제주도 2/23~25, 그리고 한 달 뒤 3/23~25에 다시 갔다.",
+      "",
+      "대전 빵 축제는 10/17~18, 충북은 11/21~22 일정이었다.",
+    ].join("\n");
+
+    const compiled = String((await compile(sample, options)).value);
+    const bodyStart = compiled.indexOf("function _createMdxContent");
+    expect(bodyStart).toBeGreaterThan(-1);
+
+    const renderedBody = compiled.slice(bodyStart);
+    expect(renderedBody).not.toContain("_components.del");
+    expect(renderedBody).toContain("2/23~25");
+    expect(renderedBody).toContain("3/23~25");
+    expect(renderedBody).toContain("10/17~18");
+    expect(renderedBody).toContain("11/21~22");
+  });
 });

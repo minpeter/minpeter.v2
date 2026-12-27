@@ -1,5 +1,6 @@
 "use client";
 
+import { Dialog, DialogContent, DialogTitle } from "@ui-sdk/react/dialog";
 import { BookOpen, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -68,6 +69,7 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
   const [viewerSrc, setViewerSrc] = useState<string | null>(null);
   const [activeSpread, setActiveSpread] = useState<BookSpreadItem | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -98,7 +100,10 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== window.location.origin) {
+      if (
+        event.origin !== window.location.origin ||
+        event.source !== iframeRef.current?.contentWindow
+      ) {
         return;
       }
       const data = event.data as
@@ -133,21 +138,6 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!activeSpread) {
-      return;
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveSpread(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [activeSpread]);
-
   const toggleMode = useCallback(() => {
     setAutoFallback(false);
     setMode((prev) => {
@@ -169,6 +159,7 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
       const idx = Number.parseInt(raw, 10);
       const found = BOOK_2026_SPREADS[idx];
       if (found) {
+        lastTriggerRef.current = event.currentTarget;
         setActiveSpread(found);
       }
     },
@@ -178,6 +169,14 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
   const handleCloseSpread = useCallback(() => {
     setActiveSpread(null);
   }, []);
+
+  const handleModalOpenChange = useCallback((open: boolean) => {
+    if (!open) {
+      setActiveSpread(null);
+    }
+  }, []);
+
+  const getLastTrigger = useCallback(() => lastTriggerRef.current, []);
 
   const toggleButton = (
     <button
@@ -289,39 +288,40 @@ export function Book2026Stage({ copy }: { copy: Book2026Copy }) {
         </section>
       )}
 
-      {activeSpread ? (
-        <div
-          aria-label={activeSpread.title}
-          aria-modal="true"
-          className="book2026-modal"
-          role="dialog"
-        >
-          <div className="book2026-modal-bar">
-            <div>
-              <strong>{activeSpread.title}</strong>
-              {" · "}
-              <span>{activeSpread.stock}</span>
-            </div>
-            <button
-              className="book2026-modal-close"
-              onClick={handleCloseSpread}
-              type="button"
-            >
-              {copy.closeViewer}
-            </button>
-          </div>
-          <div className="book2026-modal-stage">
-            <Image
-              alt={activeSpread.title}
-              className="book2026-modal-img"
-              height={activeSpread.aspectRatio === "single" ? 1380 : 1454}
-              src={activeSpread.image}
-              unoptimized
-              width={activeSpread.aspectRatio === "single" ? 1000 : 2100}
-            />
-          </div>
-        </div>
-      ) : null}
+      <Dialog onOpenChange={handleModalOpenChange} open={activeSpread !== null}>
+        <DialogContent className="book2026-modal" finalFocus={getLastTrigger}>
+          {activeSpread ? (
+            <>
+              <div className="book2026-modal-bar">
+                <div>
+                  <DialogTitle className="book2026-modal-title">
+                    {activeSpread.title}
+                  </DialogTitle>
+                  {" · "}
+                  <span>{activeSpread.stock}</span>
+                </div>
+                <button
+                  className="book2026-modal-close"
+                  onClick={handleCloseSpread}
+                  type="button"
+                >
+                  {copy.closeViewer}
+                </button>
+              </div>
+              <div className="book2026-modal-stage">
+                <Image
+                  alt={activeSpread.title}
+                  className="book2026-modal-img"
+                  height={activeSpread.aspectRatio === "single" ? 1380 : 1454}
+                  src={activeSpread.image}
+                  unoptimized
+                  width={activeSpread.aspectRatio === "single" ? 1000 : 2100}
+                />
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
