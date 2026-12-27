@@ -18,9 +18,9 @@ export interface BookSpreadItem {
 }
 
 export const BOOK_2026_VIEWER_URL =
-  "/assets/book-2026/viewer.html?embed=1&v=10";
+  "/assets/book-2026/viewer.html?embed=1&v=11";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=10";
+  "/assets/book-2026/viewer.html?bare=1&v=11";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -36,7 +36,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     ],
     num: "00",
     stock: "Frosted vellum board",
-    subtitle: "Click or drag to open — 21 spreads, 59 scraps",
+    subtitle: "Click or drag to open — 22 spreads, 59 scraps",
     thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-00.webp",
     title: "00 · Cover",
   },
@@ -431,25 +431,41 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
     aspectRatio: "spread",
     hash: "#s21",
-    id: "epilogue",
-    image: "/assets/book-2026/assets/spreads-v8/S21-spread.webp?v=8981186",
+    id: "books",
+    image: "/assets/book-2026/assets/spreads-v8/S21-spread.webp?v=8981189",
     index: 21,
+    links: [
+      { href: "https://minpeter.com/blog/2026-retro", label: "2026 Retro" },
+    ],
+    num: "21",
+    stock: "Folded archival editorial",
+    subtitle:
+      "Rendezvous with Rama · Wind-Up Bird 2 · Pride & Prejudice · Night Pharmacy · 신 퇴마록 신세편 1·2·3",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-21.webp?v=8981189",
+    title: "21 · Reading Log · 올해의 책",
+  },
+  {
+    aspectRatio: "spread",
+    hash: "#s22",
+    id: "epilogue",
+    image: "/assets/book-2026/assets/spreads-v8/S22-spread.webp?v=8981189",
+    index: 22,
     links: [
       { href: "https://minpeter.com/blog", label: "Blog" },
       { href: "https://minpeter.com/resume", label: "Resume" },
     ],
-    num: "21",
+    num: "22",
     stock: "Vintage ivory folio",
     subtitle: "TLA-ts · Tokscale · golden-hour Seoul · into 2027",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-21.webp?v=8981186",
-    title: "21 · Closing Folio",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-22.webp?v=8981189",
+    title: "22 · Closing Folio",
   },
   {
     aspectRatio: "single",
     hash: "#back",
     id: "back",
     image: "/assets/book-2026/assets/spreads-v8/back-cover.webp",
-    index: 22,
+    index: 23,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
       { href: "https://github.com/minpeter", label: "GitHub @minpeter" },
@@ -458,11 +474,11 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
         label: "Hugging Face @minpeter",
       },
     ],
-    num: "22",
+    num: "23",
     stock: "Frosted vellum board",
     subtitle:
       "35 public repos · 17,643 commits · 17 HF models · 82 OSS PRs · minpeter.com",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-22.webp?v=8981186",
-    title: "22 · Back Cover",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-23.webp?v=8981189",
+    title: "23 · Back Cover",
   },
 ];
