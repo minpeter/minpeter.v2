@@ -18,9 +18,9 @@ export interface BookSpreadItem {
 }
 
 export const BOOK_2026_VIEWER_URL =
-  "/assets/book-2026/viewer.html?embed=1&v=11";
+  "/assets/book-2026/viewer.html?embed=1&v=12";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=11";
+  "/assets/book-2026/viewer.html?bare=1&v=12";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -36,7 +36,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     ],
     num: "00",
     stock: "Frosted vellum board",
-    subtitle: "Click or drag to open — 22 spreads, 59 scraps",
+    subtitle: "Click or drag to open — 23 spreads, 59 scraps",
     thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-00.webp",
     title: "00 · Cover",
   },
@@ -447,25 +447,41 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
     aspectRatio: "spread",
     hash: "#s22",
-    id: "epilogue",
-    image: "/assets/book-2026/assets/spreads-v8/S22-spread.webp?v=8981189",
+    id: "wallet",
+    image: "/assets/book-2026/assets/spreads-v8/S22-spread.webp?v=8981190",
     index: 22,
+    links: [
+      { href: "https://minpeter.com/blog/2026-retro", label: "2026 Retro" },
+    ],
+    num: "22",
+    stock: "Cool concrete grey fold",
+    subtitle:
+      "10 boarding passes (5 round trips) · 9 event & speaker passes · YVY Home Key · Clipper · Suica · PASMO · LinkedIn",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-22.webp?v=8981190",
+    title: "22 · Wallet Archive · 패스와 탑승권",
+  },
+  {
+    aspectRatio: "spread",
+    hash: "#s23",
+    id: "epilogue",
+    image: "/assets/book-2026/assets/spreads-v8/S23-spread.webp?v=8981190",
+    index: 23,
     links: [
       { href: "https://minpeter.com/blog", label: "Blog" },
       { href: "https://minpeter.com/resume", label: "Resume" },
     ],
-    num: "22",
+    num: "23",
     stock: "Vintage ivory folio",
     subtitle: "TLA-ts · Tokscale · golden-hour Seoul · into 2027",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-22.webp?v=8981189",
-    title: "22 · Closing Folio",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-23.webp?v=8981190",
+    title: "23 · Closing Folio",
   },
   {
     aspectRatio: "single",
     hash: "#back",
     id: "back",
     image: "/assets/book-2026/assets/spreads-v8/back-cover.webp",
-    index: 23,
+    index: 24,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
       { href: "https://github.com/minpeter", label: "GitHub @minpeter" },
@@ -474,11 +490,11 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
         label: "Hugging Face @minpeter",
       },
     ],
-    num: "23",
+    num: "24",
     stock: "Frosted vellum board",
     subtitle:
       "35 public repos · 17,643 commits · 17 HF models · 82 OSS PRs · minpeter.com",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-23.webp?v=8981189",
-    title: "23 · Back Cover",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-24.webp?v=8981190",
+    title: "24 · Back Cover",
   },
 ];
