@@ -7,6 +7,7 @@ const columnClasses = {
   four: "grid-cols-2 sm:grid-cols-4",
   overview:
     "grid-cols-1 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,0.75fr)]",
+  three: "grid-cols-1 sm:grid-cols-3",
   two: "grid-cols-1 sm:grid-cols-2",
 } as const;
 

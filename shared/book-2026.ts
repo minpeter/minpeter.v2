@@ -17,9 +17,9 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=8";
+export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=9";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=8";
+  "/assets/book-2026/viewer.html?bare=1&v=9";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -35,7 +35,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     ],
     num: "00",
     stock: "Frosted vellum board",
-    subtitle: "Click or drag to open — 20 spreads, 59 scraps",
+    subtitle: "Click or drag to open — 21 spreads, 59 scraps",
     thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-00.webp",
     title: "00 · Cover",
   },
@@ -60,7 +60,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s02",
     id: "ignition",
-    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981184",
+    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981186",
     index: 2,
     links: [
       {
@@ -77,7 +77,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "5mm archival grid",
     subtitle:
       "vLLM retrospective (PR merged Aug 2025) · plugsuits · first RL run · Jeju ×2 · Ignition 2026",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981184",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981186",
     title: "02 · Jan–Feb · 3× Mad & First RL",
   },
   {
@@ -414,25 +414,41 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
     aspectRatio: "spread",
     hash: "#s20",
-    id: "epilogue",
-    image: "/assets/book-2026/assets/spreads-v8/S20-spread.webp",
+    id: "drinks",
+    image: "/assets/book-2026/assets/spreads-v8/S20-spread.webp?v=8981187",
     index: 20,
+    links: [
+      { href: "https://minpeter.com/blog/2026-retro", label: "2026 Retro" },
+    ],
+    num: "20",
+    stock: "Obsidian fiber felt",
+    subtitle:
+      "Textbook Pinot Noir · Domaine Carneros · VYV 6-bottle shelf · The Balvenie 12·15·16 · Tokyo, Seoul & Daejeon",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-20.webp?v=8981187",
+    title: "20 · After Hours · 술과 밤",
+  },
+  {
+    aspectRatio: "spread",
+    hash: "#s21",
+    id: "epilogue",
+    image: "/assets/book-2026/assets/spreads-v8/S21-spread.webp?v=8981186",
+    index: 21,
     links: [
       { href: "https://minpeter.com/blog", label: "Blog" },
       { href: "https://minpeter.com/resume", label: "Resume" },
     ],
-    num: "20",
+    num: "21",
     stock: "Vintage ivory folio",
     subtitle: "TLA-ts · Tokscale · golden-hour Seoul · into 2027",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-20.webp",
-    title: "20 · Closing Folio",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-21.webp?v=8981186",
+    title: "21 · Closing Folio",
   },
   {
     aspectRatio: "single",
     hash: "#back",
     id: "back",
     image: "/assets/book-2026/assets/spreads-v8/back-cover.webp",
-    index: 21,
+    index: 22,
     links: [
       { href: "https://minpeter.com", label: "minpeter.com" },
       { href: "https://github.com/minpeter", label: "GitHub @minpeter" },
@@ -441,11 +457,11 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
         label: "Hugging Face @minpeter",
       },
     ],
-    num: "21",
+    num: "22",
     stock: "Frosted vellum board",
     subtitle:
       "35 public repos · 17,643 commits · 17 HF models · 82 OSS PRs · minpeter.com",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-21.webp",
-    title: "21 · Back Cover",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-22.webp?v=8981186",
+    title: "22 · Back Cover",
   },
 ];
