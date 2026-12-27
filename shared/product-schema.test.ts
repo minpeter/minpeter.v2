@@ -26,6 +26,7 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
           "@type": "Organization",
           name: "피터메이드 (PETERMADE)",
           sameAs: expect.arrayContaining([STORE_BRAND.smartStoreUrl]),
+          url: "https://minpeter.com/store",
         }),
       ])
     );
@@ -46,7 +47,10 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
     });
     expect(catalog["@graph"]).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ "@type": "ItemList" }),
+        expect.objectContaining({
+          "@type": "ItemList",
+          url: "https://minpeter.com/store",
+        }),
         expect.objectContaining({ "@type": "BreadcrumbList" }),
         expect.objectContaining({ "@type": "FAQPage" }),
       ])
@@ -82,6 +86,7 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
             url: "https://smartstore.naver.com/minpeter/products/13893892432",
           }),
           sku: "PM-SKB-01",
+          url: "https://minpeter.com/store/skateboard-stand",
           weight: expect.objectContaining({
             unitCode: "GRM",
             value: 205,

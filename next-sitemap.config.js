@@ -26,29 +26,34 @@ const COMMIT_PREFIX = "__COMMIT__";
 
 const PRODUCT_FALLBACK_LASTMOD = "2026-12-01T00:00:00.000Z";
 
+const storePathPattern = new RegExp(
+  `^(?:/(?:${locales.join("|")}))?/store(?:/|$)`,
+  "u"
+);
+
 const PRODUCT_SOURCE_FILES = {
-  "/products": [
+  "/store": [
     "shared/products.ts",
     "shared/product-schema.ts",
-    "app/[locale]/products/page.tsx",
+    "app/[locale]/store/page.tsx",
     "shared/i18n/ko.json",
     "shared/i18n/en.json",
     "shared/i18n/ja.json",
   ],
-  "/products/maru60": [
+  "/store/maru60": [
     "shared/products.ts",
     "shared/product-schema.ts",
     "shared/maru60-personal.ts",
-    "app/[locale]/products/[slug]/page.tsx",
+    "app/[locale]/store/[slug]/page.tsx",
     "shared/i18n/ko.json",
     "shared/i18n/en.json",
     "shared/i18n/ja.json",
   ],
-  "/products/skateboard-stand": [
+  "/store/skateboard-stand": [
     "shared/products.ts",
     "shared/product-schema.ts",
     "shared/skateboard-stand.ts",
-    "app/[locale]/products/[slug]/page.tsx",
+    "app/[locale]/store/[slug]/page.tsx",
     "shared/i18n/ko.json",
     "shared/i18n/en.json",
     "shared/i18n/ja.json",
@@ -112,7 +117,7 @@ function getPriority(path) {
   if (homepagePaths.has(path)) {
     return 1;
   }
-  if (path.includes("/products")) {
+  if (storePathPattern.test(path)) {
     return 0.85;
   }
   if (path.includes("/blog")) {
@@ -436,7 +441,11 @@ const config = {
     }
 
     const { basePath, locale } = parseLocalizedPath(path);
-    if (basePath === "/products/rule60-hhkb-unibody") {
+    if (
+      basePath === "/store/rule60-hhkb-unibody" ||
+      basePath === "/products" ||
+      basePath.startsWith("/products/")
+    ) {
       return null;
     }
 

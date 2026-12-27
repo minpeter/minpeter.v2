@@ -18,14 +18,41 @@ for (const locale of ["ko", "en", "ja"]) {
     );
     expect(response.status()).toBe(308);
     const destination = new URL(response.headers().location, response.url());
-    expect(destination.pathname).toBe(`${prefix}/products/maru60`);
+    expect(destination.pathname).toBe(`${prefix}/store/maru60`);
     expect([...destination.searchParams]).toEqual([
       ...new URLSearchParams(query),
     ]);
+
+    const extraRedirects = [
+      [`${prefix}/products?ref=nav`, `${prefix}/store`],
+      [
+        `${prefix}/products/skateboard-stand?color=bone-white`,
+        `${prefix}/store/skateboard-stand`,
+      ],
+      [
+        `${prefix}/store/rule60-hhkb-unibody?${query}`,
+        `${prefix}/store/maru60`,
+      ],
+    ] as const;
+    const redirectResponses = await Promise.all(
+      extraRedirects.map(([legacyPath]) =>
+        request.get(legacyPath, { maxRedirects: 0 })
+      )
+    );
+    for (const [index, [, expectedPath]] of extraRedirects.entries()) {
+      const redirectResponse = redirectResponses[index];
+      expect(redirectResponse?.status()).toBe(308);
+      const target = new URL(
+        redirectResponse?.headers().location ?? "",
+        redirectResponse?.url()
+      );
+      expect(target.pathname).toBe(expectedPath);
+    }
+
     await page.goto(`${prefix}/products/rule60-hhkb-unibody?${query}`);
     await expect(page).toHaveURL(
       (url) =>
-        url.pathname === `${prefix}/products/maru60` &&
+        url.pathname === `${prefix}/store/maru60` &&
         url.searchParams.get("angle") === "270" &&
         url.searchParams.get("campaign") === "redirect-test"
     );
@@ -42,9 +69,9 @@ for (const locale of ["ko", "en", "ja"]) {
     ).toBeChecked();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `https://minpeter.com${prefix}/products/maru60`
+      `https://minpeter.com${prefix}/store/maru60`
     );
-    await page.goto(`${prefix}/products/maru60`);
+    await page.goto(`${prefix}/store/maru60`);
     await expect(detail).toHaveCount(1);
     await expect(detail.getByTestId("product-customizer")).toBeVisible();
     await expect(
@@ -62,6 +89,6 @@ test("explicit Korean legacy prefix redirects before canonical locale normalizat
   );
   expect(response.status()).toBe(308);
   const target = new URL(response.headers().location, response.url());
-  expect(target.pathname).toBe("/ko/products/maru60");
+  expect(target.pathname).toBe("/ko/store/maru60");
   expect(target.searchParams.get("angle")).toBe("90");
 });

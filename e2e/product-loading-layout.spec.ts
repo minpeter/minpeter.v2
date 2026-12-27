@@ -117,7 +117,7 @@ for (const viewport of [
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(
-        `${prefix}/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail`
+        `${prefix}/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail`
       );
       const status = page.locator(".store-custom-preview").getByRole("status");
       await expect(status).toHaveText(labels.ready, { timeout: 15_000 });
@@ -229,7 +229,7 @@ for (const width of [390, 1023, 1024, 1440]) {
   }, testInfo) => {
     await page.setViewportSize({ height: desktopHeight(width), width });
     await page.goto(
-      "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+      "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
     );
     const status = page.locator(".store-custom-preview").getByRole("status");
     await expect(status).toHaveText(englishLabels.ready, { timeout: 15_000 });
@@ -294,7 +294,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ height: desktopHeight(width), width });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(
-      "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+      "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
     );
     const status = page.locator(".store-custom-preview").getByRole("status");
     await expect(status).toHaveText(englishLabels.ready, { timeout: 15_000 });
@@ -366,7 +366,7 @@ for (const frame of Array.from({ length: 12 }, (_, index) => index)) {
       await page.setViewportSize({ height: desktopHeight(width), width });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(
-        "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+        "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
       );
       const spin = page.getByTestId("product-spin");
       await expect(spin).toHaveAttribute("data-ready-count", "12", {
@@ -427,7 +427,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ height: desktopHeight(width), width });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(
-      "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+      "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
     );
     const spin = page.getByTestId("product-spin");
     await expect(spin).toHaveAttribute("data-ready-count", "12", {
@@ -492,7 +492,7 @@ for (const scenario of [
       await page.setViewportSize({ height: 900, width: scenario.from });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(
-        "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+        "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
       );
       const spin = page.getByTestId("product-spin");
       await expect(spin).toHaveAttribute("data-ready-count", "12", {
@@ -553,7 +553,7 @@ test("offscreen selected render cancels pending work and resumes the same outlin
 }, testInfo) => {
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto(
-    "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+    "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
   );
   const spin = page.getByTestId("product-spin");
   await expect(spin).toHaveAttribute("data-ready-count", "12", {
@@ -614,7 +614,7 @@ test("missing selected frame uses terminal partial fallback and exact-angle retr
 }, testInfo) => {
   await page.setViewportSize({ height: 900, width: 1440 });
   await page.goto(
-    "/en/products/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
+    "/en/store/maru60?housing=ash-gray&keycaps=nicepbt-bow-retail"
   );
   const spin = page.getByTestId("product-spin");
   await expect(spin).toHaveAttribute("data-ready-count", "12", {
@@ -652,7 +652,7 @@ for (const width of [390, 768, 1440, 1920]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ height: 1000, width });
-    await page.goto("/en/products/maru60");
+    await page.goto("/en/store/maru60");
     await expect(
       page.getByRole("heading", { level: 1, name: "MARU60 DIY KIT" })
     ).toBeVisible();
@@ -689,7 +689,7 @@ test("borderless detail keeps the product sticky while the page scrolls through 
 }, testInfo) => {
   await page.setViewportSize({ height: 900, width: 1440 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en/products/maru60");
+  await page.goto("/en/store/maru60");
   await expect(
     page.getByRole("heading", { level: 1, name: "MARU60 DIY KIT" })
   ).toBeVisible();

@@ -1056,11 +1056,9 @@ export function BusinessCard3D({ copy }: { copy: BusinessCardCopy }) {
                   <span className={styles.linkLabel}>X</span>
                   <span className={styles.linkValue}>x.com/minpeter</span>
                 </a>
-                <Link className={styles.cardLink} href="/products">
+                <Link className={styles.cardLink} href="/store">
                   <span className={styles.linkLabel}>PETERMADE</span>
-                  <span className={styles.linkValue}>
-                    minpeter.com/products
-                  </span>
+                  <span className={styles.linkValue}>minpeter.com/store</span>
                 </Link>
               </nav>
             </div>

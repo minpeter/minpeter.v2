@@ -133,7 +133,7 @@ describe("Proxy locale detection", () => {
     for (const path of [
       "/blog",
       "/blog/ai-sdk",
-      "/products",
+      "/store",
       "/english",
       "/jam",
     ]) {

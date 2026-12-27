@@ -48,8 +48,8 @@ test.describe("blog routes found by responsive QA", () => {
     "/blog/%EC%95%84%EB%AC%B4%EA%B1%B0%EB%82%98",
     "/blog/a%2Fb",
     "/blog/ai-sdk/extra",
-    "/products/does-not-exist",
-    "/en/products/does-not-exist",
+    "/store/does-not-exist",
+    "/en/store/does-not-exist",
   ]) {
     it(`unknown path ${path} responds with HTTP 404`, async ({ page }) => {
       const response = await page.goto(path);
@@ -58,7 +58,7 @@ test.describe("blog routes found by responsive QA", () => {
     });
   }
 
-  for (const path of ["/blog/ai-sdk", "/en/blog/ai-sdk", "/products/maru60"]) {
+  for (const path of ["/blog/ai-sdk", "/en/blog/ai-sdk", "/store/maru60"]) {
     it(`known path ${path} still responds with HTTP 200`, async ({
       request,
     }) => {
@@ -80,7 +80,7 @@ test.describe("blog routes found by responsive QA", () => {
       .toBeGreaterThan(0);
   });
 
-  it("soft-navigating out of /products restores light theme tokens, theme-color, main width, and theme toggle", async ({
+  it("soft-navigating out of /store restores light theme tokens, theme-color, main width, and theme toggle", async ({
     page,
   }) => {
     const readThemeColors = () =>
@@ -107,7 +107,7 @@ test.describe("blog routes found by responsive QA", () => {
         subtree: true,
       });
     });
-    await page.goto("/products", { waitUntil: "networkidle" });
+    await page.goto("/store", { waitUntil: "networkidle" });
     const toggle = page.locator("[data-theme-toggle]");
     await expect(toggle).toBeHidden();
     await expect.poll(readThemeColors).toEqual(["#000000"]);
@@ -188,7 +188,7 @@ test.describe("touch targets", () => {
 
   for (const [path, name] of [
     ["/blog/ai-sdk", "글 목록으로"],
-    ["/products", "minpeter"],
+    ["/store", "minpeter"],
     ["/resume", "홈으로"],
     ["/blog/does-not-exist", "글 목록으로"],
   ] as const) {

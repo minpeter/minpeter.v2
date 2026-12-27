@@ -22,7 +22,7 @@ const metadataFor = (slug: string) =>
     params: Promise.resolve({ locale: mockLocale, slug }),
   } as Parameters<typeof generateMetadata>[0]);
 
-describe("app/[locale]/products/[slug]/page.tsx generateMetadata", () => {
+describe("app/[locale]/store/[slug]/page.tsx generateMetadata", () => {
   it.each([
     ["ko", "/og/not-found"],
     ["en", "/en/og/not-found"],

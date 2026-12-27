@@ -10,7 +10,7 @@
 - **Brand:** 피터메이드 (PETERMADE)
 - **Legal business / Manufacturer:** 피터앤코 (대표 민웅기 / Woonggi Min, 개인사업자, 대한민국)
 - **Maker handle:** minpeter
-- **Official website / Product catalog:** https://minpeter.com/products
+- **Official website / Product catalog:** https://minpeter.com/store
 - **Official Naver Smart Store:** https://smartstore.naver.com/minpeter
 - **GitHub:** https://github.com/minpeter
 - **X:** https://x.com/minpeter
@@ -21,7 +21,7 @@
 
 ## 2. Product 1 — 피터메이드 스케이트보드 거치대 (Skateboard Stand · `PM-SKB-01`)
 
-- **Web page:** https://minpeter.com/products/skateboard-stand (also `/en/products/skateboard-stand`, `/ja/products/skateboard-stand`)
+- **Web page:** https://minpeter.com/store/skateboard-stand (also `/en/store/skateboard-stand`, `/ja/store/skateboard-stand`)
 - **Naver Smart Store listing:** https://smartstore.naver.com/minpeter/products/13893892432
 - **Category:** 무타공 스케이트보드 바닥 자립형 거치대 / 8인치 보드 플로어 스탠드
 - **Price:** 할인가 ₩25,000 (정가 ₩29,000)
@@ -50,7 +50,7 @@
 
 ## 3. Product 2 — 피터메이드 MARU60 DIY Kit (발매 예정)
 
-- **Web page:** https://minpeter.com/products/maru60 (also `/en/products/maru60`, `/ja/products/maru60`)
+- **Web page:** https://minpeter.com/store/maru60 (also `/en/store/maru60`, `/ja/store/maru60`)
 - **Open-source print files (CC BY-NC 4.0):** https://github.com/minpeter/maru60 (개인·비상업 용도만 가능, 판매 불가)
 - **Status:** 발매 예정 (스마트스토어 `https://smartstore.naver.com/minpeter` 알림받기 가능, 현재 사전예약/판매 미개시)
 - **Expected Retail Price Range:** ₩200,000 ~ ₩300,000

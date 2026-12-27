@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-const DETAIL = "/products/maru60";
+const DETAIL = "/store/maru60";
 const OG_ASSETS = "/assets/products/rule60-hhkb-unibody";
 
 test("OG player decodes and loops the latest six-second render", async ({
@@ -55,7 +55,7 @@ for (const width of [1440, 393, 320]) {
       const height = width === 1440 ? 900 : 852;
       await page.setViewportSize({ height, width });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto(`${prefix}/products`);
+      await page.goto(`${prefix}/store`);
       const grid = page.getByTestId("products-page");
       await expect(grid).toBeVisible();
       const columns = await grid.evaluate(

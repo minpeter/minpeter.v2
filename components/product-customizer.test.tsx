@@ -146,7 +146,7 @@ const ko = JSON.parse(readFileSync("shared/i18n/ko.json", "utf8")) as typeof en;
 const messages = { en, ja, ko };
 type Locale = keyof typeof messages;
 function ui(searchParams = "", locale: Locale = "en", gallery = props) {
-  window.history.replaceState(null, "", `/products/maru60${searchParams}`);
+  window.history.replaceState(null, "", `/store/maru60${searchParams}`);
   return (
     <NextIntlClientProvider
       locale={locale}
@@ -585,7 +585,7 @@ describe("ProductCustomizer availability and selection", () => {
     expect(params.get("campaign")).toBe("launch");
     expect(params.getAll("tag")).toEqual(["a", "b"]);
     expect(window.location.hash).toBe("#render");
-    expect(window.location.pathname).toBe("/products/maru60");
+    expect(window.location.pathname).toBe("/store/maru60");
     await traverse("back");
     params = new URLSearchParams(window.location.search);
     expect(params.get("campaign")).toBe("launch");

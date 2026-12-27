@@ -30,7 +30,7 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
         <Link
           aria-label={t("navigationLabel")}
           className="tap-target inline-flex rounded-sm"
-          href="/products"
+          href="/store"
         >
           <Image
             alt=""

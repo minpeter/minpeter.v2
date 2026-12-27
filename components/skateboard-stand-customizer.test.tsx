@@ -11,7 +11,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import RouteLoading from "@/app/[locale]/products/[slug]/loading";
+import RouteLoading from "@/app/[locale]/store/[slug]/loading";
 import en from "@/shared/i18n/en.json";
 import ja from "@/shared/i18n/ja.json";
 import { STAND_COLOR_OPTIONS } from "@/shared/skateboard-stand";
@@ -60,7 +60,7 @@ function renderCustomizer(searchParams = "", locale: Locale = "ko") {
   window.history.replaceState(
     null,
     "",
-    `/products/skateboard-stand${searchParams}`
+    `/store/skateboard-stand${searchParams}`
   );
   return render(
     <NextIntlClientProvider

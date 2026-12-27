@@ -12,14 +12,14 @@ const EN_HOME_URL = /\/en$/u;
 test.use({ locale: "ko-KR" });
 
 for (const savedLocale of ["en", "ja"] as const) {
-  test(`blog soft-nav stays Korean after visiting /${savedLocale}/products`, async ({
+  test(`blog soft-nav stays Korean after visiting /${savedLocale}/store`, async ({
     page,
   }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
 
     await page.goto("/");
-    await page.goto(`/${savedLocale}/products`);
+    await page.goto(`/${savedLocale}/store`);
     await expect(page.getByTestId("products-page")).toBeVisible();
     await page.goBack();
     await expect(page.getByTestId("home-page")).toBeVisible();

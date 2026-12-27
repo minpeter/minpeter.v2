@@ -20,7 +20,7 @@ const SECTIONS = [
   },
   {
     descriptionKey: "sections.products.description",
-    href: "/products",
+    href: "/store",
     titleKey: "sections.products.title",
   },
   {

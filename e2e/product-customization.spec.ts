@@ -56,7 +56,7 @@ const isValidated = (housing: string, keycaps: string) =>
       combination.housingId === housing && combination.keycapId === keycaps
   );
 
-const DETAIL = "/products/maru60";
+const DETAIL = "/store/maru60";
 const CUSTOM_FRAME =
   /\/assets\/products\/(?:rule60-hhkb-unibody\/customization|maru60\/assembled)\//u;
 const HOUSINGS = [

@@ -62,9 +62,9 @@ test.describe("instant soft-nav: home → recent post", () => {
   });
 });
 
-test.describe("instant soft-nav: products → detail", () => {
+test.describe("instant soft-nav: store → detail", () => {
   it("product detail commits under instant()", async ({ page }) => {
-    await page.goto("/products");
+    await page.goto("/store");
     const trigger = page.getByTestId("product-link-maru60");
     await expect(trigger).toBeVisible({ timeout: 20_000 });
 

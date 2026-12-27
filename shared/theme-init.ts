@@ -8,7 +8,7 @@ const THEME_COLORS = {
 /** Product store pages paint pure black regardless of the site theme. */
 const STORE_THEME_COLOR = "#000000";
 const STORE_PATH = new RegExp(
-  `^(?:/(?:${locales.join("|")}))?/products(?:/|$)`,
+  `^(?:/(?:${locales.join("|")}))?/store(?:/|$)`,
   "u"
 );
 let storeThemeColorHolds = 0;

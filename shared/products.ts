@@ -95,7 +95,7 @@ export const SKATEBOARD_STAND_OFFER = {
   weightGrams: 205,
 } as const;
 
-/** Display order on `/products`; add a product here plus `products.items.<key>` messages. */
+/** Display order on `/store`; add a product here plus `products.items.<key>` messages. */
 export const PRODUCTS: readonly Product[] = [
   {
     customizer: "maru60",

@@ -40,7 +40,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/[locale]/products/[slug]">
+  props: PageProps<"/[locale]/store/[slug]">
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const product = getProduct(slug);
@@ -66,7 +66,7 @@ export async function generateMetadata(
     },
     keywords: getProductKeywords(product.slug, locale),
     locale,
-    path: `/products/${product.slug}`,
+    path: `/store/${product.slug}`,
     title: t(`items.${product.key}.seoTitle`),
     video: product.preview?.video,
   });
@@ -506,9 +506,7 @@ async function ProductDetailContent({
   );
 }
 
-export default async function Page(
-  props: PageProps<"/[locale]/products/[slug]">
-) {
+export default async function Page(props: PageProps<"/[locale]/store/[slug]">) {
   const { locale: routeLocale, slug } = await props.params;
   const product = getProduct(slug);
 
