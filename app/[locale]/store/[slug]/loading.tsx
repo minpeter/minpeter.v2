@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-/** Product-neutral route fallback shared across `/products/[slug]` routes. */
+/** Product-neutral route fallback shared across `/store/[slug]` routes. */
 export default function Loading() {
   return (
     <div

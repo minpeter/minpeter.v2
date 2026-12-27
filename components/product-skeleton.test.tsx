@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import RouteLoading from "../app/[locale]/products/[slug]/loading";
-import ListLoading from "../app/[locale]/products/loading";
+import RouteLoading from "../app/[locale]/store/[slug]/loading";
+import ListLoading from "../app/[locale]/store/loading";
 import { ProductCustomizerSkeleton } from "./product-customizer-skeleton";
 
 afterEach(cleanup);

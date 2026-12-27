@@ -19,15 +19,16 @@ const transform = (path: string) =>
   );
 
 describe("next-sitemap.config.js", () => {
-  it("excludes redirected product URLs and publishes localized Maru60 alternates", () => {
+  it("excludes redirected store/product URLs and publishes localized Maru60 alternates", () => {
     for (const prefix of ["", "/ko", "/en", "/ja"]) {
+      expect(transform(`${prefix}/products`)).toBeNull();
+      expect(transform(`${prefix}/products/maru60`)).toBeNull();
       expect(transform(`${prefix}/products/rule60-hhkb-unibody`)).toBeNull();
-      const entry = transform(`${prefix}/products/maru60`);
-      expect(entry.loc).toBe(
-        `${prefix === "/ko" ? "" : prefix}/products/maru60`
-      );
+      expect(transform(`${prefix}/store/rule60-hhkb-unibody`)).toBeNull();
+      const entry = transform(`${prefix}/store/maru60`);
+      expect(entry.loc).toBe(`${prefix === "/ko" ? "" : prefix}/store/maru60`);
       expect(entry.alternateRefs.map((item) => item.href)).toContain(
-        "https://minpeter.com/products/maru60"
+        "https://minpeter.com/store/maru60"
       );
     }
   });
@@ -67,10 +68,10 @@ describe("next-sitemap.config.js", () => {
     }
   });
 
-  it("ranks product and blog paths above other pages and provides product lastmod", () => {
-    expect(transform("/products").priority).toBe(0.85);
-    expect(transform("/en/products/maru60").priority).toBe(0.85);
-    expect(transform("/products/skateboard-stand").lastmod).toBeDefined();
+  it("ranks store and blog paths above other pages and provides store lastmod", () => {
+    expect(transform("/store").priority).toBe(0.85);
+    expect(transform("/en/store/maru60").priority).toBe(0.85);
+    expect(transform("/store/skateboard-stand").lastmod).toBeDefined();
     expect(transform("/en/blog/post").priority).toBe(0.8);
     expect(transform("/en/show").priority).toBe(0.7);
   });

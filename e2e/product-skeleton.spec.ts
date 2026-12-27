@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import ListLoading from "../app/[locale]/products/loading";
+import ListLoading from "../app/[locale]/store/loading";
 import { ProductCustomizerSkeleton } from "../components/product-customizer-skeleton";
 import { Skeleton } from "../components/ui/skeleton";
 import en from "../shared/i18n/en.json" with { type: "json" };
@@ -195,7 +195,7 @@ for (const scenario of [
       page,
     }, testInfo) => {
       const prefix = scenario.locale === "ko" ? "" : `/${scenario.locale}`;
-      const path = `${prefix}/products/maru60`;
+      const path = `${prefix}/store/maru60`;
       // Keep inline server-stream boundary swaps working, but block the client bundle.
       // This captures the real unhydrated shell, not an injected imitation.
       const shellContext = await browser.newContext({
@@ -305,7 +305,7 @@ for (const scenario of [
       page,
     }, testInfo) => {
       const prefix = scenario.locale === "ko" ? "" : `/${scenario.locale}`;
-      await page.goto(`${prefix}/products/maru60`);
+      await page.goto(`${prefix}/store/maru60`);
       const ready = page
         .getByTestId("product-detail")
         .filter({ visible: true });
@@ -378,7 +378,7 @@ for (const scenario of [
       page,
     }, testInfo) => {
       await page.setViewportSize({ height: desktopHeight(width), width });
-      await page.goto(`${locale === "ko" ? "" : `/${locale}`}/products`);
+      await page.goto(`${locale === "ko" ? "" : `/${locale}`}/store`);
       const card = page.getByTestId("product-link-maru60");
       await expect(card).toBeVisible();
       await expect(
@@ -470,7 +470,7 @@ for (const width of [390, 1023, 1440]) {
       );
     });
     await page.setViewportSize({ height: 360, width });
-    await page.goto("/en/products");
+    await page.goto("/en/store");
     await expect(page.locator("html")).toHaveAttribute(
       "data-scroll-behavior",
       "smooth"
@@ -584,7 +584,7 @@ test("records initial spin transfer and cached catalog-to-detail reuse", async (
       requests.push(request.url());
     }
   });
-  await page.goto("/en/products");
+  await page.goto("/en/store");
   const card = page.getByTestId("product-link-maru60");
   const spin = card.getByTestId("product-spin");
   await expect(spin.locator("canvas")).toBeVisible({ timeout: 15_000 });
@@ -675,7 +675,7 @@ for (const width of [390, 1440]) {
       await delayed;
       await route.abort();
     });
-    await page.goto("/en/products/maru60", { waitUntil: "domcontentloaded" });
+    await page.goto("/en/store/maru60", { waitUntil: "domcontentloaded" });
     const thumb = page
       .getByTestId("keycap-thumbnail-nicepbt-bow-retail")
       .filter({ visible: true });
@@ -784,7 +784,7 @@ test("compares first-frame-only preload with a cold no-hint baseline", async ({
             frameRequests.push(request.url());
           }
         });
-        await page.route("**/en/products", async (route) => {
+        await page.route("**/en/store", async (route) => {
           const response = await route.fetch();
           const headers = response.headers();
           // Prevent a response-header hint from contaminating the no-hint arm.
@@ -821,7 +821,7 @@ test("compares first-frame-only preload with a cold no-hint baseline", async ({
             await route.continue();
           }
         );
-        await page.goto("/en/products", { waitUntil: "domcontentloaded" });
+        await page.goto("/en/store", { waitUntil: "domcontentloaded" });
         const spin = page
           .getByTestId("product-link-maru60")
           .getByTestId("product-spin");

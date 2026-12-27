@@ -1,4 +1,4 @@
-/* Product store (`/products`): full-bleed black, objects floating on it, mono labels.
+/* Product store (`/store`): full-bleed black, objects floating on it, mono labels.
    The dark token palette comes from base.css (`:root:has([data-store])`). */
 
 /* Tokens resolve on :root (Tailwind's --color-* reference them there), so the store's black page

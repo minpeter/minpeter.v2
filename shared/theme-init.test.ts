@@ -141,9 +141,9 @@ describe("applyStoredTheme", () => {
 
   it("starts store routes black before hydration and leaves other routes on the theme color", () => {
     for (const [path, color] of [
-      ["/products", "#000000"],
-      ["/en/products/maru60", "#000000"],
-      ["/products-archive", "#ffffff"],
+      ["/store", "#000000"],
+      ["/en/store/maru60", "#000000"],
+      ["/store-archive", "#ffffff"],
       ["/ja/blog", "#ffffff"],
     ] as const) {
       window.history.replaceState(null, "", path);

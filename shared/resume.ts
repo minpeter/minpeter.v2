@@ -25,7 +25,7 @@ export interface ResumeEntry {
   href?: string;
   name: string;
   /** Page on this site, used instead of `href`. */
-  path?: "/products/maru60";
+  path?: "/store/maru60";
   period: ResumePeriod;
 }
 
@@ -67,7 +67,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       {
         detail: "3D-printable HHKB keyboard case with a built-in wrist rest",
         name: "Maru60",
-        path: "/products/maru60",
+        path: "/store/maru60",
         period: { start: "2026-10" },
       },
       {

@@ -27,15 +27,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return createMetadata({
     description: t("products.description"),
-    image: createSectionImage(locale, "/products", title),
+    image: createSectionImage(locale, "/store", title),
     keywords: getCatalogKeywords(locale),
     locale,
-    path: "/products",
+    path: "/store",
     title,
   });
 }
 
-export default async function Page(props: PageProps<"/[locale]/products">) {
+export default async function Page(props: PageProps<"/[locale]/store">) {
   const { locale: routeLocale } = await props.params;
   const locale = resolveLocale(routeLocale);
   const messages = await getCachedMessages(locale);
@@ -73,7 +73,7 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
             aria-label={product.name}
             className="store-card"
             data-testid={`product-link-${product.slug}`}
-            href={`/products/${product.slug}`}
+            href={`/store/${product.slug}`}
             key={product.slug}
             prefetch
           >
@@ -119,7 +119,7 @@ export default async function Page(props: PageProps<"/[locale]/products">) {
               <dt className="store-label">
                 <Link
                   className="store-aeo-link"
-                  href={`/products/${product.slug}`}
+                  href={`/store/${product.slug}`}
                 >
                   {t(`products.items.${product.key}.displayName`)}
                 </Link>

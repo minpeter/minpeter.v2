@@ -28,7 +28,7 @@ const getBrandDescription = (locale: LocaleCode): string => {
 
 export function buildHomeJsonLd(locale: LocaleCode, description: string) {
   const homeUrl = absoluteUrl(getLocalizedPath(locale, "/"));
-  const productsUrl = absoluteUrl(getLocalizedPath(locale, "/products"));
+  const productsUrl = absoluteUrl(getLocalizedPath(locale, "/store"));
 
   return {
     "@context": "https://schema.org",
@@ -88,7 +88,7 @@ export function buildProductsCatalogJsonLd({
   productsLabel: string;
 }) {
   const homeUrl = absoluteUrl(getLocalizedPath(locale, "/"));
-  const catalogUrl = absoluteUrl(getLocalizedPath(locale, "/products"));
+  const catalogUrl = absoluteUrl(getLocalizedPath(locale, "/store"));
 
   const graph: Record<string, unknown>[] = [
     {
@@ -112,7 +112,7 @@ export function buildProductsCatalogJsonLd({
         description: item.description,
         name: item.name,
         position: index + 1,
-        url: absoluteUrl(getLocalizedPath(locale, `/products/${item.slug}`)),
+        url: absoluteUrl(getLocalizedPath(locale, `/store/${item.slug}`)),
       })),
       name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn}) — ${productsLabel}`,
       url: catalogUrl,
@@ -168,7 +168,7 @@ export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
         question: "피터메이드(PETERMADE)는 어떤 브랜드인가요?",
       },
       {
-        answer: `피터메이드 공식 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 주문할 수 있으며, 전체 제품 스펙과 3D 턴테이블 프리뷰는 공식 카탈로그(minpeter.com/products)에서 확인할 수 있습니다. 스케이트보드 거치대(${SKATEBOARD_STAND_OFFER.sku})는 할인가 ${standPrice}(정가 ${standListPrice}, 결제 후 3영업일 이내 발송)으로 판매 중이며, MARU60 DIY Kit는 발매 예정입니다.`,
+        answer: `피터메이드 공식 네이버 스마트스토어(smartstore.naver.com/minpeter)에서 주문할 수 있으며, 전체 제품 스펙과 3D 턴테이블 프리뷰는 공식 카탈로그(minpeter.com/store)에서 확인할 수 있습니다. 스케이트보드 거치대(${SKATEBOARD_STAND_OFFER.sku})는 할인가 ${standPrice}(정가 ${standListPrice}, 결제 후 3영업일 이내 발송)으로 판매 중이며, MARU60 DIY Kit는 발매 예정입니다.`,
         question: "피터메이드 제품은 어디에서 구매할 수 있나요?",
       },
       {
@@ -189,7 +189,7 @@ export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
       },
       {
         answer:
-          "公式Naver Smart Store（smartstore.naver.com/minpeter）で販売しており、製品仕様と3Dターンテーブルプレビューは公式カタログ（minpeter.com/ja/products）で確認できます。",
+          "公式Naver Smart Store（smartstore.naver.com/minpeter）で販売しており、製品仕様と3Dターンテーブルプレビューは公式カタログ（minpeter.com/ja/store）で確認できます。",
         question: "PETERMADEの製品はどこで購入できますか？",
       },
     ];
@@ -202,7 +202,7 @@ export function getBrandFaqs(locale: LocaleCode): readonly FaqEntry[] {
       question: "What is PETERMADE (피터메이드)?",
     },
     {
-      answer: `PETERMADE products are sold on the official Naver Smart Store (smartstore.naver.com/minpeter), with full specs and 3D turntable previews at minpeter.com/products. The Skateboard Stand (${SKATEBOARD_STAND_OFFER.sku}) is ${standPrice} KRW (ships within 3 business days), and the MARU60 DIY Kit is upcoming.`,
+      answer: `PETERMADE products are sold on the official Naver Smart Store (smartstore.naver.com/minpeter), with full specs and 3D turntable previews at minpeter.com/store. The Skateboard Stand (${SKATEBOARD_STAND_OFFER.sku}) is ${standPrice} KRW (ships within 3 business days), and the MARU60 DIY Kit is upcoming.`,
       question: "Where can I buy PETERMADE products?",
     },
   ];
@@ -230,9 +230,9 @@ export function buildProductDetailJsonLd({
   productsLabel: string;
 }) {
   const homeUrl = absoluteUrl(getLocalizedPath(locale, "/"));
-  const catalogUrl = absoluteUrl(getLocalizedPath(locale, "/products"));
+  const catalogUrl = absoluteUrl(getLocalizedPath(locale, "/store"));
   const productUrl = absoluteUrl(
-    getLocalizedPath(locale, `/products/${product.slug}`)
+    getLocalizedPath(locale, `/store/${product.slug}`)
   );
 
   const brand = {
@@ -521,7 +521,7 @@ export function buildBlogPostJsonLd({
                 alternateName: [...STORE_BRAND.alternateNames],
                 name: `${STORE_BRAND.name} (${STORE_BRAND.nameEn})`,
                 sameAs: [STORE_BRAND.smartStoreUrl],
-                url: absoluteUrl(getLocalizedPath(locale, "/products")),
+                url: absoluteUrl(getLocalizedPath(locale, "/store")),
               },
             }
           : {}),
