@@ -1,0 +1,20 @@
+[
+  {
+    "assets": {
+      "backDownload": "/assets/gyul/editions/088/GYUL-088-back.png",
+      "backWebp": "/assets/gyul/editions/088/back.webp",
+      "frontDownload": "/assets/gyul/editions/088/GYUL-088-front.png",
+      "frontWebp": "/assets/gyul/editions/088/front.webp",
+      "og": "/assets/gyul/editions/088/og.png"
+    },
+    "code": "GYL-088",
+    "edition": "088",
+    "editionNumber": 88,
+    "finish": "Iron Gray Metallic",
+    "fit": "BIC Slim (J23 / J3)",
+    "issuedAt": "2026-12-27T19:05:30+09:00",
+    "seed": 1130,
+    "sha256": "5c09e6c964da75ac8bbd88086f79f65e609402597ecde84f65469dc5c500b68d",
+    "status": "archived"
+  }
+]

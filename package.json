@@ -16,6 +16,7 @@
     "check:types": "tsc --noEmit",
     "dev": "portless minpeter next dev",
     "fmt": "ultracite fix",
+    "gyul:import": "python3 scripts/import-gyul-edition.py",
     "indexnow": "node scripts/notify-indexnow.mjs",
     "knip": "knip",
     "preview": "NEXT_PREVIEW=1 pnpm build && node scripts/preview.mjs",

@@ -58,6 +58,15 @@ const PRODUCT_SOURCE_FILES = {
     "shared/i18n/en.json",
     "shared/i18n/ja.json",
   ],
+  "/store/gyul": [
+    "shared/gyul-archive.ts",
+    "shared/gyul-editions.json",
+    "app/[locale]/store/gyul/page.tsx",
+    "app/[locale]/store/gyul/[edition]/page.tsx",
+    "shared/i18n/ko.json",
+    "shared/i18n/en.json",
+    "shared/i18n/ja.json",
+  ],
 };
 
 /** @type {Map<string, string | undefined> | null} */
@@ -71,15 +80,18 @@ let productLastmodCache = null;
  * @returns {string | undefined}
  */
 function getProductLastmod(basePath) {
-  const files = PRODUCT_SOURCE_FILES[basePath];
+  const lookupKey = basePath.startsWith("/store/gyul/")
+    ? "/store/gyul"
+    : basePath;
+  const files = PRODUCT_SOURCE_FILES[lookupKey];
   if (!files) {
     return;
   }
   if (productLastmodCache === null) {
     productLastmodCache = new Map();
   }
-  if (productLastmodCache.has(basePath)) {
-    return productLastmodCache.get(basePath);
+  if (productLastmodCache.has(lookupKey)) {
+    return productLastmodCache.get(lookupKey);
   }
   let resolved = PRODUCT_FALLBACK_LASTMOD;
   try {
@@ -104,7 +116,7 @@ function getProductLastmod(basePath) {
   } catch {
     // Non-git directories use PRODUCT_FALLBACK_LASTMOD.
   }
-  productLastmodCache.set(basePath, resolved);
+  productLastmodCache.set(lookupKey, resolved);
   return resolved;
 }
 
