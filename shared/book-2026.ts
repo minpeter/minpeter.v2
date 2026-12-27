@@ -17,9 +17,9 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=7";
+export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=8";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=7";
+  "/assets/book-2026/viewer.html?bare=1&v=8";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -246,13 +246,13 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s11",
     id: "stickers",
-    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981181",
+    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981185",
     index: 11,
     links: [{ href: "https://minpeter.com/show", label: "Showcase" }],
     num: "11",
     stock: "Charcoal felt",
     subtitle: "ThinkPad X1 lid · die-cut vinyls · field collectibles",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981181",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981185",
     title: "11 · Laptop Sticker Wall",
   },
   {
