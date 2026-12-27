@@ -17,9 +17,10 @@ export interface BookSpreadItem {
   readonly title: string;
 }
 
-export const BOOK_2026_VIEWER_URL = "/assets/book-2026/viewer.html?embed=1&v=9";
+export const BOOK_2026_VIEWER_URL =
+  "/assets/book-2026/viewer.html?embed=1&v=10";
 export const BOOK_2026_INLINE_VIEWER_URL =
-  "/assets/book-2026/viewer.html?bare=1&v=9";
+  "/assets/book-2026/viewer.html?bare=1&v=10";
 
 export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
   {
@@ -60,7 +61,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s02",
     id: "ignition",
-    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981186",
+    image: "/assets/book-2026/assets/spreads-v8/S02-spread.webp?v=8981188",
     index: 2,
     links: [
       {
@@ -77,7 +78,7 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     stock: "5mm archival grid",
     subtitle:
       "vLLM retrospective (PR merged Aug 2025) · plugsuits · first RL run · Jeju ×2 · Ignition 2026",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981186",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-02.webp?v=8981188",
     title: "02 · Jan–Feb · 3× Mad & First RL",
   },
   {
@@ -246,13 +247,13 @@ export const BOOK_2026_SPREADS: readonly BookSpreadItem[] = [
     aspectRatio: "spread",
     hash: "#s11",
     id: "stickers",
-    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981185",
+    image: "/assets/book-2026/assets/spreads-v8/S11-spread.webp?v=8981188",
     index: 11,
     links: [{ href: "https://minpeter.com/show", label: "Showcase" }],
     num: "11",
     stock: "Charcoal felt",
     subtitle: "ThinkPad X1 lid · die-cut vinyls · field collectibles",
-    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981185",
+    thumb: "/assets/book-2026/assets/spreads-v8/thumbs/thumb-11.webp?v=8981188",
     title: "11 · Laptop Sticker Wall",
   },
   {

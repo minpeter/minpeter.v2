@@ -1,0 +1,44 @@
+/* Borderless interactive 360° turntable for /blog/2026-retro.
+   Transparent RGBA WebP frames float directly on the page background in both
+   light and dark themes — no card surface, border, shadow, or accent tint. */
+
+.cat-box-spin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.75rem auto 2.25rem;
+}
+
+.cat-box-spin-stage {
+  width: min(100%, 540px);
+  background: transparent;
+}
+
+.cat-box-spin-turntable {
+  width: 100%;
+  cursor: ew-resize;
+  border-radius: 0.25rem;
+}
+
+.cat-box-spin-turntable:focus-visible {
+  outline: 1px solid var(--line-strong);
+  outline-offset: 4px;
+}
+
+.cat-box-spin-caption {
+  max-width: 100%;
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.cat-box-spin-readout {
+  white-space: nowrap;
+}
+
+.cat-box-spin-angle {
+  font-variant-numeric: tabular-nums;
+}
