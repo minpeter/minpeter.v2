@@ -4,6 +4,7 @@ import type { SpinLoaderConfig } from "./product-spin-loader";
 import {
   getFrameOrder,
   getSpinLoader,
+  resolveSpinLoaderConfig,
   SpinLoader,
 } from "./product-spin-loader";
 
@@ -553,5 +554,31 @@ describe("progressive spin loading", () => {
         .slice(before)
         .every((request) => !request.url.endsWith("/01.webp"))
     ).toBe(true);
+  });
+
+  it("decodes at native full resolution when configured and isolates cache key from preview loaders", async () => {
+    const previewConfig = resolveSpinLoaderConfig(
+      { ...config, basePath: "/assets/gyul-full", frameCount: 24 },
+      false
+    );
+    const fullConfig = resolveSpinLoaderConfig(
+      { ...config, basePath: "/assets/gyul-full", frameCount: 24 },
+      true
+    );
+    const previewLoader = getSpinLoader(previewConfig);
+    const fullLoader = getSpinLoader(fullConfig);
+    instances.add(previewLoader);
+    instances.add(fullLoader);
+
+    expect(previewLoader).not.toBe(fullLoader);
+    expect(previewLoader.isFullResolution).toBe(false);
+    expect(fullLoader.isFullResolution).toBe(true);
+    expect(getSpinLoader(fullConfig)).toBe(fullLoader);
+
+    fullLoader.setActive(Symbol("hero"), true);
+    finish(requests[0]);
+    await flush();
+    expect(bitmaps[0].width).toBe(1024);
+    expect(bitmaps[0].height).toBe(1536);
   });
 });

@@ -13,14 +13,34 @@ import {
 import type { ProductOutline } from "@/components/product-media-skeleton";
 import { ProductMediaSkeleton } from "@/components/product-media-skeleton";
 
-import { getSpinLoader } from "@/shared/product-spin-loader";
+import {
+  getSpinLoader,
+  resolveSpinLoaderConfig,
+} from "@/shared/product-spin-loader";
 import type { ProductSpin as ProductSpinData } from "@/shared/products";
 import { cn } from "@/shared/utils/tailwind";
 
 /** The shown frame steps one frame at a time toward the pointer's frame, at most this often. */
 const STEP_MS = 14;
+const COAST_SAMPLE_WINDOW_MS = 100;
+const COAST_MIN_DT_MS = 16;
+const COAST_MAX_IDLE_MS = 64;
+const COAST_MIN_VELOCITY_FPS = 6;
+const COAST_DURATION_SECONDS = 0.22;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function getCanvasContext(canvas: HTMLCanvasElement) {
+  try {
+    const wideGamut = canvas.getContext("2d", { colorSpace: "display-p3" });
+    if (wideGamut) {
+      return wideGamut;
+    }
+  } catch {
+    // Fall back to standard sRGB 2D context when Display P3 is unsupported.
+  }
+  return canvas.getContext("2d");
+}
 
 function subscribeReducedMotion(onChange: () => void) {
   const media = window.matchMedia(REDUCED_MOTION_QUERY);
@@ -36,6 +56,8 @@ interface ProductSpinProps {
   /** Accessible name; omit inside a link, where the spin is decorative hover-only motion. */
   alt?: string;
   className?: string;
+  /** Decode turntable frames at native resolution during interactive drags (skips 512px drag blur). */
+  fullResolutionInteractive?: boolean;
   initialAngle?: number;
   loadingOutlines?: readonly ProductOutline[];
   onAngleChange?: (degrees: number) => void;
@@ -58,9 +80,16 @@ function stepToward(from: number, to: number, count: number) {
   return Math.sign(diff);
 }
 
+/** Shortest circular distance in frames between `from` and `to`. */
+function circularDistance(from: number, to: number, count: number) {
+  const delta = Math.abs(to - from);
+  return Math.min(delta, count - delta);
+}
+
 export function ProductSpin({
   alt,
   className,
+  fullResolutionInteractive = false,
   initialAngle,
   loadingOutlines,
   onAngleChange,
@@ -96,8 +125,21 @@ export function ProductSpin({
   const id = useId();
   const token = useMemo(() => Symbol(id), [id]);
   const loader = useMemo(
-    () => getSpinLoader({ basePath, frameCount, frameSources, height, width }),
-    [basePath, frameCount, frameSources, height, width]
+    () =>
+      getSpinLoader(
+        resolveSpinLoaderConfig(
+          { basePath, frameCount, frameSources, height, width },
+          fullResolutionInteractive
+        )
+      ),
+    [
+      basePath,
+      frameCount,
+      frameSources,
+      fullResolutionInteractive,
+      height,
+      width,
+    ]
   );
   const version = useSyncExternalStore(
     loader.subscribe,
@@ -116,7 +158,12 @@ export function ProductSpin({
   const rafRef = useRef(0);
   const lastStepRef = useRef(0);
   const dragRef = useRef<{ startFrame: number; startX: number } | null>(null);
-  const touchDraggingRef = useRef(false);
+  const touchStateRef = useRef<{
+    boxWidth: number;
+    dragging: boolean;
+    samples: Array<{ t: number; x: number }>;
+  }>({ boxWidth: 0, dragging: false, samples: [] });
+  const coastStateRef = useRef<{ active: boolean }>({ active: false });
   const lastAppliedTargetAngleRef = useRef<number | undefined>(targetAngle);
 
   useEffect(() => {
@@ -189,7 +236,7 @@ export function ProductSpin({
     ) {
       return;
     }
-    const context = canvas.getContext("2d");
+    const context = getCanvasContext(canvas);
     if (!context) {
       return;
     }
@@ -197,8 +244,13 @@ export function ProductSpin({
       context.globalCompositeOperation = "copy";
       context.drawImage(nearest.bitmap, 0, 0, canvas.width, canvas.height);
       paintedBitmapRef.current = nearest.bitmap;
-      fullResolutionFrameRef.current = null;
-      setResolution("preview");
+      if (fullResolutionInteractive || loader.isFullResolution) {
+        fullResolutionFrameRef.current = nearest.index;
+        setResolution("full");
+      } else {
+        fullResolutionFrameRef.current = null;
+        setResolution("preview");
+      }
       setDisplayedFrame(nearest.index);
     } catch {
       // An unavailable bitmap must not erase the already painted frame or poster.
@@ -207,6 +259,7 @@ export function ProductSpin({
     active,
     displayedFrame,
     frame,
+    fullResolutionInteractive,
     inView,
     loader,
     loadingOutlines,
@@ -247,7 +300,7 @@ export function ProductSpin({
         if (cancelled || !canvas || frameRef.current !== frame) {
           return;
         }
-        const context = canvas.getContext("2d");
+        const context = getCanvasContext(canvas);
         if (!context) {
           return;
         }
@@ -280,9 +333,23 @@ export function ProductSpin({
     cancelAnimationFrame(rafRef.current);
     const tick = (now: number) => {
       if (frameRef.current === targetRef.current) {
+        coastStateRef.current.active = false;
         return;
       }
-      if (now - lastStepRef.current >= STEP_MS) {
+      const remaining = circularDistance(
+        frameRef.current,
+        targetRef.current,
+        frameCount
+      );
+      let interval = STEP_MS;
+      if (coastStateRef.current.active) {
+        if (remaining === 1) {
+          interval = 44;
+        } else if (remaining === 2) {
+          interval = 28;
+        }
+      }
+      if (now - lastStepRef.current >= interval) {
         lastStepRef.current = now;
         const next =
           (frameRef.current +
@@ -298,12 +365,14 @@ export function ProductSpin({
   }, [frameCount]);
 
   const aim = useCallback(
-    (target: number, report = true) => {
+    (target: number, report = true, coast = false) => {
+      coastStateRef.current.active = coast;
       targetRef.current = target;
       if (report) {
         onAngleChange?.((target / frameCount) * 360);
       }
       if (reducedMotion) {
+        coastStateRef.current.active = false;
         cancelAnimationFrame(rafRef.current);
         frameRef.current = target;
         setFrame(target);
@@ -322,7 +391,7 @@ export function ProductSpin({
       return;
     }
     lastAppliedTargetAngleRef.current = targetAngle;
-    if (reducedMotion || touchDraggingRef.current) {
+    if (reducedMotion || touchStateRef.current.dragging) {
       return;
     }
     const targetFrame =
@@ -351,6 +420,19 @@ export function ProductSpin({
         return;
       }
       const { width: boxWidth } = event.currentTarget.getBoundingClientRect();
+      if (boxWidth <= 0) {
+        return;
+      }
+      if (event.pointerType === "touch") {
+        touchStateRef.current.boxWidth = boxWidth;
+        const now = performance.now();
+        const { samples } = touchStateRef.current;
+        samples.push({ t: now, x: event.clientX });
+        const cutoff = now - COAST_SAMPLE_WINDOW_MS;
+        while (samples.length > 3 && samples[0].t < cutoff) {
+          samples.shift();
+        }
+      }
       const moved = Math.round(
         ((event.clientX - drag.startX) / boxWidth) * frameCount
       );
@@ -363,7 +445,11 @@ export function ProductSpin({
     (event: React.PointerEvent<HTMLDivElement>) => {
       setActive(true);
       if (event.pointerType === "touch") {
-        touchDraggingRef.current = true;
+        coastStateRef.current.active = false;
+        touchStateRef.current.dragging = true;
+        touchStateRef.current.samples = [
+          { t: performance.now(), x: event.clientX },
+        ];
         event.currentTarget.setPointerCapture(event.pointerId);
         dragRef.current = {
           startFrame: frameRef.current,
@@ -374,11 +460,58 @@ export function ProductSpin({
     []
   );
 
-  const handlePointerEnd = useCallback(() => {
-    touchDraggingRef.current = false;
-    setActive(false);
-    dragRef.current = null;
-  }, []);
+  const handlePointerEnd = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const wasTouchDragging = touchStateRef.current.dragging;
+      touchStateRef.current.dragging = false;
+      setActive(false);
+      dragRef.current = null;
+      const { boxWidth, samples } = touchStateRef.current;
+      touchStateRef.current.samples = [];
+      if (
+        !wasTouchDragging ||
+        reducedMotion ||
+        event.type === "pointercancel" ||
+        samples.length < 3 ||
+        boxWidth <= 0
+      ) {
+        return;
+      }
+      const [first] = samples;
+      const last = samples.at(-1);
+      if (!(first && last)) {
+        return;
+      }
+      const dt = last.t - first.t;
+      const now = performance.now();
+      if (
+        dt < COAST_MIN_DT_MS ||
+        dt > COAST_SAMPLE_WINDOW_MS * 1.2 ||
+        now - last.t > COAST_MAX_IDLE_MS
+      ) {
+        return;
+      }
+      const framesMoved = ((last.x - first.x) / boxWidth) * frameCount;
+      const velocityFps = (framesMoved / dt) * 1000;
+      if (Math.abs(velocityFps) < COAST_MIN_VELOCITY_FPS) {
+        return;
+      }
+      const maxCoast = Math.max(1, Math.floor(frameCount / 2));
+      const coastFrames = Math.max(
+        -maxCoast,
+        Math.min(maxCoast, Math.round(velocityFps * COAST_DURATION_SECONDS))
+      );
+      if (coastFrames !== 0) {
+        aim(
+          (((targetRef.current + coastFrames) % frameCount) + frameCount) %
+            frameCount,
+          true,
+          true
+        );
+      }
+    },
+    [aim, frameCount, reducedMotion]
+  );
 
   const handlePointerLeave = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {

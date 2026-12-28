@@ -20,8 +20,8 @@ describe("gyul-archive", () => {
     expect(edition088).toBeDefined();
     expect(edition088?.code).toBe("GYL-088");
     expect(edition088?.seed).toBe(1130);
-    expect(edition088?.turntable?.lighter.frameCount).toBe(12);
-    expect(edition088?.turntable?.sleeve.frameCount).toBe(12);
+    expect(edition088?.turntable?.lighter.frameCount).toBe(24);
+    expect(edition088?.turntable?.sleeve.frameCount).toBe(24);
 
     for (const edition of GYUL_EDITIONS) {
       for (const assetPath of Object.values(edition.assets)) {
@@ -46,7 +46,7 @@ describe("gyul-archive", () => {
     }
 
     const defaultSpin = getDefaultGyulSpin("lighter");
-    expect(defaultSpin.frameCount).toBe(12);
+    expect(defaultSpin.frameCount).toBe(24);
     expect(defaultSpin.width).toBe(1024);
     expect(defaultSpin.height).toBe(1536);
   });

@@ -23,7 +23,39 @@ export interface SpinLoaderConfig {
   /** Exact ordered manifest URLs, including version/hash query strings. */
   frameSources?: readonly string[];
   height: number;
+  /** Maximum decoded bitmap height in pixels (defaults to 768 for preview cards). */
+  maxDecodeHeight?: number;
+  /** Maximum decoded bitmap width in pixels (defaults to 512 for preview cards). */
+  maxDecodeWidth?: number;
   width: number;
+}
+
+const DEFAULT_MAX_DECODE_WIDTH = 512;
+const DEFAULT_MAX_DECODE_HEIGHT = 768;
+
+/** Build a consistent SpinLoaderConfig for full-resolution interactive stages vs preview cards. */
+export function resolveSpinLoaderConfig(
+  config: SpinLoaderConfig,
+  fullResolution = false
+): SpinLoaderConfig {
+  if (!fullResolution) {
+    return {
+      basePath: config.basePath,
+      frameCount: config.frameCount,
+      frameSources: config.frameSources,
+      height: config.height,
+      width: config.width,
+    };
+  }
+  return {
+    basePath: config.basePath,
+    frameCount: config.frameCount,
+    frameSources: config.frameSources,
+    height: config.height,
+    maxDecodeHeight: config.height,
+    maxDecodeWidth: config.width,
+    width: config.width,
+  };
 }
 
 interface DecodedFrame {
@@ -172,6 +204,11 @@ export class SpinLoader {
   }
   get hasFailures() {
     return this.settled.size > this.blobs.size || this.decodeFailed.size > 0;
+  }
+  get isFullResolution() {
+    const maxWidth = this.config.maxDecodeWidth ?? DEFAULT_MAX_DECODE_WIDTH;
+    const maxHeight = this.config.maxDecodeHeight ?? DEFAULT_MAX_DECODE_HEIGHT;
+    return maxWidth >= this.config.width && maxHeight >= this.config.height;
   }
   get loadingComplete() {
     return (
@@ -468,10 +505,13 @@ export class SpinLoader {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let expired = false;
     try {
+      const maxWidth = this.config.maxDecodeWidth ?? DEFAULT_MAX_DECODE_WIDTH;
+      const maxHeight =
+        this.config.maxDecodeHeight ?? DEFAULT_MAX_DECODE_HEIGHT;
       const scale = Math.min(
         1,
-        512 / this.config.width,
-        768 / this.config.height
+        maxWidth / this.config.width,
+        maxHeight / this.config.height
       );
       const decode = createImageBitmap(blob, {
         resizeHeight: Math.round(this.config.height * scale),
@@ -536,12 +576,16 @@ const loaders = new Map<string, SpinLoader>();
 
 /** The tiny registry retains identity; idle loaders release all network/bitmap resources. */
 export function getSpinLoader(config: SpinLoaderConfig): SpinLoader {
+  const maxWidth = config.maxDecodeWidth ?? DEFAULT_MAX_DECODE_WIDTH;
+  const maxHeight = config.maxDecodeHeight ?? DEFAULT_MAX_DECODE_HEIGHT;
   const key = JSON.stringify([
     config.basePath,
     config.frameCount,
     config.width,
     config.height,
     config.frameSources ?? null,
+    maxWidth,
+    maxHeight,
   ]);
   let loader = loaders.get(key);
   if (!loader) {

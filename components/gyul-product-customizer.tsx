@@ -9,7 +9,10 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { ProductSpin } from "@/components/product-spin";
 import type { GyulViewId } from "@/shared/gyul-archive";
 import { GYUL_VIEW_OPTIONS } from "@/shared/gyul-archive";
-import { getSpinLoader } from "@/shared/product-spin-loader";
+import {
+  getSpinLoader,
+  resolveSpinLoaderConfig,
+} from "@/shared/product-spin-loader";
 import type { ProductSpin as ProductSpinData } from "@/shared/products";
 
 const VIEW_VALUES = ["lighter", "sleeve"] as const;
@@ -71,7 +74,7 @@ function GyulSpinPreview({
   );
 
   const retry = useCallback(() => {
-    getSpinLoader(spin).retry();
+    getSpinLoader(resolveSpinLoaderConfig(spin, true)).retry();
     setLoadState("loading");
   }, [spin]);
 
@@ -91,6 +94,7 @@ function GyulSpinPreview({
       <div className="store-media-stage">
         <ProductSpin
           alt={alt}
+          fullResolutionInteractive
           initialAngle={angleRef.current}
           onAngleChange={rememberAngle}
           onLoadStateChange={setLoadState}

@@ -132,6 +132,7 @@ export function GyulEditionStage({
             <ProductSpin
               alt={view === "lighter" ? copy.spinLighter : copy.spinSleeve}
               className="gyul-stage-spin"
+              fullResolutionInteractive
               initialAngle={angleRef.current}
               key={spinKey}
               onAngleChange={rememberAngle}

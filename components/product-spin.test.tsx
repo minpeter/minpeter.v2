@@ -37,6 +37,7 @@ const cache = vi.hoisted(() => {
     getSource: vi.fn<(index: number) => Blob | undefined>(() => undefined),
     hasFailures: false,
     hasFrame: (index: number) => frames.has(index),
+    isFullResolution: false,
     loadingComplete: false,
     nearestFrame: vi.fn((target: number) => {
       let nearest: { index: number; bitmap: ImageBitmap } | null = null;
@@ -60,10 +61,22 @@ const cache = vi.hoisted(() => {
       return () => listeners.delete(listener);
     },
   };
-  return { frames, listeners, loader, state };
+  const getSpinLoader = vi.fn(() => loader);
+  return { frames, getSpinLoader, listeners, loader, state };
 });
 vi.mock("@/shared/product-spin-loader", () => ({
-  getSpinLoader: () => cache.loader,
+  getSpinLoader: cache.getSpinLoader,
+  resolveSpinLoaderConfig: (
+    config: Record<string, unknown>,
+    fullResolution = false
+  ) =>
+    fullResolution
+      ? {
+          ...config,
+          maxDecodeHeight: config.height,
+          maxDecodeWidth: config.width,
+        }
+      : config,
 }));
 
 const spin = {
@@ -116,7 +129,9 @@ describe("ProductSpin progressive canvas", () => {
     cache.loader.readyCount = 0;
     cache.loader.fetchedCount = 0;
     cache.loader.hasFailures = false;
+    cache.loader.isFullResolution = false;
     cache.loader.loadingComplete = false;
+    cache.getSpinLoader.mockClear();
     drawImage.mockReset();
     cache.loader.getSource.mockReset();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
@@ -981,5 +996,137 @@ describe("ProductSpin progressive canvas", () => {
     );
     settle();
     expect(slider.getAttribute("data-frame")).toBe("8");
+  });
+
+  it("paints full-resolution interactive frames immediately without a 200ms idle re-decode", async () => {
+    vi.useFakeTimers();
+    cache.loader.getSource.mockReturnValue(new Blob(["frame"]));
+    const decode = vi.fn();
+    vi.stubGlobal("createImageBitmap", decode);
+
+    render(
+      <ProductSpin
+        alt="GYUL 360"
+        fullResolutionInteractive
+        sizes="56vw"
+        spin={{ ...spin, frameCount: 24 }}
+      />
+    );
+    const slider = screen.getByRole("slider", { name: "GYUL 360" });
+    fireEvent.focus(slider);
+    arrive(0);
+
+    expect(cache.getSpinLoader).toHaveBeenCalledWith(
+      expect.objectContaining({
+        maxDecodeHeight: 1536,
+        maxDecodeWidth: 1024,
+      })
+    );
+    expect(slider.getAttribute("data-resolution")).toBe("full");
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(decode).not.toHaveBeenCalled();
+  });
+
+  it("requests a Display P3 2D context and falls back cleanly when unsupported", () => {
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockImplementation((_type: string, options?: unknown) => {
+        if (
+          typeof options === "object" &&
+          options !== null &&
+          "colorSpace" in options
+        ) {
+          throw new TypeError("Unsupported colorSpace");
+        }
+        return context as unknown as CanvasRenderingContext2D;
+      });
+
+    const slider = mountSpin();
+    const bitmap = arrive(0);
+    expect(getContext).toHaveBeenNthCalledWith(1, "2d", {
+      colorSpace: "display-p3",
+    });
+    expect(getContext).toHaveBeenNthCalledWith(2, "2d");
+    expect(drawImage).toHaveBeenLastCalledWith(bitmap, 0, 0, 1024, 1536);
+    expect(slider.getAttribute("data-displayed-frame")).toBe("0");
+  });
+
+  it("applies subtle flywheel inertia coast after a fast touch flick", () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({
+        addEventListener: vi.fn(),
+        matches: false,
+        removeEventListener: vi.fn(),
+      }))
+    );
+    const callbacks: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>
+      callbacks.push(callback)
+    );
+    vi.stubGlobal("cancelAnimationFrame", () => {
+      callbacks.length = 0;
+    });
+    let now = 0;
+    const settle = () => {
+      act(() => {
+        while (callbacks.length > 0) {
+          now += 50;
+          callbacks.shift()?.(now);
+        }
+      });
+    };
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ height: 540, width: 360, x: 0, y: 0 })
+    );
+
+    render(
+      <ProductSpin
+        alt="GYUL 360"
+        resetOnLeave={false}
+        sizes="92vw"
+        spin={{ ...spin, frameCount: 24 }}
+      />
+    );
+    const slider = screen.getByRole("slider", { name: "GYUL 360" });
+    slider.setPointerCapture = vi.fn();
+
+    let perfNow = 1000;
+    vi.spyOn(performance, "now").mockImplementation(() => perfNow);
+
+    fireEvent.pointerDown(slider, {
+      clientX: 40,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    perfNow = 1020;
+    fireEvent.pointerMove(slider, {
+      clientX: 85,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    perfNow = 1040;
+    fireEvent.pointerMove(slider, {
+      clientX: 130,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    settle();
+    const frameAtRelease = Number(slider.getAttribute("data-frame"));
+    expect(frameAtRelease).toBe(6);
+
+    perfNow = 1045;
+    fireEvent.pointerUp(slider, {
+      clientX: 130,
+      pointerId: 1,
+      pointerType: "touch",
+    });
+    settle();
+    expect(Number(slider.getAttribute("data-frame"))).toBeGreaterThan(
+      frameAtRelease
+    );
   });
 });

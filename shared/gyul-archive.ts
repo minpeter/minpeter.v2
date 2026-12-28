@@ -103,14 +103,14 @@ export function getDefaultGyulSpin(view: GyulViewId = "lighter"): ProductSpin {
   }
   const fallbackBase = `/assets/gyul/editions/088/turntable/${view}`;
   const fallbackSources = Array.from(
-    { length: 12 },
+    { length: 24 },
     (_, index) =>
-      `${fallbackBase}/frame_${String(index * 30).padStart(3, "0")}.webp`
+      `${fallbackBase}/frame_${String(index * 15).padStart(3, "0")}.webp`
   );
   return {
     basePath: fallbackBase,
     defaultFrame: 0,
-    frameCount: 12,
+    frameCount: 24,
     frameSources: fallbackSources,
     height: 1536,
     poster: fallbackSources[0],
