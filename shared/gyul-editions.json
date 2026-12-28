@@ -15,6 +15,48 @@
     "issuedAt": "2026-12-27T19:05:30+09:00",
     "seed": 1130,
     "sha256": "5c09e6c964da75ac8bbd88086f79f65e609402597ecde84f65469dc5c500b68d",
-    "status": "archived"
+    "status": "archived",
+    "turntable": {
+      "lighter": {
+        "basePath": "/assets/gyul/editions/088/turntable/lighter",
+        "frameCount": 12,
+        "frameSources": [
+          "/assets/gyul/editions/088/turntable/lighter/frame_000.webp?v=fe37187bd438",
+          "/assets/gyul/editions/088/turntable/lighter/frame_030.webp?v=c94569abc458",
+          "/assets/gyul/editions/088/turntable/lighter/frame_060.webp?v=464f293f9177",
+          "/assets/gyul/editions/088/turntable/lighter/frame_090.webp?v=b45fb3f9c45d",
+          "/assets/gyul/editions/088/turntable/lighter/frame_120.webp?v=f0e28fa3601e",
+          "/assets/gyul/editions/088/turntable/lighter/frame_150.webp?v=d18ef2f0ec7a",
+          "/assets/gyul/editions/088/turntable/lighter/frame_180.webp?v=488cae379b2d",
+          "/assets/gyul/editions/088/turntable/lighter/frame_210.webp?v=64680f81c7eb",
+          "/assets/gyul/editions/088/turntable/lighter/frame_240.webp?v=8b25f8e3a498",
+          "/assets/gyul/editions/088/turntable/lighter/frame_270.webp?v=8220feb67b4e",
+          "/assets/gyul/editions/088/turntable/lighter/frame_300.webp?v=1e73a4f4e8ba",
+          "/assets/gyul/editions/088/turntable/lighter/frame_330.webp?v=faa2748717b0"
+        ],
+        "height": 1536,
+        "width": 1024
+      },
+      "sleeve": {
+        "basePath": "/assets/gyul/editions/088/turntable/sleeve",
+        "frameCount": 12,
+        "frameSources": [
+          "/assets/gyul/editions/088/turntable/sleeve/frame_000.webp?v=cf0e3f690203",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_030.webp?v=ff01033de60a",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_060.webp?v=43aeb87bc8da",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_090.webp?v=1b7fe9f2b643",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_120.webp?v=83d7a96eb67d",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_150.webp?v=645d4de3e347",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_180.webp?v=5e3cdc5f3910",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_210.webp?v=d3b9e6f7714f",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_240.webp?v=ca5b0ca08758",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_270.webp?v=de94ee6eee03",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_300.webp?v=f7e08d305cb1",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_330.webp?v=cb87ce9c3757"
+        ],
+        "height": 1536,
+        "width": 1024
+      }
+    }
   }
 ]

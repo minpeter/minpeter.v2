@@ -1,6 +1,23 @@
 import { z } from "zod";
 
 import rawEditions from "./gyul-editions.json";
+import type { ProductSpin } from "./products";
+
+export const GYUL_VIEW_OPTIONS = [{ id: "lighter" }, { id: "sleeve" }] as const;
+export type GyulViewId = (typeof GYUL_VIEW_OPTIONS)[number]["id"];
+
+export const GYUL_STAGE_MODES = [{ id: "object" }, { id: "card" }] as const;
+export type GyulStageMode = (typeof GYUL_STAGE_MODES)[number]["id"];
+
+const gyulTurntableViewSchema = z.strictObject({
+  basePath: z.string().startsWith("/assets/gyul/editions/"),
+  frameCount: z.number().int().positive(),
+  frameSources: z.array(z.string().startsWith("/assets/gyul/editions/")).min(1),
+  height: z.literal(1536),
+  width: z.literal(1024),
+});
+
+export type GyulTurntableView = z.infer<typeof gyulTurntableViewSchema>;
 
 const gyulEditionSchema = z.object({
   assets: z.object({
@@ -19,6 +36,12 @@ const gyulEditionSchema = z.object({
   seed: z.number().int().nonnegative(),
   sha256: z.string().regex(/^[a-f0-9]{64}$/u),
   status: z.enum(["archived", "issued"]),
+  turntable: z
+    .strictObject({
+      lighter: gyulTurntableViewSchema,
+      sleeve: gyulTurntableViewSchema,
+    })
+    .optional(),
 });
 
 export type GyulEdition = z.infer<typeof gyulEditionSchema>;
@@ -51,6 +74,48 @@ export function normalizeGyulEditionParam(input: string): string | null {
 
 export function getGyulEdition(edition: string): GyulEdition | undefined {
   return GYUL_EDITIONS.find((entry) => entry.edition === edition);
+}
+
+function getFeaturedGyulEdition(): GyulEdition | undefined {
+  return (
+    GYUL_EDITIONS.find((entry) => entry.turntable !== undefined) ??
+    GYUL_EDITIONS[0]
+  );
+}
+
+export function gyulTurntableToSpin(view: GyulTurntableView): ProductSpin {
+  return {
+    basePath: view.basePath,
+    defaultFrame: 0,
+    frameCount: view.frameCount,
+    frameSources: view.frameSources,
+    height: view.height,
+    poster: view.frameSources[0],
+    width: view.width,
+  };
+}
+
+export function getDefaultGyulSpin(view: GyulViewId = "lighter"): ProductSpin {
+  const featured = getFeaturedGyulEdition();
+  const turntable = featured?.turntable?.[view];
+  if (turntable) {
+    return gyulTurntableToSpin(turntable);
+  }
+  const fallbackBase = `/assets/gyul/editions/088/turntable/${view}`;
+  const fallbackSources = Array.from(
+    { length: 12 },
+    (_, index) =>
+      `${fallbackBase}/frame_${String(index * 30).padStart(3, "0")}.webp`
+  );
+  return {
+    basePath: fallbackBase,
+    defaultFrame: 0,
+    frameCount: 12,
+    frameSources: fallbackSources,
+    height: 1536,
+    poster: fallbackSources[0],
+    width: 1024,
+  };
 }
 
 export function formatShortSha256(sha256: string): string {

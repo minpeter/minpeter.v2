@@ -410,6 +410,67 @@ export function buildProductDetailJsonLd({
         value: 298.1,
       },
     };
+  } else if (product.slug === "gyul") {
+    productNode = {
+      "@id": `${productUrl}#product`,
+      "@type": "Product",
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Compatible lighter",
+          value: "BIC Slim (J23 / J3) — sleeve only, lighter not included",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Edition uniqueness",
+          value:
+            "1-of-1 generative contour topography with individual digital warranty",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Release hole",
+          value: "7 mm bottom push-out release hole",
+        },
+      ],
+      alternateName: [...alternateNames],
+      brand,
+      category: "Home & Garden > Smoking Accessories > Lighter Cases",
+      color: "Iron Gray Metallic",
+      countryOfOrigin: "KR",
+      depth: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 18.6,
+      },
+      description,
+      height: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 68.0,
+      },
+      image: images,
+      manufacturer: {
+        "@type": "Organization",
+        name: `${STORE_BRAND.legalName} (${STORE_BRAND.nameEn})`,
+        url: STORE_BRAND.smartStoreUrl,
+      },
+      name: displayName,
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/OutOfStock",
+        itemCondition: "https://schema.org/NewCondition",
+        priceCurrency: "KRW",
+        seller,
+        url: STORE_BRAND.smartStoreUrl,
+      },
+      sku: "PM-OBJ-02",
+      url: productUrl,
+      width: {
+        "@type": "QuantitativeValue",
+        unitCode: "MMT",
+        value: 28.6,
+      },
+    };
   } else {
     productNode = {
       "@id": `${productUrl}#product`,
@@ -655,6 +716,42 @@ export function getProductKeywords(
     ];
   }
 
+  if (slug === "gyul") {
+    if (locale === "ko") {
+      return [
+        "피터메이드",
+        "PETERMADE",
+        "결",
+        "GYUL",
+        "결 라이터 케이스",
+        "BIC 슬림 라이터 케이스",
+        "1-of-1 라이터 케이스",
+        "등고선 라이터 케이스",
+        "minpeter",
+      ];
+    }
+    if (locale === "ja") {
+      return [
+        "PETERMADE",
+        "GYUL",
+        "결",
+        "BIC スリム ライターケース",
+        "1-of-1 ライターケース",
+        "等高線オブジェ",
+        "minpeter",
+      ];
+    }
+    return [
+      "PETERMADE",
+      "GYUL",
+      "BIC Slim lighter case",
+      "1-of-1 lighter sleeve",
+      "topographic contour object",
+      "3D printed lighter case",
+      "minpeter",
+    ];
+  }
+
   return getCatalogKeywords(locale);
 }
 
@@ -666,6 +763,7 @@ export function getCatalogKeywords(locale: LocaleCode): readonly string[] {
       "피터메이드 스마트스토어",
       "스케이트보드 거치대",
       "MARU60 DIY Kit",
+      "결 GYUL 라이터 케이스",
       "3D 프린팅 제품",
       "minpeter",
     ];
@@ -675,6 +773,7 @@ export function getCatalogKeywords(locale: LocaleCode): readonly string[] {
       "PETERMADE",
       "スケートボードスタンド",
       "MARU60 DIY Kit",
+      "GYUL ライターケース",
       "3Dプリント製品",
       "minpeter",
     ];
@@ -684,6 +783,7 @@ export function getCatalogKeywords(locale: LocaleCode): readonly string[] {
     "minpeter products",
     "Skateboard Stand",
     "MARU60 DIY Kit",
+    "GYUL lighter case",
     "3D printed objects",
     "Naver Smart Store",
   ];

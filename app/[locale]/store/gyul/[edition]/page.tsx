@@ -2,13 +2,16 @@ import type { Metadata, Route } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { createTranslator } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
+import { GyulEditionStage } from "@/components/gyul-edition-stage";
 import { GyulWarrantyActions } from "@/components/gyul-warranty-actions";
 import { GyulWarrantyCard3D } from "@/components/gyul-warranty-card-3d";
 import {
   formatShortSha256,
   GYUL_EDITIONS,
   getGyulEdition,
+  gyulTurntableToSpin,
   normalizeGyulEditionParam,
 } from "@/shared/gyul-archive";
 import { getCachedMessages } from "@/shared/i18n/messages-cache";
@@ -88,11 +91,35 @@ export default async function Page(
 
   const messages = await getCachedMessages(locale);
   const t = createTranslator({ locale, messages, namespace: "gyulArchive" });
+  const tProducts = createTranslator({
+    locale,
+    messages,
+    namespace: "products",
+  });
 
   const canonicalUrl = `${STORE_BRAND.siteUrl}${getLocalizedPath(
     locale,
     `/store/gyul/${record.edition}`
   )}`;
+
+  const turntable = record.turntable
+    ? {
+        lighter: gyulTurntableToSpin(record.turntable.lighter),
+        sleeve: gyulTurntableToSpin(record.turntable.sleeve),
+      }
+    : undefined;
+
+  const cardCopy = {
+    backAlt: t("cardBackAlt", {
+      edition: record.edition,
+      seed: String(record.seed),
+    }),
+    backLabel: t("sideBack"),
+    frontAlt: t("cardFrontAlt", { edition: record.edition }),
+    frontLabel: t("sideFront"),
+    hint: t("cardHint"),
+    stageLabel: t("cardStageLabel", { edition: record.edition }),
+  };
 
   return (
     <article
@@ -104,21 +131,42 @@ export default async function Page(
           aria-label={t("cardSectionLabel", { edition: record.edition })}
           className="gyul-certificate-visual"
         >
-          <GyulWarrantyCard3D
-            backSrc={record.assets.backWebp}
-            copy={{
-              backAlt: t("cardBackAlt", {
-                edition: record.edition,
-                seed: String(record.seed),
-              }),
-              backLabel: t("sideBack"),
-              frontAlt: t("cardFrontAlt", { edition: record.edition }),
-              frontLabel: t("sideFront"),
-              hint: t("cardHint"),
-              stageLabel: t("cardStageLabel", { edition: record.edition }),
-            }}
-            frontSrc={record.assets.frontWebp}
-          />
+          <Suspense
+            fallback={
+              <GyulWarrantyCard3D
+                backSrc={record.assets.backWebp}
+                copy={cardCopy}
+                frontSrc={record.assets.frontWebp}
+              />
+            }
+          >
+            <GyulEditionStage
+              backSrc={record.assets.backWebp}
+              copy={{
+                backAlt: cardCopy.backAlt,
+                backLabel: cardCopy.backLabel,
+                cardHint: cardCopy.hint,
+                frontAlt: cardCopy.frontAlt,
+                frontLabel: cardCopy.frontLabel,
+                modeLabel: t("stageModeLabel"),
+                modes: {
+                  card: t("stageModeCard"),
+                  object: t("stageModeObject"),
+                },
+                objectHint: t("objectHint"),
+                spinLighter: tProducts("gyulCustomization.lighterPreviewLabel"),
+                spinSleeve: tProducts("gyulCustomization.sleevePreviewLabel"),
+                stageLabel: cardCopy.stageLabel,
+                viewLabel: tProducts("gyulCustomization.viewLabel"),
+                views: {
+                  lighter: tProducts("gyulCustomization.views.lighter"),
+                  sleeve: tProducts("gyulCustomization.views.sleeve"),
+                },
+              }}
+              frontSrc={record.assets.frontWebp}
+              turntable={turntable}
+            />
+          </Suspense>
         </section>
 
         <section className="gyul-certificate-sidebar">

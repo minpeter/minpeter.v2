@@ -164,6 +164,12 @@ def main() -> None:
     )
     parser.add_argument("--finish", default="Iron Gray Metallic", help="Customer-facing surface finish")
     parser.add_argument("--fit", default="BIC Slim (J23 / J3)", help="Compatible lighter fit")
+    parser.add_argument(
+        "--turntable-dir",
+        type=Path,
+        default=None,
+        help="Optional directory with manifest.json and lighter/ & sleeve/ WebP frames",
+    )
     parser.add_argument("--bleed-mm", type=float, default=DEFAULT_BLEED_MM, help="Print bleed in mm to trim")
     args = parser.parse_args()
 
@@ -214,6 +220,30 @@ def main() -> None:
         og = build_og_image(front_trim, back_trim, edition_id, code, seed, gyul_dir)
         og.save(out_dir / "og.png", format="PNG", optimize=True)
 
+    turntable_entry = None
+    turntable_dir = args.turntable_dir.resolve() if args.turntable_dir else (out_dir / "turntable")
+    manifest_file = turntable_dir / "manifest.json"
+    if manifest_file.exists():
+        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        views_out: dict[str, dict] = {}
+        for view_name in ("lighter", "sleeve"):
+            frames = manifest.get("views", {}).get(view_name)
+            if not frames:
+                continue
+            base_path = f"/assets/gyul/editions/{edition_id}/turntable/{view_name}"
+            views_out[view_name] = {
+                "basePath": base_path,
+                "frameCount": len(frames),
+                "frameSources": [
+                    f"{base_path}/{frame['file']}?v={frame['sha256'][:12]}"
+                    for frame in frames
+                ],
+                "height": int(manifest["height"]),
+                "width": int(manifest["width"]),
+            }
+        if "lighter" in views_out and "sleeve" in views_out:
+            turntable_entry = views_out
+
     editions = json.loads(EDITIONS_JSON.read_text(encoding="utf-8")) if EDITIONS_JSON.exists() else []
     entry = {
         "assets": {
@@ -233,6 +263,8 @@ def main() -> None:
         "sha256": record["sha256"],
         "status": args.status,
     }
+    if turntable_entry is not None:
+        entry["turntable"] = turntable_entry
     editions = [e for e in editions if e["edition"] != edition_id]
     editions.append(entry)
     editions.sort(key=lambda e: int(e["editionNumber"]), reverse=True)

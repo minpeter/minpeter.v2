@@ -329,10 +329,10 @@
     "navigationLabel": "製品のナビゲーション",
     "title": "製品",
     "brandName": "PETERMADE (피터메이드)",
-    "catalogSeoTitle": "PETERMADE 製品 — スケートボードスタンド・MARU60 DIY Kit | minpeter",
-    "description": "PETERMADEはminpeterが設計・3Dプリント制作するオブジェクトブランドです。自立型スケートボードスタンドをNaver Smart Storeで販売し、カスタムキーボード部品を発売予定です。",
+    "catalogSeoTitle": "PETERMADE 製品 — スケートボードスタンド・GYUL・MARU60 DIY Kit | minpeter",
+    "description": "PETERMADEはminpeterが設計・3Dプリント制作するオブジェクトブランドです。自立型スケートボードスタンドをNaver Smart Storeで販売し、1-of-1ライターケースGYULやカスタムキーボード部品を発売予定です。",
     "catalogHeading": "PETERMADE · 피터메이드",
-    "catalogIntro": "minpeterが設計・3Dプリント制作するオブジェクトブランド。壁に穴を開けずに使える自立型スケートボードスタンドをNaver Smart Storeで販売しており、カスタムキーボード用ハウジングは発売予定です。",
+    "catalogIntro": "minpeterが設計・3Dプリント制作するオブジェクトブランド。壁に穴を開けずに使える自立型スケートボードスタンドをNaver Smart Storeで販売しており、1-of-1ライターケースGYULとカスタムキーボード用ハウジングは発売予定です。",
     "catalogStoreLink": "PETERMADE Naver Smart Store (smartstore.naver.com/minpeter)",
     "overviewLabel": "製品概要",
     "specsLabel": "仕様",
@@ -405,7 +405,42 @@
           "pads": "3M SJ5302 ゴム足座面 ×4",
           "fit": "8\" スタンダードストリートデッキ実物確認済み"
         }
+      },
+      "gyul": {
+        "seoTitle": "PETERMADE GYUL — 1-of-1 等高線 BIC スリム ライターケース | minpeter",
+        "displayName": "PETERMADE GYUL",
+        "variant": "BIC スリム ライターケース · 1-of-1 等高線",
+        "license": "1 OF 1",
+        "intro": "固有の等高線地形から生成され、同じパターンを二度と作らない一点もののライターケース。",
+        "description": "PETERMADE GYUL — BIC スリム（J23/J3）専用の1-of-1等高線ライターケース。アイアングレーメタリック仕上げ、ケース単体（ライター本体別売）、個別デジタルワランティアーカイブ対応。",
+        "overview": "PETERMADE GYULは、一度だけ使用される固有シードから等高線地形を生成し、同じ模様を二度と作らない1-of-1ライターケースです。BICスリム（J23/J3）ライター専用設計で、底面中央の7mmホールから簡単に交換できます。各個体にはエディション番号・シード・360°表面展開図を記録したデジタルワランティが発行されます。",
+        "colorAvailabilityNote": "初回ドロップはアイアングレーメタリック（Iron Gray Metallic）の単色展開です。ケース単体での販売（ライター別売）となり、Naver Smart Storeで発売通知を受け取れます。",
+        "faq": {
+          "q1": "どのライターに対応していますか？ライター本体は付属しますか？",
+          "a1": "BIC スリム（J23/J3）専用です。太めのBIC J6・クリケット・ミニライターには非対応です。配送安全規定上、ケース単体（ライター本体別売）での販売となります。",
+          "q2": "本当にすべての個体が異なる模様なのですか？",
+          "a2": "はい。各個体の等高線シードは一度限り使用され永久ロックされるため、同一パターンは二度と製作されません。デジタルワランティアーカイブで各個体の360°展開図を確認できます。",
+          "q3": "使い終わったライターはどうやって交換しますか？",
+          "a3": "底面中央のØ 7 mmホールからペン先や指で軽く押し上げるとスムーズに取り外せます。",
+          "q4": "保管やお手入れの注意点は？",
+          "a4": "55℃以上の高温（車内や直射日光など）では変形の恐れがあるため避け、柔らかい乾いた布で拭いてお手入れしてください。"
+        },
+        "details": {
+          "size": "約 28.6 × 18.6 × 68.0 mm（個体差 ±1 mm）",
+          "fit": "BIC スリム（J23/J3）専用 · ケース単体（ライター別売）",
+          "release": "底面 Ø 7 mm 交換ホール · アイアングレーメタリック仕上げ",
+          "edition": "1-of-1 固有等高線シード · デジタルワランティアーカイブ対応"
+        }
       }
+    },
+    "gyulCustomization": {
+      "viewLabel": "表示",
+      "views": {
+        "lighter": "ライター装着",
+        "sleeve": "ケース単体"
+      },
+      "lighterPreviewLabel": "BICスリムライターを装着したGYULの再構成3Dレンダー（実際の写真ではありません）：ドラッグまたは矢印キーで360°回転",
+      "sleevePreviewLabel": "GYULケース単体の再構成3Dレンダー（実際の写真ではありません）：ドラッグまたは矢印キーで360°回転"
     },
     "standCustomization": {
       "viewLabel": "表示",
@@ -587,6 +622,12 @@
   "gyulArchive": {
     "kicker": "PETERMADE / SURFACE ARCHIVE",
     "title": "결 / GYUL",
+    "archiveSectionTitle": "1-of-1 サーフェスアーカイブ",
+    "jumpToArchive": "1-of-1 アーカイブを見る",
+    "stageModeLabel": "表示モード",
+    "stageModeObject": "360° オブジェ",
+    "stageModeCard": "ワランティカード",
+    "objectHint": "ドラッグまたは矢印キーで実個体を360°確認",
     "seoTitle": "GYUL 1-of-1 デジタルワランティアーカイブ — PETERMADE",
     "description": "PETERMADE GYUL 1-of-1 等高線ライターケースのデジタルワランティと360°表面展開アーカイブ。",
     "intro": "固有の等高線地形から生成され、同じパターンを二度と作らない一点もののオブジェ。各個体の1-of-1デジタルワランティカードと360°展開図を記録しています。",
@@ -607,7 +648,7 @@
       "archived": "スタジオ保管",
       "issued": "発行済み"
     },
-    "certificateLead": "この個体の等高線シードは一度のみ使用され永久ロックされています。カードをドラッグまたはタップすると、360°表面展開図を確認できます。",
+    "certificateLead": "この個体の等高線シードは一度のみ使用され永久ロックされています。実物の360°造形と1-of-1デジタルワランティカードを併せて確認できます。",
     "cardSectionLabel": "GYUL #{edition} 3D ワランティカード",
     "cardStageLabel": "GYUL #{edition} ワランティカードを反転（ドラッグまたはEnter・Spaceキーで両面を表示）",
     "cardFrontAlt": "GYUL #{edition} 1-of-1 リソグラフワランティカード表面",

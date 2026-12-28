@@ -329,10 +329,10 @@
     "navigationLabel": "Products navigation",
     "title": "Products",
     "brandName": "PETERMADE (피터메이드)",
-    "catalogSeoTitle": "PETERMADE Products — Skateboard Stand & MARU60 DIY Kit | minpeter",
-    "description": "PETERMADE is minpeter's 3D-printed object brand, featuring a freestanding 8-inch skateboard stand on Naver Smart Store and upcoming custom keyboard hardware.",
+    "catalogSeoTitle": "PETERMADE Products — Skateboard Stand, GYUL & MARU60 DIY Kit | minpeter",
+    "description": "PETERMADE is minpeter's 3D-printed object brand, featuring a freestanding 8-inch skateboard stand on Naver Smart Store alongside GYUL 1-of-1 lighter cases and custom keyboard hardware.",
     "catalogHeading": "PETERMADE · 피터메이드",
-    "catalogIntro": "3D-printed objects designed and produced by minpeter. Freestanding no-drill skateboard storage is live on Naver Smart Store, with custom keyboard hardware coming soon.",
+    "catalogIntro": "3D-printed objects designed and produced by minpeter. Freestanding no-drill skateboard storage is live on Naver Smart Store, with the GYUL 1-of-1 lighter case and custom keyboard hardware coming soon.",
     "catalogStoreLink": "PETERMADE Naver Smart Store (smartstore.naver.com/minpeter)",
     "overviewLabel": "Overview",
     "specsLabel": "Specifications",
@@ -405,7 +405,42 @@
           "pads": "4× 3M SJ5302 bumper seats",
           "fit": "Fit-tested on a standard 8\" street deck"
         }
+      },
+      "gyul": {
+        "seoTitle": "PETERMADE GYUL — 1-of-1 Contour BIC Slim Lighter Case | minpeter",
+        "displayName": "PETERMADE GYUL",
+        "variant": "BIC Slim lighter case · 1-of-1 contour",
+        "license": "1 OF 1",
+        "intro": "A 1-of-1 topographic contour lighter sleeve — no two surfaces are ever made twice.",
+        "description": "PETERMADE GYUL — 1-of-1 generative contour lighter case tailored for standard BIC Slim (J23/J3) lighters in Iron Gray Metallic. Sleeve only (lighter not included) with an individual digital warranty archive.",
+        "overview": "PETERMADE GYUL is a 1-of-1 sculptural lighter sleeve generated from a single-use contour seed so no two pieces share the same surface pattern. Precision-fitted for standard BIC Slim (J23/J3) lighters with a 7 mm bottom release hole for effortless replacement, every edition is paired with a permanent digital warranty archive recording its seed and full 360° surface unwrap.",
+        "colorAvailabilityNote": "First-drop release in Iron Gray Metallic. Sold as a sleeve only (lighter not included); follow PETERMADE on Naver Smart Store for launch alerts.",
+        "faq": {
+          "q1": "Which lighters fit GYUL, and is a lighter included?",
+          "a1": "GYUL is tailored specifically for standard BIC Slim (J23/J3) lighters. Full-size BIC J6, Cricket, and mini lighters do not fit. Due to shipping safety regulations, the lighter itself is not included (sleeve only).",
+          "q2": "Is every piece truly unique?",
+          "a2": "Yes. Each unit is generated from a single-use contour seed that is permanently retired once produced. Every edition's number, seed, and 360° surface unwrap are logged in the digital warranty archive.",
+          "q3": "How do I replace an empty lighter?",
+          "a3": "Push gently upward with a pen or fingertip through the 7 mm push-out hole centered in the base.",
+          "q4": "How should I care for the sleeve?",
+          "a4": "Avoid temperatures above 55°C (such as parked cars or direct summer sun) and wipe clean with a soft dry cloth."
+        },
+        "details": {
+          "size": "Approx. 28.6 × 18.6 × 68.0 mm (±1 mm per edition)",
+          "fit": "Fits BIC Slim (J23/J3) · Sleeve only (lighter not included)",
+          "release": "7 mm bottom push-out hole · Iron Gray Metallic finish",
+          "edition": "1-of-1 single-use contour seed · Digital warranty archive"
+        }
       }
+    },
+    "gyulCustomization": {
+      "viewLabel": "View",
+      "views": {
+        "lighter": "With lighter",
+        "sleeve": "Sleeve only"
+      },
+      "lighterPreviewLabel": "Reconstructed 3D render of GYUL with a BIC Slim lighter fitted (not a photograph): drag or use arrow keys to rotate 360°",
+      "sleevePreviewLabel": "Reconstructed 3D render of the GYUL sleeve alone (not a photograph): drag or use arrow keys to rotate 360°"
     },
     "standCustomization": {
       "viewLabel": "View",
@@ -587,6 +622,12 @@
   "gyulArchive": {
     "kicker": "PETERMADE / SURFACE ARCHIVE",
     "title": "결 / GYUL",
+    "archiveSectionTitle": "1-of-1 Surface Archive",
+    "jumpToArchive": "Explore 1-of-1 archive",
+    "stageModeLabel": "Inspect mode",
+    "stageModeObject": "360° Object",
+    "stageModeCard": "Warranty Card",
+    "objectHint": "Drag or use arrow keys to inspect this edition 360°",
     "seoTitle": "GYUL 1-of-1 Digital Warranty Archive — PETERMADE",
     "description": "1-of-1 digital warranty cards and 360-degree surface topography unwrap archive for PETERMADE GYUL lighter sleeves.",
     "intro": "Each GYUL sleeve is generated from a single-use contour field and never repeated. Verify an edition and inspect its 1-of-1 digital warranty card and full 360° surface unwrap.",
@@ -607,7 +648,7 @@
       "archived": "Studio Archive",
       "issued": "Verified Edition"
     },
-    "certificateLead": "This contour seed is used once and retired permanently. Drag or tap the card to inspect the full 360° unwrap of this piece.",
+    "certificateLead": "This contour seed is used once and retired permanently. Inspect the sculpted 360° object alongside its 1-of-1 digital warranty card.",
     "cardSectionLabel": "GYUL #{edition} 3D warranty card",
     "cardStageLabel": "Flip GYUL #{edition} warranty card (drag or press Enter/Space to inspect front and back)",
     "cardFrontAlt": "GYUL #{edition} 1-of-1 Risograph warranty card front",

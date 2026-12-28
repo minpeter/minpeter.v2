@@ -93,8 +93,8 @@ body:has(
     justify-self: end;
   }
 
-  /* Centered 2-column editorial catalog grid sized so both products and their
-     captions sit comfortably above the fold on desktop and phones alike. */
+  /* Editorial catalog grid: 2 columns on mobile/tablet, 3 columns on desktop
+     so all three PETERMADE products sit in one balanced row above the fold. */
   .store-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -110,6 +110,8 @@ body:has(
 
   @media (min-width: 64rem) {
     .store-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 78rem;
       padding-top: 2.5rem;
     }
   }
@@ -739,6 +741,12 @@ body:has(
     padding-inline: calc(var(--store-gutter) + env(safe-area-inset-left, 0px))
       calc(var(--store-gutter) + env(safe-area-inset-right, 0px));
     margin-top: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .store-aeo-catalog {
+      max-width: 78rem;
+    }
   }
 
   .store-aeo-header {

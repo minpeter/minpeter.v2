@@ -2,14 +2,22 @@
    Built on the pure-black `/store` surface and mono label typography from products.css. */
 
 @layer base {
-  .gyul-archive-page {
+  .gyul-product-page {
     display: grid;
-    gap: 3rem;
+    gap: 0;
+  }
+
+  .gyul-archive-band {
+    display: grid;
+    gap: 2.25rem;
     width: 100%;
-    max-width: 68rem;
-    padding: 2rem calc(var(--store-gutter) + env(safe-area-inset-right, 0px))
-      5rem calc(var(--store-gutter) + env(safe-area-inset-left, 0px));
+    max-width: 72rem;
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
     margin-inline: auto;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    scroll-margin-top: 2rem;
+    border-top: 1px solid hsl(var(--foreground) / 0.14);
   }
 
   .gyul-archive-hero {
@@ -17,8 +25,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: end;
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid hsl(var(--foreground) / 0.14);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.1);
   }
 
   @media (min-width: 56rem) {
@@ -34,12 +42,12 @@
     max-width: 34rem;
   }
 
-  .gyul-archive-heading h1 {
+  .gyul-archive-heading h2 {
     margin: 0;
-    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
     font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
   }
 
   .gyul-archive-lookup-wrap {
@@ -205,6 +213,74 @@
     display: flex;
     justify-content: center;
     min-width: 0;
+  }
+
+  .gyul-edition-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+    width: 100%;
+    max-width: 32rem;
+  }
+
+  .gyul-stage-mode-fieldset,
+  .gyul-stage-view-fieldset {
+    width: min(100%, 22rem);
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .gyul-stage-mode-toggle .store-view-option,
+  .gyul-stage-view-toggle .store-view-option {
+    word-break: keep-all;
+    white-space: nowrap;
+  }
+
+  .gyul-stage-object-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .gyul-stage-spin-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: min(60dvh, 38rem);
+  }
+
+  @media (min-width: 64rem) {
+    .gyul-stage-spin-box {
+      height: min(68dvh, 42rem);
+    }
+  }
+
+  .gyul-stage-spin {
+    width: min(100%, calc(min(60dvh, 38rem) * 2 / 3));
+    aspect-ratio: 2 / 3;
+  }
+
+  @media (min-width: 64rem) {
+    .gyul-stage-spin {
+      width: min(100%, calc(min(68dvh, 42rem) * 2 / 3));
+    }
+  }
+
+  .gyul-stage-view-fieldset {
+    width: min(100%, 18rem);
+  }
+
+  .gyul-stage-hint {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    text-align: center;
+    word-break: keep-all;
   }
 
   .gyul-certificate-sidebar {
