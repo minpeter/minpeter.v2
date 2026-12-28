@@ -86,6 +86,7 @@ function getFeaturedGyulEdition(): GyulEdition | undefined {
 export function gyulTurntableToSpin(view: GyulTurntableView): ProductSpin {
   return {
     basePath: view.basePath,
+    colorSpace: "display-p3",
     defaultFrame: 0,
     frameCount: view.frameCount,
     frameSources: view.frameSources,
@@ -109,6 +110,7 @@ export function getDefaultGyulSpin(view: GyulViewId = "lighter"): ProductSpin {
   );
   return {
     basePath: fallbackBase,
+    colorSpace: "display-p3",
     defaultFrame: 0,
     frameCount: 24,
     frameSources: fallbackSources,

@@ -19,6 +19,8 @@ type SkateboardStandDetail = "fit" | "pads" | "size" | "slot";
  */
 export interface ProductSpin {
   basePath: string;
+  /** Optional canvas color space; use `"display-p3"` only for wide-gamut P3 assets so sRGB frames stay bit-exact. */
+  colorSpace?: "display-p3" | "srgb";
   /** 0-based frame shown at rest; `poster` is the same frame, optimized for first paint. */
   defaultFrame: number;
   frameCount: number;

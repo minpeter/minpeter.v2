@@ -1030,7 +1030,7 @@ describe("ProductSpin progressive canvas", () => {
     expect(decode).not.toHaveBeenCalled();
   });
 
-  it("requests a Display P3 2D context and falls back cleanly when unsupported", () => {
+  it("requests a Display P3 2D context only for P3 spins and falls back cleanly when unsupported", () => {
     const getContext = vi
       .spyOn(HTMLCanvasElement.prototype, "getContext")
       .mockImplementation((_type: string, options?: unknown) => {
@@ -1044,13 +1044,32 @@ describe("ProductSpin progressive canvas", () => {
         return context as unknown as CanvasRenderingContext2D;
       });
 
-    const slider = mountSpin();
+    render(
+      <ProductSpin
+        alt="GYUL P3 render"
+        sizes="100vw"
+        spin={{ ...spin, colorSpace: "display-p3" }}
+      />
+    );
+    const slider = screen.getByRole("slider", { name: "GYUL P3 render" });
+    fireEvent.focus(slider);
     const bitmap = arrive(0);
     expect(getContext).toHaveBeenNthCalledWith(1, "2d", {
       colorSpace: "display-p3",
     });
     expect(getContext).toHaveBeenNthCalledWith(2, "2d");
     expect(drawImage).toHaveBeenLastCalledWith(bitmap, 0, 0, 1024, 1536);
+    expect(slider.getAttribute("data-displayed-frame")).toBe("0");
+  });
+
+  it("uses the default sRGB 2D context for standard spins without requesting Display P3", () => {
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockReturnValue(context as unknown as CanvasRenderingContext2D);
+
+    const slider = mountSpin();
+    arrive(0);
+    expect(getContext).toHaveBeenCalledExactlyOnceWith("2d");
     expect(slider.getAttribute("data-displayed-frame")).toBe("0");
   });
 

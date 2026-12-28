@@ -30,14 +30,19 @@ const COAST_DURATION_SECONDS = 0.22;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-function getCanvasContext(canvas: HTMLCanvasElement) {
-  try {
-    const wideGamut = canvas.getContext("2d", { colorSpace: "display-p3" });
-    if (wideGamut) {
-      return wideGamut;
+function getCanvasContext(
+  canvas: HTMLCanvasElement,
+  colorSpace?: "display-p3" | "srgb"
+) {
+  if (colorSpace === "display-p3") {
+    try {
+      const wideGamut = canvas.getContext("2d", { colorSpace: "display-p3" });
+      if (wideGamut) {
+        return wideGamut;
+      }
+    } catch {
+      // Fall back to standard sRGB 2D context when Display P3 is unsupported.
     }
-  } catch {
-    // Fall back to standard sRGB 2D context when Display P3 is unsupported.
   }
   return canvas.getContext("2d");
 }
@@ -102,6 +107,7 @@ export function ProductSpin({
   const interactive = alt !== undefined;
   const {
     basePath,
+    colorSpace,
     defaultFrame,
     frameCount,
     frameSources,
@@ -236,7 +242,7 @@ export function ProductSpin({
     ) {
       return;
     }
-    const context = getCanvasContext(canvas);
+    const context = getCanvasContext(canvas, colorSpace);
     if (!context) {
       return;
     }
@@ -257,6 +263,7 @@ export function ProductSpin({
     }
   }, [
     active,
+    colorSpace,
     displayedFrame,
     frame,
     fullResolutionInteractive,
@@ -300,7 +307,7 @@ export function ProductSpin({
         if (cancelled || !canvas || frameRef.current !== frame) {
           return;
         }
-        const context = getCanvasContext(canvas);
+        const context = getCanvasContext(canvas, colorSpace);
         if (!context) {
           return;
         }
@@ -320,7 +327,7 @@ export function ProductSpin({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [active, displayedFrame, frame, inView, loader]);
+  }, [active, colorSpace, displayedFrame, frame, inView, loader]);
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
   useEffect(() => {
