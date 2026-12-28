@@ -14,6 +14,7 @@ and produces a crisp, halo-free 1024x1536 WebP turntable frame:
 
 from __future__ import annotations
 
+import struct
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,44 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
+
+DEFAULT_DISPLAY_P3_ICC = Path(__file__).resolve().parent / "profiles" / "srgb_p3d65_display.icc"
+
+
+def inject_webp_icc(webp_path: Path, icc_bytes: bytes) -> None:
+    """Losslessly inject/replace an ICCP chunk in an extended WebP (VP8X) container."""
+    data = webp_path.read_bytes()
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError(f"Not a RIFF/WEBP file: {webp_path}")
+
+    chunks: list[tuple[bytes, bytes]] = []
+    pos = 12
+    while pos < len(data):
+        cid = data[pos : pos + 4]
+        csz = struct.unpack("<I", data[pos + 4 : pos + 8])[0]
+        payload = data[pos + 8 : pos + 8 + csz]
+        if cid != b"ICCP":
+            chunks.append((cid, payload))
+        pos += 8 + csz + (csz & 1)
+
+    if not chunks or chunks[0][0] != b"VP8X":
+        raise ValueError(f"Expected VP8X extended WebP header in {webp_path}")
+
+    vp8x = bytearray(chunks[0][1])
+    vp8x[0] |= 0x20  # Set ICCP flag (bit 5) per RFC 9649
+    chunks[0] = (b"VP8X", bytes(vp8x))
+    chunks.insert(1, (b"ICCP", icc_bytes))
+
+    body = bytearray(b"WEBP")
+    for cid, payload in chunks:
+        body.extend(cid)
+        body.extend(struct.pack("<I", len(payload)))
+        body.extend(payload)
+        if len(payload) & 1:
+            body.append(0)
+
+    out = b"RIFF" + struct.pack("<I", len(body)) + bytes(body)
+    webp_path.write_bytes(out)
 
 
 def srgb_to_linear(x: np.ndarray) -> np.ndarray:
@@ -113,6 +152,9 @@ def finish_rgba_frame(
 ) -> None:
     with Image.open(src_png) as img_info:
         w_in, h_in = img_info.size
+        src_icc = img_info.info.get("icc_profile")
+    if not src_icc and DEFAULT_DISPLAY_P3_ICC.exists():
+        src_icc = DEFAULT_DISPLAY_P3_ICC.read_bytes()
 
     raw = subprocess.check_output(["magick", str(src_png), "-depth", "16", "rgba:-"])
     arr16 = np.frombuffer(raw, dtype=np.uint16).reshape((h_in, w_in, 4)).astype(np.float32) / 65535.0
@@ -182,6 +224,8 @@ def finish_rgba_frame(
             ],
             check=True,
         )
+        if src_icc:
+            inject_webp_icc(out_webp, src_icc)
     finally:
         tmp_png.unlink(missing_ok=True)
 

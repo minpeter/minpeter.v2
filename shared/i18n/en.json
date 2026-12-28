@@ -409,8 +409,8 @@
       "gyul": {
         "seoTitle": "PETERMADE GYUL — 1-of-1 Contour BIC Slim Lighter Case | minpeter",
         "displayName": "PETERMADE GYUL",
-        "variant": "BIC Slim lighter case · 1-of-1 contour",
-        "license": "1 OF 1",
+        "variant": "BIC Slim lighter case (lighter not included)",
+        "license": "Coming soon",
         "intro": "A 1-of-1 topographic contour lighter sleeve — no two surfaces are ever made twice.",
         "description": "PETERMADE GYUL — 1-of-1 generative contour lighter case tailored for standard BIC Slim (J23/J3) lighters in Iron Gray Metallic. Sleeve only (lighter not included) with an individual digital warranty archive.",
         "overview": "PETERMADE GYUL is a 1-of-1 sculptural lighter sleeve generated from a single-use contour seed so no two pieces share the same surface pattern. Precision-fitted for standard BIC Slim (J23/J3) lighters with a 7 mm bottom release hole for effortless replacement, every edition is paired with a permanent digital warranty archive recording its seed and full 360° surface unwrap.",
@@ -620,14 +620,13 @@
     "allPosts": "All notes"
   },
   "gyulArchive": {
-    "kicker": "PETERMADE / SURFACE ARCHIVE",
     "title": "결 / GYUL",
     "archiveSectionTitle": "1-of-1 Surface Archive",
     "jumpToArchive": "Explore 1-of-1 archive",
     "stageModeLabel": "Inspect mode",
     "stageModeObject": "360° Object",
     "stageModeCard": "Warranty Card",
-    "objectHint": "Drag or use arrow keys to inspect this edition 360°",
+    "objectHint": "Drag or use arrow keys to rotate 360°",
     "seoTitle": "GYUL 1-of-1 Digital Warranty Archive — PETERMADE",
     "description": "1-of-1 digital warranty cards and 360-degree surface topography unwrap archive for PETERMADE GYUL lighter sleeves.",
     "intro": "Each GYUL sleeve is generated from a single-use contour field and never repeated. Verify an edition and inspect its 1-of-1 digital warranty card and full 360° surface unwrap.",
@@ -649,12 +648,13 @@
       "issued": "Verified Edition"
     },
     "certificateLead": "This contour seed is used once and retired permanently. Inspect the sculpted 360° object alongside its 1-of-1 digital warranty card.",
+    "certificateLeadRevisedRender": "This contour seed is used once and retired permanently. Inspect the revised-design 3D render alongside the 1-of-1 digital warranty card; the rendered silhouette may differ slightly from the physical #088 piece.",
     "cardSectionLabel": "GYUL #{edition} 3D warranty card",
     "cardStageLabel": "Flip GYUL #{edition} warranty card (drag or press Enter/Space to inspect front and back)",
     "cardFrontAlt": "GYUL #{edition} 1-of-1 Risograph warranty card front",
     "cardBackAlt": "GYUL #{edition} (SEED {seed}) 360-degree topographic unwrap back",
-    "sideFront": "Front / Mark",
-    "sideBack": "Back / 360° Unwrap",
+    "sideFront": "Front",
+    "sideBack": "Back",
     "cardHint": "Drag or tap to inspect the 360° contour unwrap",
     "downloadFront": "Save Front PNG",
     "downloadBack": "Save Back PNG",
@@ -673,7 +673,7 @@
     },
     "care": {
       "heading": "Use & care",
-      "fit": "Designed for standard BIC Slim (J23/J3) lighters. Not compatible with full-size BIC J6, Cricket, or mini lighters.",
+      "fit": "Designed for standard BIC Slim (J23/J3) lighters; sleeve only (lighter not included). Not compatible with full-size BIC J6, Cricket, or mini lighters.",
       "replace": "To replace the lighter, push gently upward through the 7 mm release hole at the base using a pen or fingertip.",
       "heat": "Avoid temperatures above 55°C (such as a parked car or direct sunlight) and wipe clean with a soft dry cloth."
     }

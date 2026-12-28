@@ -204,8 +204,9 @@
     .gyul-certificate-grid {
       grid-template-columns: minmax(0, 1fr) 26rem;
       gap: clamp(3rem, 6vw, 5.5rem);
-      align-items: center;
+      align-items: start;
       min-height: min(76dvh, 46rem);
+      padding-top: 0.5rem;
     }
   }
 
@@ -252,23 +253,23 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: min(60dvh, 38rem);
+    height: min(48dvh, 30rem);
   }
 
   @media (min-width: 64rem) {
     .gyul-stage-spin-box {
-      height: min(68dvh, 42rem);
+      height: min(60dvh, 37rem);
     }
   }
 
   .gyul-stage-spin {
-    width: min(100%, calc(min(60dvh, 38rem) * 2 / 3));
+    width: min(100%, calc(min(48dvh, 30rem) * 2 / 3));
     aspect-ratio: 2 / 3;
   }
 
   @media (min-width: 64rem) {
     .gyul-stage-spin {
-      width: min(100%, calc(min(68dvh, 42rem) * 2 / 3));
+      width: min(100%, calc(min(60dvh, 37rem) * 2 / 3));
     }
   }
 

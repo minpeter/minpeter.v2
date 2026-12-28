@@ -409,8 +409,8 @@
       "gyul": {
         "seoTitle": "피터메이드 결 / GYUL — 1-of-1 등고선 BIC 슬림 라이터 케이스 | minpeter",
         "displayName": "피터메이드 결 / GYUL",
-        "variant": "BIC 슬림 라이터 케이스 · 1-of-1 등고선",
-        "license": "1 OF 1",
+        "variant": "BIC 슬림 라이터 케이스 (라이터 미포함)",
+        "license": "발매 예정",
         "intro": "고유한 등고선 지형으로 제작되어 같은 패턴을 두 번 만들지 않는 단 하나의 라이터 케이스.",
         "description": "피터메이드(PETERMADE) 결 / GYUL — 한국 편의점 표준 BIC 슬림(J23/J3) 전용 1-of-1 등고선 지형 라이터 케이스. 아이언 그레이 메탈릭 마감, 케이스 단품(라이터 미포함), 개별 디지털 워런티 아카이브 제공.",
         "overview": "피터메이드(PETERMADE) 결(GYUL)은 하나의 고유 시드로 생성되는 등고선 지형을 그대로 조형해, 세상에 같은 표면 패턴이 두 번 만들어지지 않는 1-of-1 라이터 케이스입니다. 한국 편의점 표준 BIC 슬림(J23/J3) 라이터에 맞춰 설계되었으며, 바닥 중앙 Ø 7 mm 분리 홀로 라이터를 손쉽게 교체할 수 있습니다. 모든 개체에는 고유 번호·시드와 360° 표면 전개도가 기록된 디지털 워런티가 제공됩니다.",
@@ -620,14 +620,13 @@
     "allPosts": "모든 글"
   },
   "gyulArchive": {
-    "kicker": "PETERMADE / SURFACE ARCHIVE",
     "title": "결 / GYUL",
     "archiveSectionTitle": "1-of-1 서피스 아카이브",
     "jumpToArchive": "1-of-1 에디션 아카이브 보기",
     "stageModeLabel": "보기 방식",
     "stageModeObject": "360° 오브제",
     "stageModeCard": "워런티 카드",
-    "objectHint": "드래그하거나 화살표 키로 실제 개체 360° 확인",
+    "objectHint": "드래그하거나 화살표 키로 360° 회전",
     "seoTitle": "결 / GYUL 1-of-1 디지털 워런티 아카이브 — PETERMADE",
     "description": "피터메이드(PETERMADE) 결(GYUL) 1-of-1 등고선 라이터 케이스의 개별 디지털 워런티와 360° 표면 전개 아카이브.",
     "intro": "고유한 등고선 지형으로 제작되어 같은 패턴을 두 번 만들지 않는 단 하나의 오브제. 발급된 각 개체의 1-of-1 디지털 워런티와 360° 표면 전개도를 기록합니다.",
@@ -649,12 +648,13 @@
       "issued": "정품 발급 완료"
     },
     "certificateLead": "이 개체의 등고선 시드는 단 한 번만 사용되며 영구 잠금 처리되었습니다. 실제 개체의 360° 표면과 1-of-1 디지털 워런티 카드를 함께 확인할 수 있습니다.",
+    "certificateLeadRevisedRender": "이 개체의 등고선 시드는 단 한 번만 사용되며 영구 잠금 처리되었습니다. 개정된 디자인의 3D 렌더와 1-of-1 디지털 워런티 카드를 함께 확인할 수 있습니다. 렌더의 외형은 실제 #088과 다를 수 있습니다.",
     "cardSectionLabel": "결 #{edition} 3D 워런티 카드",
     "cardStageLabel": "결 #{edition} 워런티 카드 뒤집기 (드래그하거나 엔터·스페이스 키로 앞뒷면 전환)",
     "cardFrontAlt": "결 / GYUL #{edition} 1-of-1 리소그래프 워런티 카드 앞면",
     "cardBackAlt": "결 / GYUL #{edition} (SEED {seed}) 360도 표면 등고선 전개도 뒷면",
-    "sideFront": "앞면 · 마크",
-    "sideBack": "뒷면 · 360° 지형",
+    "sideFront": "앞면",
+    "sideBack": "뒷면",
     "cardHint": "드래그하거나 탭해 360° 표면 전개도 확인",
     "downloadFront": "앞면 PNG 저장",
     "downloadBack": "뒷면 PNG 저장",
@@ -673,7 +673,7 @@
     },
     "care": {
       "heading": "사용 및 관리 안내",
-      "fit": "한국 편의점 표준 BIC 슬림(J23/J3) 전용입니다. 일반 굵은 BIC J6·크리켓·미니 라이터는 호환되지 않습니다.",
+      "fit": "한국 편의점 표준 BIC 슬림(J23/J3) 전용이며 라이터 본체는 포함되지 않습니다(케이스 단품). 일반 굵은 BIC J6·크리켓·미니 라이터는 호환되지 않습니다.",
       "replace": "라이터 교체 시 바닥 중앙의 분리 홀(Ø 7 mm)을 볼펜이나 손가락으로 밀어 올리세요.",
       "heat": "55℃ 이상 고온(차량 내부, 직사광선)에서 변형될 수 있으며, 부드러운 마른 천으로 닦아 관리해 주세요."
     }

@@ -108,6 +108,14 @@ body:has(
     margin-inline: auto;
   }
 
+  @media (max-width: 63.99rem) {
+    .store-grid > .store-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - clamp(1.25rem, 4vw, 3.5rem)) / 2);
+    }
+  }
+
   @media (min-width: 64rem) {
     .store-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -227,6 +235,7 @@ body:has(
     overflow-wrap: break-word;
   }
 
+  .store:lang(ko),
   .store-prose:lang(ko) {
     word-break: keep-all;
   }

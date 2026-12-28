@@ -194,7 +194,11 @@ export default async function Page(
               <span>/</span>
               <span>{t(`status.${record.status}`)}</span>
             </p>
-            <p className="store-prose">{t("certificateLead")}</p>
+            <p className="store-prose">
+              {record.edition === "088"
+                ? t("certificateLeadRevisedRender")
+                : t("certificateLead")}
+            </p>
           </header>
 
           <GyulWarrantyActions

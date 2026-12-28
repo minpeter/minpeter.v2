@@ -201,9 +201,6 @@ export default async function Page(props: PageProps<"/[locale]/store/gyul">) {
       >
         <header className="gyul-archive-hero">
           <div className="gyul-archive-heading">
-            <p className="store-label text-muted-foreground">
-              {tArchive("kicker")}
-            </p>
             <h2 id="gyul-archive-heading">{tArchive("archiveSectionTitle")}</h2>
             <p className="store-prose">{tArchive("intro")}</p>
           </div>

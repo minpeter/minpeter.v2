@@ -409,8 +409,8 @@
       "gyul": {
         "seoTitle": "PETERMADE GYUL — 1-of-1 等高線 BIC スリム ライターケース | minpeter",
         "displayName": "PETERMADE GYUL",
-        "variant": "BIC スリム ライターケース · 1-of-1 等高線",
-        "license": "1 OF 1",
+        "variant": "BIC スリム ライターケース（ライター別売）",
+        "license": "発売予定",
         "intro": "固有の等高線地形から生成され、同じパターンを二度と作らない一点もののライターケース。",
         "description": "PETERMADE GYUL — BIC スリム（J23/J3）専用の1-of-1等高線ライターケース。アイアングレーメタリック仕上げ、ケース単体（ライター本体別売）、個別デジタルワランティアーカイブ対応。",
         "overview": "PETERMADE GYULは、一度だけ使用される固有シードから等高線地形を生成し、同じ模様を二度と作らない1-of-1ライターケースです。BICスリム（J23/J3）ライター専用設計で、底面中央の7mmホールから簡単に交換できます。各個体にはエディション番号・シード・360°表面展開図を記録したデジタルワランティが発行されます。",
@@ -620,14 +620,13 @@
     "allPosts": "すべての記事"
   },
   "gyulArchive": {
-    "kicker": "PETERMADE / SURFACE ARCHIVE",
     "title": "결 / GYUL",
     "archiveSectionTitle": "1-of-1 サーフェスアーカイブ",
     "jumpToArchive": "1-of-1 アーカイブを見る",
     "stageModeLabel": "表示モード",
     "stageModeObject": "360° オブジェ",
     "stageModeCard": "ワランティカード",
-    "objectHint": "ドラッグまたは矢印キーで実個体を360°確認",
+    "objectHint": "ドラッグまたは矢印キーで360°回転",
     "seoTitle": "GYUL 1-of-1 デジタルワランティアーカイブ — PETERMADE",
     "description": "PETERMADE GYUL 1-of-1 等高線ライターケースのデジタルワランティと360°表面展開アーカイブ。",
     "intro": "固有の等高線地形から生成され、同じパターンを二度と作らない一点もののオブジェ。各個体の1-of-1デジタルワランティカードと360°展開図を記録しています。",
@@ -649,12 +648,13 @@
       "issued": "発行済み"
     },
     "certificateLead": "この個体の等高線シードは一度のみ使用され永久ロックされています。実物の360°造形と1-of-1デジタルワランティカードを併せて確認できます。",
+    "certificateLeadRevisedRender": "この個体の等高線シードは一度のみ使用され永久ロックされています。改訂デザインの3Dレンダーと1-of-1デジタルワランティカードを併せて確認できます。レンダーの外形は実際の#088と異なる場合があります。",
     "cardSectionLabel": "GYUL #{edition} 3D ワランティカード",
     "cardStageLabel": "GYUL #{edition} ワランティカードを反転（ドラッグまたはEnter・Spaceキーで両面を表示）",
     "cardFrontAlt": "GYUL #{edition} 1-of-1 リソグラフワランティカード表面",
     "cardBackAlt": "GYUL #{edition} (SEED {seed}) 360度表面等高線展開図の裏面",
-    "sideFront": "表面 / マーク",
-    "sideBack": "裏面 / 360° 展開図",
+    "sideFront": "表面",
+    "sideBack": "裏面",
     "cardHint": "ドラッグまたはタップで360°展開図を表示",
     "downloadFront": "表面 PNG を保存",
     "downloadBack": "裏面 PNG を保存",
@@ -673,7 +673,7 @@
     },
     "care": {
       "heading": "使用とお手入れ",
-      "fit": "BIC スリム（J23/J3）専用です。太めの BIC J6・クリケット・ミニライターには対応していません。",
+      "fit": "BIC スリム（J23/J3）専用で、ライター本体は付属しません（ケース単体）。太めの BIC J6・クリケット・ミニライターには対応していません。",
       "replace": "ライター交換時は底面中央の7mmホールからペンや指で押し上げてください。",
       "heat": "55℃以上の高温（車内や直射日光）を避け、乾いた柔らかい布でお手入れしてください。"
     }

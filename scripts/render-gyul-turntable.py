@@ -405,7 +405,7 @@ def setup_turntable_camera() -> bpy.types.Object:
 
     cam_data.dof.use_dof = True
     cam_data.dof.focus_distance = direction.length - 0.0125  # Locked on front relief crest
-    cam_data.dof.aperture_fstop = 14.0
+    cam_data.dof.aperture_fstop = 22.0
     cam_data.dof.aperture_blades = 9
     cam_data.dof.aperture_ratio = 0.95
 
