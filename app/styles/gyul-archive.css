@@ -1,0 +1,418 @@
+/* GYUL 1-of-1 Surface Archive & Digital Warranty (`/store/gyul`, `/store/gyul/[edition]`).
+   Built on the pure-black `/store` surface and mono label typography from products.css. */
+
+@layer base {
+  .gyul-product-page {
+    display: grid;
+    gap: 0;
+  }
+
+  .gyul-archive-band {
+    display: grid;
+    gap: 2.25rem;
+    width: 100%;
+    max-width: 72rem;
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    margin-inline: auto;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    scroll-margin-top: 2rem;
+    border-top: 1px solid hsl(var(--foreground) / 0.14);
+  }
+
+  .gyul-archive-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: end;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.1);
+  }
+
+  @media (min-width: 56rem) {
+    .gyul-archive-hero {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 3rem;
+    }
+  }
+
+  .gyul-archive-heading {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 34rem;
+  }
+
+  .gyul-archive-heading h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .gyul-archive-lookup-wrap {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .gyul-lookup {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .gyul-lookup-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .gyul-lookup-input {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    color: hsl(var(--foreground));
+    outline: none;
+    background: transparent;
+    border: 1px solid hsl(var(--foreground) / 0.25);
+    transition: border-color 160ms ease;
+  }
+
+  .gyul-lookup-input::placeholder {
+    color: hsl(var(--muted-foreground) / 0.75);
+  }
+
+  .gyul-lookup-input:focus-visible {
+    border-color: hsl(var(--foreground));
+  }
+
+  .gyul-lookup-submit {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    cursor: pointer;
+  }
+
+  .gyul-lookup-error {
+    margin: 0;
+    color: #dfd222;
+  }
+
+  .gyul-registry {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .gyul-registry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .gyul-edition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 2.25rem 1.75rem;
+  }
+
+  .gyul-edition-tile {
+    display: grid;
+    gap: 0.875rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gyul-edition-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #1f211f;
+    border: 1px solid hsl(var(--foreground) / 0.14);
+    transition: border-color 180ms ease;
+  }
+
+  .gyul-edition-tile:is(:hover, :focus-visible) .gyul-edition-media {
+    border-color: hsl(var(--foreground) / 0.5);
+  }
+
+  .gyul-edition-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 280ms ease;
+  }
+
+  .gyul-edition-img-back {
+    opacity: 0;
+  }
+
+  .gyul-edition-tile:is(:hover, :focus-visible) .gyul-edition-img-back {
+    opacity: 1;
+  }
+
+  .gyul-edition-meta {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .gyul-edition-meta-top {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .gyul-edition-number {
+    color: #20d49b;
+  }
+
+  .gyul-edition-status {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .gyul-edition-meta-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    justify-content: space-between;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .gyul-archive-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid hsl(var(--foreground) / 0.14);
+  }
+
+  /* Individual 1-of-1 Digital Warranty Certificate (`/store/gyul/[edition]`). */
+  .gyul-certificate-page {
+    max-width: 78rem;
+  }
+
+  .gyul-certificate-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .gyul-certificate-grid {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: start;
+      min-height: min(76dvh, 46rem);
+      padding-top: 0.5rem;
+    }
+  }
+
+  .gyul-certificate-visual {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .gyul-edition-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: center;
+    width: 100%;
+    max-width: 32rem;
+  }
+
+  .gyul-stage-mode-fieldset,
+  .gyul-stage-view-fieldset {
+    width: min(100%, 22rem);
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .gyul-stage-mode-toggle .store-view-option,
+  .gyul-stage-view-toggle .store-view-option {
+    word-break: keep-all;
+    white-space: nowrap;
+  }
+
+  .gyul-stage-object-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .gyul-stage-spin-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: min(48dvh, 30rem);
+  }
+
+  @media (min-width: 64rem) {
+    .gyul-stage-spin-box {
+      height: min(60dvh, 37rem);
+    }
+  }
+
+  .gyul-stage-spin {
+    width: min(100%, calc(min(48dvh, 30rem) * 2 / 3));
+    aspect-ratio: 2 / 3;
+  }
+
+  @media (min-width: 64rem) {
+    .gyul-stage-spin {
+      width: min(100%, calc(min(60dvh, 37rem) * 2 / 3));
+    }
+  }
+
+  .gyul-stage-view-fieldset {
+    width: min(100%, 18rem);
+  }
+
+  .gyul-stage-hint {
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .gyul-certificate-sidebar {
+    display: grid;
+    gap: 1.4rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .gyul-breadcrumb {
+    display: flex;
+  }
+
+  .gyul-certificate-heading {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .gyul-certificate-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .gyul-certificate-heading h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .gyul-certificate-edition {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: #20d49b;
+    letter-spacing: -0.02em;
+  }
+
+  .gyul-certificate-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .gyul-actions {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .gyul-action-btn {
+    min-height: 2.75rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .gyul-action-inner {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gyul-hash-copy {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-self: start;
+    padding: 0.25rem 0;
+    color: hsl(var(--muted-foreground));
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    transition: color 160ms ease;
+  }
+
+  .gyul-hash-copy:hover,
+  .gyul-hash-copy:focus-visible {
+    color: hsl(var(--foreground));
+  }
+
+  .gyul-ledger {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid hsl(var(--foreground) / 0.14);
+  }
+
+  .gyul-ledger-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.1);
+  }
+
+  .gyul-ledger-row dt {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .gyul-ledger-row dd {
+    margin: 0;
+    color: hsl(var(--foreground));
+    text-align: right;
+  }
+
+  .gyul-ledger-hash {
+    text-transform: none;
+    letter-spacing: 0.03em;
+  }
+
+  .gyul-care-details {
+    border-bottom: 1px solid hsl(var(--foreground) / 0.14);
+  }
+
+  .gyul-certificate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gyul-edition-img {
+      transition: none;
+    }
+  }
+}

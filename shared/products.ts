@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import rule60SpinPoster from "./assets/products/rule60-spin-poster.webp";
+import { getDefaultGyulSpin } from "./gyul-archive";
 import {
   personalManifestToSpin,
   validatedPersonalManifest,
@@ -7,6 +8,7 @@ import {
 import { getDefaultStandSpin } from "./skateboard-stand";
 
 /** Message keys under `products.items.<key>.details`, per product. */
+type GyulDetail = "edition" | "fit" | "release" | "size";
 type Rule60Detail =
   "joints" | "license" | "print" | "reuse" | "size" | "status";
 type SkateboardStandDetail = "fit" | "pads" | "size" | "slot";
@@ -17,6 +19,8 @@ type SkateboardStandDetail = "fit" | "pads" | "size" | "slot";
  */
 export interface ProductSpin {
   basePath: string;
+  /** Optional canvas color space; use `"display-p3"` only for wide-gamut P3 assets so sRGB frames stay bit-exact. */
+  colorSpace?: "display-p3" | "srgb";
   /** 0-based frame shown at rest; `poster` is the same frame, optimized for first paint. */
   defaultFrame: number;
   frameCount: number;
@@ -62,6 +66,11 @@ interface ProductBase {
 }
 
 export type Product =
+  | (ProductBase & {
+      customizer: "gyul";
+      details: readonly GyulDetail[];
+      key: "gyul";
+    })
   | (ProductBase & {
       customizer: "maru60";
       details: readonly Rule60Detail[];
@@ -146,6 +155,23 @@ export const PRODUCTS: readonly Product[] = [
     // Naver Smart Store product marketing link (reduces external-traffic shopping fee to 1%).
     storeChannel: {
       href: "https://mkt.shopping.naver.com/link/6b0558f9d54ba872e8db5259",
+      kind: "naver-smart-store",
+    },
+  },
+  {
+    customizer: "gyul",
+    details: ["size", "fit", "release", "edition"],
+    key: "gyul",
+    name: "결 / GYUL",
+    preview: {
+      image: "/assets/gyul/editions/088/og.png",
+    },
+    slug: "gyul",
+    spin: getDefaultGyulSpin("lighter"),
+    // Naver Smart Store home marketing link ahead of GYUL launch.
+    storeChannel: {
+      href: "https://mkt.shopping.naver.com/link/6b053b42f072e06bc99b55b0",
+      intent: "notify",
       kind: "naver-smart-store",
     },
   },

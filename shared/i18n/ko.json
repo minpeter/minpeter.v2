@@ -329,10 +329,10 @@
     "navigationLabel": "제품 탐색",
     "title": "제품",
     "brandName": "피터메이드 (PETERMADE)",
-    "catalogSeoTitle": "피터메이드 (PETERMADE) 제품 — 스케이트보드 거치대 · MARU60 | minpeter",
+    "catalogSeoTitle": "피터메이드 (PETERMADE) 제품 — 스케이트보드 거치대 · 결(GYUL) · MARU60 | minpeter",
     "description": "피터메이드(PETERMADE)는 minpeter가 직접 설계하고 3D 프린팅으로 제작하는 오브젝트 브랜드입니다. 네이버 스마트스토어(/minpeter)에서 판매합니다.",
     "catalogHeading": "PETERMADE · 피터메이드",
-    "catalogIntro": "직접 설계하고 3D 프린팅으로 제작하는 오브젝트 브랜드. 8인치 스케이트보드 무타공 바닥 자립 거치대는 네이버 스마트스토어에서 판매 중이며, 커스텀 키보드 하우징은 발매 예정입니다.",
+    "catalogIntro": "직접 설계하고 3D 프린팅으로 제작하는 오브젝트 브랜드. 8인치 스케이트보드 무타공 바닥 자립 거치대는 네이버 스마트스토어에서 판매 중이며, 1-of-1 라이터 케이스 결(GYUL)과 커스텀 키보드 하우징은 발매 예정입니다.",
     "catalogStoreLink": "피터메이드 네이버 스마트스토어 (smartstore.naver.com/minpeter)",
     "overviewLabel": "제품 개요",
     "specsLabel": "상세 스펙",
@@ -405,7 +405,42 @@
           "pads": "3M SJ5302 범폰 좌석 ×4",
           "fit": "8\" 스탠다드 스트리트 데크 실물 확인"
         }
+      },
+      "gyul": {
+        "seoTitle": "피터메이드 결 / GYUL — 1-of-1 등고선 BIC 슬림 라이터 케이스 | minpeter",
+        "displayName": "피터메이드 결 / GYUL",
+        "variant": "BIC 슬림 라이터 케이스 (라이터 미포함)",
+        "license": "발매 예정",
+        "intro": "고유한 등고선 지형으로 제작되어 같은 패턴을 두 번 만들지 않는 단 하나의 라이터 케이스.",
+        "description": "피터메이드(PETERMADE) 결 / GYUL — 한국 편의점 표준 BIC 슬림(J23/J3) 전용 1-of-1 등고선 지형 라이터 케이스. 아이언 그레이 메탈릭 마감, 케이스 단품(라이터 미포함), 개별 디지털 워런티 아카이브 제공.",
+        "overview": "피터메이드(PETERMADE) 결(GYUL)은 하나의 고유 시드로 생성되는 등고선 지형을 그대로 조형해, 세상에 같은 표면 패턴이 두 번 만들어지지 않는 1-of-1 라이터 케이스입니다. 한국 편의점 표준 BIC 슬림(J23/J3) 라이터에 맞춰 설계되었으며, 바닥 중앙 Ø 7 mm 분리 홀로 라이터를 손쉽게 교체할 수 있습니다. 모든 개체에는 고유 번호·시드와 360° 표면 전개도가 기록된 디지털 워런티가 제공됩니다.",
+        "colorAvailabilityNote": "1차 출시 단일 마감은 깊은 메탈릭 입자감의 아이언 그레이 메탈릭(Iron Gray Metallic)입니다. 라이터 본체는 포함되지 않는 케이스 단품 구성이며, 네이버 스마트스토어에서 출시 알림을 받을 수 있습니다.",
+        "faq": {
+          "q1": "어떤 라이터와 호환되나요? 라이터도 함께 들어 있나요?",
+          "a1": "한국 편의점 표준 BIC 슬림 라이터(J23/J3) 전용 케이스입니다. 일반 굵은 BIC J6, 크리켓, 미니 라이터는 호환되지 않으며, 택배 안전 규정상 라이터 본체는 미포함(케이스 단품)입니다.",
+          "q2": "모든 제품이 정말 서로 다른 패턴인가요?",
+          "a2": "네. 개체마다 고유한 등고선 시드를 한 번만 사용하고 영구 잠금(1-of-1)하여 동일한 패턴을 다시 제작하지 않습니다. 각 개체의 고유 번호와 360° 표면 전개도는 디지털 워런티 아카이브에 기록됩니다.",
+          "q3": "다 쓴 라이터는 어떻게 빼고 교체하나요?",
+          "a3": "케이스 바닥 중앙의 Ø 7 mm 분리 홀을 볼펜이나 손가락으로 가볍게 밀어 올리면 라이터가 부드럽게 분리됩니다.",
+          "q4": "보관 및 관리 시 주의할 점이 있나요?",
+          "a4": "소재 특성상 55℃ 이상 고온(차량 내부, 직사광선, 난방기 근처)에서 변형될 수 있으므로 피해 주시고, 부드러운 마른 천으로 닦아 관리해 주세요."
+        },
+        "details": {
+          "size": "약 28.6 × 18.6 × 68.0 mm (개체별 ±1 mm)",
+          "fit": "BIC 슬림(J23/J3) 전용 · 케이스 단품(라이터 미포함)",
+          "release": "하단 Ø 7 mm 분리 홀 · 아이언 그레이 메탈릭 마감",
+          "edition": "1-of-1 고유 등고선 시드 · 디지털 워런티 아카이브 제공"
+        }
       }
+    },
+    "gyulCustomization": {
+      "viewLabel": "보기",
+      "views": {
+        "lighter": "라이터 장착",
+        "sleeve": "케이스 단품"
+      },
+      "lighterPreviewLabel": "BIC 슬림 라이터를 장착한 결 / GYUL 재구성 3D 렌더 (실제 사진이 아님): 드래그하거나 화살표 키로 360° 회전",
+      "sleevePreviewLabel": "결 / GYUL 케이스 단품 재구성 3D 렌더 (실제 사진이 아님): 드래그하거나 화살표 키로 360° 회전"
     },
     "standCustomization": {
       "viewLabel": "보기",
@@ -583,6 +618,65 @@
     "socialLabel": "소셜 링크",
     "recentTitle": "최근 글",
     "allPosts": "모든 글"
+  },
+  "gyulArchive": {
+    "title": "결 / GYUL",
+    "archiveSectionTitle": "1-of-1 서피스 아카이브",
+    "jumpToArchive": "1-of-1 에디션 아카이브 보기",
+    "stageModeLabel": "보기 방식",
+    "stageModeObject": "360° 오브제",
+    "stageModeCard": "워런티 카드",
+    "objectHint": "드래그하거나 화살표 키로 360° 회전",
+    "seoTitle": "결 / GYUL 1-of-1 디지털 워런티 아카이브 — PETERMADE",
+    "description": "피터메이드(PETERMADE) 결(GYUL) 1-of-1 등고선 라이터 케이스의 개별 디지털 워런티와 360° 표면 전개 아카이브.",
+    "intro": "고유한 등고선 지형으로 제작되어 같은 패턴을 두 번 만들지 않는 단 하나의 오브제. 발급된 각 개체의 1-of-1 디지털 워런티와 360° 표면 전개도를 기록합니다.",
+    "lookupHeading": "에디션 조회",
+    "lookupPlaceholder": "088 또는 GYL-088",
+    "lookupButton": "조회",
+    "lookupNotFound": "등록되지 않은 에디션 번호입니다.",
+    "registryHeading": "등록된 에디션",
+    "editionCount": "총 {count}개체",
+    "backToArchive": "아카이브 목록",
+    "backToStore": "PETERMADE 스토어",
+    "smartStoreLink": "네이버 스마트스토어",
+    "breadcrumbLabel": "결 아카이브 탐색",
+    "editionSeoTitle": "결 / GYUL #{edition} — 1-of-1 디지털 워런티",
+    "editionSeoDescription": "피터메이드(PETERMADE) 결(GYUL) #{edition} ({code}, SEED {seed}) 1-of-1 디지털 워런티 카드와 360° 등고선 표면 전개도.",
+    "oneOfOneBadge": "1 OF 1",
+    "status": {
+      "archived": "보관용 아카이브",
+      "issued": "정품 발급 완료"
+    },
+    "certificateLead": "이 개체의 등고선 시드는 단 한 번만 사용되며 영구 잠금 처리되었습니다. 실제 개체의 360° 표면과 1-of-1 디지털 워런티 카드를 함께 확인할 수 있습니다.",
+    "certificateLeadRevisedRender": "이 개체의 등고선 시드는 단 한 번만 사용되며 영구 잠금 처리되었습니다. 개정된 디자인의 3D 렌더와 1-of-1 디지털 워런티 카드를 함께 확인할 수 있습니다. 렌더의 외형은 실제 #088과 다를 수 있습니다.",
+    "cardSectionLabel": "결 #{edition} 3D 워런티 카드",
+    "cardStageLabel": "결 #{edition} 워런티 카드 뒤집기 (드래그하거나 엔터·스페이스 키로 앞뒷면 전환)",
+    "cardFrontAlt": "결 / GYUL #{edition} 1-of-1 리소그래프 워런티 카드 앞면",
+    "cardBackAlt": "결 / GYUL #{edition} (SEED {seed}) 360도 표면 등고선 전개도 뒷면",
+    "sideFront": "앞면",
+    "sideBack": "뒷면",
+    "cardHint": "드래그하거나 탭해 360° 표면 전개도 확인",
+    "downloadFront": "앞면 PNG 저장",
+    "downloadBack": "뒷면 PNG 저장",
+    "copyLink": "링크 공유",
+    "copiedLink": "링크 복사됨",
+    "copyHash": "검증 해시(SHA-256) 복사",
+    "copiedHash": "해시 복사됨",
+    "ledger": {
+      "code": "에디션 코드",
+      "seed": "지형 시드",
+      "seedNote": "영구 잠금",
+      "issued": "제작일",
+      "finish": "마감",
+      "fit": "호환 규격",
+      "fingerprint": "디지털 지문"
+    },
+    "care": {
+      "heading": "사용 및 관리 안내",
+      "fit": "한국 편의점 표준 BIC 슬림(J23/J3) 전용이며 라이터 본체는 포함되지 않습니다(케이스 단품). 일반 굵은 BIC J6·크리켓·미니 라이터는 호환되지 않습니다.",
+      "replace": "라이터 교체 시 바닥 중앙의 분리 홀(Ø 7 mm)을 볼펜이나 손가락으로 밀어 올리세요.",
+      "heat": "55℃ 이상 고온(차량 내부, 직사광선)에서 변형될 수 있으며, 부드러운 마른 천으로 닦아 관리해 주세요."
+    }
   },
   "notFound": {
     "navigationLabel": "404 페이지 탐색",

@@ -1,0 +1,86 @@
+[
+  {
+    "assets": {
+      "backDownload": "/assets/gyul/editions/088/GYUL-088-back.png",
+      "backWebp": "/assets/gyul/editions/088/back.webp",
+      "frontDownload": "/assets/gyul/editions/088/GYUL-088-front.png",
+      "frontWebp": "/assets/gyul/editions/088/front.webp",
+      "og": "/assets/gyul/editions/088/og.png"
+    },
+    "code": "GYL-088",
+    "edition": "088",
+    "editionNumber": 88,
+    "finish": "Iron Gray Metallic",
+    "fit": "BIC Slim (J23 / J3)",
+    "issuedAt": "2026-12-27T19:05:30+09:00",
+    "seed": 1130,
+    "sha256": "5c09e6c964da75ac8bbd88086f79f65e609402597ecde84f65469dc5c500b68d",
+    "status": "archived",
+    "turntable": {
+      "lighter": {
+        "basePath": "/assets/gyul/editions/088/turntable/lighter",
+        "frameCount": 24,
+        "frameSources": [
+          "/assets/gyul/editions/088/turntable/lighter/frame_000.webp?v=82ec09d64448",
+          "/assets/gyul/editions/088/turntable/lighter/frame_015.webp?v=2d7ba44f9d71",
+          "/assets/gyul/editions/088/turntable/lighter/frame_030.webp?v=8ebc16da70a9",
+          "/assets/gyul/editions/088/turntable/lighter/frame_045.webp?v=30068b74ed79",
+          "/assets/gyul/editions/088/turntable/lighter/frame_060.webp?v=3a6c0cfaaf4d",
+          "/assets/gyul/editions/088/turntable/lighter/frame_075.webp?v=f0284f78e13b",
+          "/assets/gyul/editions/088/turntable/lighter/frame_090.webp?v=2b49dae99962",
+          "/assets/gyul/editions/088/turntable/lighter/frame_105.webp?v=1d4d4ca87aaf",
+          "/assets/gyul/editions/088/turntable/lighter/frame_120.webp?v=facce1e9e1f2",
+          "/assets/gyul/editions/088/turntable/lighter/frame_135.webp?v=f004ac540566",
+          "/assets/gyul/editions/088/turntable/lighter/frame_150.webp?v=3451743b4e88",
+          "/assets/gyul/editions/088/turntable/lighter/frame_165.webp?v=c3ea99581687",
+          "/assets/gyul/editions/088/turntable/lighter/frame_180.webp?v=626fce7824ff",
+          "/assets/gyul/editions/088/turntable/lighter/frame_195.webp?v=f5f3bdfa5108",
+          "/assets/gyul/editions/088/turntable/lighter/frame_210.webp?v=436467a8d476",
+          "/assets/gyul/editions/088/turntable/lighter/frame_225.webp?v=f01a2d3e9a41",
+          "/assets/gyul/editions/088/turntable/lighter/frame_240.webp?v=b27c27b773cd",
+          "/assets/gyul/editions/088/turntable/lighter/frame_255.webp?v=4ff9fc5254f8",
+          "/assets/gyul/editions/088/turntable/lighter/frame_270.webp?v=9b8a046671d2",
+          "/assets/gyul/editions/088/turntable/lighter/frame_285.webp?v=e53342b7d305",
+          "/assets/gyul/editions/088/turntable/lighter/frame_300.webp?v=a8f2c78fa876",
+          "/assets/gyul/editions/088/turntable/lighter/frame_315.webp?v=9fefef2192a0",
+          "/assets/gyul/editions/088/turntable/lighter/frame_330.webp?v=dc377f4fd95a",
+          "/assets/gyul/editions/088/turntable/lighter/frame_345.webp?v=575c87764ccf"
+        ],
+        "height": 1536,
+        "width": 1024
+      },
+      "sleeve": {
+        "basePath": "/assets/gyul/editions/088/turntable/sleeve",
+        "frameCount": 24,
+        "frameSources": [
+          "/assets/gyul/editions/088/turntable/sleeve/frame_000.webp?v=9bb505c94a47",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_015.webp?v=9961fb3ba79a",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_030.webp?v=4706ec491dcf",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_045.webp?v=b43de8a79933",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_060.webp?v=e09fa300c6eb",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_075.webp?v=863f2a013f89",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_090.webp?v=2677feed4ef8",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_105.webp?v=ea589e7aa733",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_120.webp?v=188f817bc65c",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_135.webp?v=c461bf7addd4",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_150.webp?v=65ced7729e7f",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_165.webp?v=aaa7d34dd550",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_180.webp?v=5f409f766178",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_195.webp?v=39c4746bf8ec",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_210.webp?v=8ea0b9259e90",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_225.webp?v=f9dd5432a2ca",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_240.webp?v=ee092c333230",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_255.webp?v=a3ce0956643a",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_270.webp?v=56063e2f8267",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_285.webp?v=1d71de817ac8",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_300.webp?v=0918efe59602",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_315.webp?v=36fb08d42918",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_330.webp?v=9cc80539bee6",
+          "/assets/gyul/editions/088/turntable/sleeve/frame_345.webp?v=d979258136d0"
+        ],
+        "height": 1536,
+        "width": 1024
+      }
+    }
+  }
+]

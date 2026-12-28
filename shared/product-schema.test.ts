@@ -138,7 +138,39 @@ describe("PETERMADE product JSON-LD & AEO metadata", () => {
 
     const catalog = getCatalogKeywords("ko");
     expect(catalog).toContain("피터메이드 스마트스토어");
+    expect(catalog).toContain("결 GYUL 라이터 케이스");
     expect(catalog).not.toContain("k8s");
+
+    const koGyul = getProductKeywords("gyul", "ko");
+    expect(koGyul).toContain("결 라이터 케이스");
+    expect(koGyul).toContain("BIC 슬림 라이터 케이스");
+    expect(koGyul).not.toContain("k8s");
+
+    const gyul = getProduct("gyul");
+    expect(gyul).toBeDefined();
+    if (!gyul) {
+      return;
+    }
+    const gyulSchema = buildProductDetailJsonLd({
+      alternateNames: ["결 / GYUL"],
+      colorNames: ["Iron Gray Metallic"],
+      description: "1-of-1 BIC 슬림 라이터 케이스",
+      displayName: "피터메이드 결 / GYUL",
+      faqs: [],
+      homeLabel: "minpeter",
+      locale: "ko",
+      product: gyul,
+      productsLabel: "제품",
+    });
+    expect(gyulSchema["@graph"]).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "Product",
+          sku: "PM-OBJ-02",
+          url: "https://minpeter.com/store/gyul",
+        }),
+      ])
+    );
   });
 
   it("emits BlogPosting and BreadcrumbList JSON-LD and links PETERMADE when tagged", () => {

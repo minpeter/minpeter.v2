@@ -36,7 +36,9 @@ import {
 export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
-  return PRODUCTS.map((product) => ({ slug: product.slug }));
+  return PRODUCTS.filter((product) => product.slug !== "gyul").map(
+    (product) => ({ slug: product.slug })
+  );
 }
 
 export async function generateMetadata(
@@ -210,7 +212,7 @@ async function ProductDetailContent({
   product,
 }: {
   locale: LocaleCode;
-  product: Product;
+  product: Exclude<Product, { customizer: "gyul" }>;
 }) {
   const messages = await getCachedMessages(locale);
   const t = createTranslator({ locale, messages, namespace: "products" });
@@ -510,7 +512,7 @@ export default async function Page(props: PageProps<"/[locale]/store/[slug]">) {
   const { locale: routeLocale, slug } = await props.params;
   const product = getProduct(slug);
 
-  if (!product) {
+  if (!product || product.customizer === "gyul") {
     notFound();
   }
 

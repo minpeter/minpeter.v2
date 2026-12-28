@@ -1,0 +1,207 @@
+.stage {
+  --rx: 4deg;
+  --ry: -6deg;
+  --tz: 0px;
+  --lift: 0px;
+  --card-scale: 1;
+  --front-sheen-x: 26%;
+  --front-sheen-y: 22%;
+  --back-sheen-x: 74%;
+  --back-sheen-y: 22%;
+  --sheen-alpha: 0.08;
+  --edge-light: 0.14;
+  --shadow-x: 2px;
+  --shadow-y: 0px;
+  --shadow-scale: 0.99;
+  --shadow-alpha: 0.55;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+  padding-block: 0.5rem 0.25rem;
+  perspective: 1150px;
+}
+
+.cardSlot {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1 / 1;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  /* biome-ignore lint/suspicious/useBaseline: -webkit-user-select covers WebKit/Safari while unprefixed user-select covers standard browsers. */
+  user-select: none;
+}
+
+.stage[data-dragging] .cardSlot {
+  cursor: grabbing;
+}
+
+.stagePad {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  cursor: inherit;
+  outline: none;
+  background: transparent;
+  border: 0;
+}
+
+.shadow {
+  position: absolute;
+  right: 8%;
+  bottom: -1.4rem;
+  left: 8%;
+  height: 1.6rem;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(32 212 155 / calc(var(--shadow-alpha) * 0.22)) 0%,
+    rgb(0 0 0 / var(--shadow-alpha)) 48%,
+    transparent 76%
+  );
+  border-radius: 9999px;
+  filter: blur(14px);
+  transform: translate3d(var(--shadow-x), var(--shadow-y), 0)
+    scaleX(var(--shadow-scale));
+  will-change: transform;
+}
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translate3d(0, var(--lift), var(--tz)) rotateX(var(--rx))
+    rotateY(var(--ry)) scale(var(--card-scale));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cardSlot:has(.stagePad:focus-visible) .cardBody {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 6px;
+}
+
+/* Zero-radius heavy charcoal paperboard edge thickness (matches 70x70mm print stock). */
+.lamina {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.laminaOuterFront {
+  background-color: #252825;
+  filter: brightness(calc(1 + var(--edge-light) * 0.35));
+  transform: translateZ(1.9px);
+}
+
+.laminaInnerFront {
+  background-color: #1f221f;
+  filter: brightness(calc(1 + var(--edge-light) * 0.25));
+  transform: translateZ(0.75px);
+}
+
+.laminaInnerBack {
+  background-color: #1c1f1c;
+  filter: brightness(calc(1 + var(--edge-light) * 0.25));
+  transform: translateZ(-0.75px);
+}
+
+.laminaOuterBack {
+  background-color: #222622;
+  filter: brightness(calc(1 + var(--edge-light) * 0.35));
+  transform: translateZ(-1.9px);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #232523;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backface-visibility: hidden;
+}
+
+.frontFace {
+  transform: translateZ(2.4px);
+}
+
+.backFace {
+  transform: rotateY(180deg) translateZ(2.4px);
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.sheenFront,
+.sheenBack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.sheenFront {
+  background: radial-gradient(
+    circle at var(--front-sheen-x) var(--front-sheen-y),
+    rgb(255 255 255 / var(--sheen-alpha)) 0%,
+    rgb(32 212 155 / calc(var(--sheen-alpha) * 0.28)) 32%,
+    transparent 68%
+  );
+}
+
+.sheenBack {
+  background: radial-gradient(
+    circle at var(--back-sheen-x) var(--back-sheen-y),
+    rgb(255 255 255 / var(--sheen-alpha)) 0%,
+    rgb(32 212 155 / calc(var(--sheen-alpha) * 0.36)) 34%,
+    transparent 68%
+  );
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  align-items: center;
+  width: min(100%, 27rem);
+}
+
+.sideToggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.sideToggle button {
+  word-break: keep-all;
+  white-space: nowrap;
+}
+
+.hint {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadow {
+    display: none;
+  }
+}
