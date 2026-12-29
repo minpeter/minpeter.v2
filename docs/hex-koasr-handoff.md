@@ -1,0 +1,23 @@
+# minpeter.v2 인계 · Hex는 왜 ‘그렇습니다’를 두 번 받아썼을까?
+
+담당은 워크스테이션의 minpeter.v2 프로젝트, Factory Droid · Gemini 4 Neon. 요청 범위는 블로그, Hugging Face 모델 카드 통합 사례, X 초안이다. 블로그는 이 프로젝트의 AGENTS.md, content/blog 관례와 기존 vllm-contribution 글의 문체를 따른다. 한국어 원고가 우선이며 영어판은 이 저장소의 규약에 맞춘다. 업스트림 이슈는 부모 스레드에서 제출했다. 블로그·모델 카드·X 작업 범위는 게시 전 초안과 검증이다. 다른 스레드가 이미 로컬 Hex 전환을 완료했다. 공개 원고에는 개인 녹음이나 전문·로그·사용자 경로를 넣지 않는다.
+
+## 출판물의 주장과 증거
+
+- 공개 문장 한 단어 “그렇습니다.”에 1.2초의 디지털 무음 또는 약 −48 dBFS RMS의 백색잡음을 붙였다. 두 입력은 prefix 뒤의 PCM 샘플이 완전히 같다. 모델이 낸 첫 토큰 시간은 둘 다 3,360ms이고 최종 스트리밍 결과도 둘 다 “그렇습니다”였다. 무음이면 Hex가 stream을 선택한다. 잡음이면 첫 단어 이전 발화를 놓쳤다고 판단해 fallback으로 클립 전체를 재전사한 뒤 똑같은 “그렇습니다”를 냈다. 원본(접두부 없음)은 2,000ms, stream. 시각은 캡처 선행 구간을 포함한 엔진 기준이며 추가 대기시간이나 최초 발화 시각이 아니다.
+- 공식 Hex 3.6.0/3.6.1 Linux x64, Intel Iris Xe Vulkan에서 공개 Common Voice Korean 행 6·8·11을 각각 원본/무음/잡음으로 시도했다. 두 릴리스 모두 각 3개에서 원본/무음은 stream, 잡음은 fallback. 별도 진단 빌드(3.6.1 태그 6ee400d3cdae75778a31822faad5924f88a5efc3)에서 PauseCap::finalize의 self.stream.finalize()? 다음, 검사 직전 전사와 text_start_ms()를 관측했다. 11번 잡음 2회에서 Hex가 발화로 센 구간 합계는 1,400ms와 1,440ms다. 실제 로그 진단과 단일 공식 바이너리 실행을 구분한다. 다운로드 가능한 추가 speech detector는 테스트 프로필에 없었다.
+- 반례. 실제 조용한 한국어 첫 단어를 넣고 모델이 앞말을 버린 출력을 모의했다. 3.6.1 판정 코드가 첫머리 440ms를 발화로 세어 재전사를 요구했다. 최소 발화 레벨을 −55→−46dBFS로 올린 시험에서는 잡음을 거르는 동시에 앞말이 빠진 결과까지 통과시켰다. 모델이 실제 이 발화를 놓쳤다고 쓰면 틀린다. 회귀 테스트는 (1) 정답+source=stream, (2) 누락된 opening+fallback 둘 다 확인해야 한다. 제품 수정/배포나 보편적인 속도 향상은 이번 성과에 속하지 않는다.
+- 공개 HF revision `82ea5cf47cad00affd40b12139d4646ceeabbd49`의 `ko-nemotron-3.5-asr-streaming-0.6b.nemo`와 실제 변환 입력의 SHA-256은 `1a91819ce257f5013cac7e72efd7d35f20f2f64c2613df605bad31c7c2c6d3d0`로 같다. 12월 5일 빈 출력 디렉터리에서 `handy-computer/transcribe.cpp@f88d1ce661eca0d85a7dfb80be8a6c9edb63375f`의 변환기로 F32를 다시 생성하고 Q8_0로 양자화했다. 헤더 보정 전 SHA-256은 `c3a0f8446d67b387e64d2eb6dcf336009ff0d00cbdf1fd88c17daa99675ea22e`이고, bare 언어코드 28개를 추가한 Hex용 GGUF는 `07bda0148744ea88c8691b365bb32378e9e7892e1705485f53049478169b8fb0`로 원래 실험 파일과 정확히 일치한다. 모델 변환과 공개 WAV 생성, Hex 재생에 쓴 명령 전체는 [Hex #3455](https://github.com/anomalyco/hex/issues/3455)에 있다.
+- 공개 WAV 재현에는 TeamUNIVA/ko_asr_benchmarks, common_voice_ko, test row 11, id common_voice_ko_000011, 원본 WAV SHA-256 dc6f5642762b203896af6f86ec6b69640f7e0d29c4bb475b33cbe00eb0ce61bb. 16 kHz mono PCM16. 잡음 정의는 Python random.Random(2344), peak=32768*sqrt(3)*10**(-48/20), 19,200회 round(rng.uniform(-peak,peak)), signed little-endian int16. 원본 앞에 붙인다. 무음은 19,200 zero samples. 가상 마이크 PipeWire 모니터로 실시간 재생한 받아쓰기. hex dictation start 후 recording 상태 확인, 150ms 대기, paplay --device=bench --latency-msec=25 WAV, hex dictation stop --print, 서비스 로그에서 source와 사유 확인.
+- 로컬 성능 단위는 단축키를 놓은 시점→GTK 입력창에 최종 글자가 들어간 시간. Iris Xe/Vulkan, 별도 프로필/가상 키보드/가상 마이크, 설정마다 워밍업. 일상 설치 바이너리 Hex 3.5.2에서 짧은 공개 2개(각 2회)의 중앙값 v4 Q8 1.17초 / Stream Q8 실시간 켬 0.48초 / 같은 Stream 실시간 끔 0.64초. 개인 23.97초 단일 녹음 2회의 중앙값은 각각 6.45/2.36/2.06초. 공식 3.6.1에서 추가 확인한 항목은 긴 녹음·Stream 실시간 끔 하나로 0.795, 0.838초 모두 chunked. 공식 3.6.0에서 별도 공개 12개(Zeroth 6+Common Voice 6) 중앙값 v4 1.859초, Stream 실시간 켬 0.399초(12/12 stream), 끔 0.710초. 문자 편집 44/37/35개(참조 425자, 공백·지정 문장부호 제외). 문장부호가 한 개라도 있는 출력 8/0/0개. 3.6.0 개인 3개 두 번씩 실시간 켬에서 6/6 fallback. 빈도 추정·표본 혼합 금지. 24초에서 0.82초는 전체 추론시간이나 수정 전후 수치가 아니다.
+- 12월 5일 이 PC의 일상 Hex 3.5.2를 v4에서 KoASR Stream 0.6B 한국어로 실제 전환하고 Vulkan과 listener를 확인했다. 카드/글에 개인 모델 ID·경로 필요 없음. 실제 전화 성능을 이 자료로 주장하지 않는다.
+
+## 출처와 전달 순서
+
+본인 minpeter.com, GitHub minpeter (Woonggi Min), X @minpeter, HF minpeter. 기존 글 https://minpeter.com/en/blog/vllm-contribution 및 https://github.com/vllm-project/vllm/pull/16890 은 작은 재현 테스트로 실제 스트리밍 문제를 설명하는 선례다. 모델 카드는 https://huggingface.co/minpeter/koasr-stream-0.6b . 카드의 80ms는 런타임 스트리밍 문맥, A100 BS=16은 처리량이며 OpenMDW-1.1이다. https://huggingface.co/datasets/minpeter/koasr-wildbench 에 별도의 474개 평가가 있다. 본 실험에서 474개를 평가했다는 뜻이 아니다.
+
+Hex https://github.com/anomalyco/hex#contributing 은 외부 기여자에게 이슈에 진단·비식별 로그·diff를 받는다. https://github.com/anomalyco/hex/pull/2344 는 buffered Unified English 타임스탬프 완화, https://github.com/anomalyco/hex/issues/1517 은 Nemotron 실제 앞말 누락. 2026년 12월 5일 minpeter 계정으로 [Hex #3455](https://github.com/anomalyco/hex/issues/3455)를 열었다. 블로그·모델 카드·X 초안에서 이 주소를 직접 인용한다. 실제 외부 게시는 사용자가 결정한다. X 공개 초안 “Hex가 ‘그렇습니다’를 정확히 받아쓰고도 한 번 더 전사하는 경우를 찾았습니다. 같은 한국어 음성 앞에 1.2초 무음을 붙이면 바로 채택하고, 약한 잡음을 붙이면 첫 단어 시각이 같아도 다시 전사합니다.” 초안 끝에 https://github.com/anomalyco/hex/issues/3455 를 붙인다.
+
+## 원고와 검증 결과
+
+Factory Droid의 Gemini 4 Neon이 작성한 블로그 초안은 `content/blog/hex-koasr-double-transcription/index.mdx`(한국어)와 `index.en.mdx`(영어), 모델 카드와 X 초안은 `docs/hex-koasr-hf-model-card.md`와 `docs/hex-koasr-x-draft.md`다. 서브스레드 작업 디렉터리에 저장했다. `pnpm check`와 Vitest 479개가 통과했다. 부모 스레드에서 최종 원고로 `pnpm build`를 다시 실행해 정적 페이지 245개, 한국어·영어 본문 HTML 및 사이트맵 생성을 확인했다. 블로그·모델 카드·X 원고의 현재 상태는 공개 전 초안이다.
