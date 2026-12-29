@@ -224,34 +224,17 @@ function writeStagePose(
 
   const frontAngle = wrapSignedAngle(yaw);
   const backAngle = wrapSignedAngle(yaw - 180);
-  const ptrInfluence = motion.pointerActive ? 18 : 0;
 
-  const frontSheenX = clamp(
-    50 - frontAngle * 0.9 + motion.pointerX * ptrInfluence,
-    4,
-    96
-  );
-  const frontSheenY = clamp(
-    28 + pitch * 1.3 + motion.pointerY * ptrInfluence,
-    4,
-    96
-  );
-  const backSheenX = clamp(
-    50 - backAngle * 0.9 + motion.pointerX * ptrInfluence,
-    4,
-    96
-  );
-  const backSheenY = clamp(
-    28 + pitch * 1.3 + motion.pointerY * ptrInfluence,
-    4,
-    96
-  );
+  // World-anchored studio sheen driven strictly by card orientation (zero pointerup pop)
+  const frontSheenX = clamp(50 - frontAngle * 1.1, 4, 96);
+  const frontSheenY = clamp(28 + pitch * 1.45, 4, 96);
+  const backSheenX = clamp(50 - backAngle * 1.1, 4, 96);
+  const backSheenY = clamp(28 + pitch * 1.45, 4, 96);
 
   const glintPos = clamp(50 - frontAngle * 1.35 + pitch * 0.4, -30, 130);
   const backGlintPos = clamp(50 - backAngle * 1.35 + pitch * 0.4, -30, 130);
-  const glintAlpha = 0.015 + sinTurn * 0.03 + (motion.pointerActive ? 0.01 : 0);
-  const sheenAlpha =
-    0.055 + (motion.pointerActive ? 0.025 : 0) + sinTurn * 0.02;
+  const glintAlpha = 0.018 + sinTurn * 0.03;
+  const sheenAlpha = 0.062 + sinTurn * 0.022;
   const edgeLight = sinTurn ** 0.85;
 
   const shadowScale = 0.22 + 0.78 * cosTurn;
