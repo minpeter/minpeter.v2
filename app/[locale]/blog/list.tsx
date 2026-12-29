@@ -1,9 +1,7 @@
 "use client";
 
 import { Input, InputClear, InputGroup } from "@ui-sdk/react/input";
-import type { SortedResult } from "fumadocs-core/search";
-import { useDocsSearch } from "fumadocs-core/search/client";
-import { fetchClient } from "fumadocs-core/search/client/fetch";
+import { useFetchSearch } from "fumadocs-core/search/client";
 import { Loader2, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { debounce, parseAsString, useQueryState } from "nuqs";
@@ -23,19 +21,6 @@ import type { postMetadataType } from "@/shared/source";
 
 import { BlogListFallback } from "./list-fallback";
 import { extractMatchedUrls, filterByTitle } from "./post-search";
-
-type SearchOutcome =
-  | {
-      readonly data: SortedResult[];
-      readonly epoch: number;
-      readonly kind: "success";
-      readonly query: string;
-    }
-  | {
-      readonly epoch: number;
-      readonly kind: "error";
-      readonly query: string;
-    };
 
 /**
  * Client search island: owns the search input and URL `?q=` state.
@@ -64,76 +49,29 @@ export function BlogList({
     })
   );
   const [inputQuery, setInputQuery] = useState(() => normalizeBlogQuery(query));
-  const [searchOutcome, setSearchOutcome] = useState<SearchOutcome | null>(
-    null
-  );
   const expectedUrlQuery = useRef(normalizeBlogQuery(query));
   const lastObservedUrlQuery = useRef(normalizeBlogQuery(query));
-  const searchRequestId = useRef(0);
-  const searchEpochRef = useRef(0);
 
   const normalizedQuery = useMemo(
     () => normalizeBlogQuery(inputQuery),
     [inputQuery]
   );
   const deferredQuery = useDeferredValue(normalizedQuery);
-  const [searchSession, setSearchSession] = useState({
-    epoch: 0,
-    query: deferredQuery,
-  });
-  let currentSearchEpoch = searchSession.epoch;
-  if (searchSession.query !== deferredQuery) {
-    currentSearchEpoch = searchSession.epoch + 1;
-    setSearchSession({ epoch: currentSearchEpoch, query: deferredQuery });
-    setSearchOutcome(null);
-  }
 
-  const searchClient = useMemo(() => {
-    const client = fetchClient({
-      api: "/api/search",
-      locale: lang,
-    });
-
-    return {
-      ...client,
-      async search(searchText: string) {
-        const requestId = searchRequestId.current + 1;
-        const requestEpoch = searchEpochRef.current;
-        searchRequestId.current = requestId;
-        try {
-          const data = await client.search(searchText);
-          if (requestId === searchRequestId.current) {
-            setSearchOutcome({
-              data,
-              epoch: requestEpoch,
-              kind: "success",
-              query: searchText,
-            });
-          }
-          return data;
-        } catch (error: unknown) {
-          if (requestId === searchRequestId.current) {
-            setSearchOutcome({
-              epoch: requestEpoch,
-              kind: "error",
-              query: searchText,
-            });
-          }
-          throw error;
-        }
-      },
-    };
-  }, [lang]);
-
-  const { setSearch, query: searchQuery } = useDocsSearch({
-    client: searchClient,
+  const {
+    data: searchData,
+    error: searchError,
+    isLoading: isSearchLoading,
+    onSearchChange,
+    search: activeSearch,
+  } = useFetchSearch({
+    api: "/api/search",
+    locale: lang,
   });
 
   useEffect(() => {
-    searchRequestId.current += 1;
-    searchEpochRef.current = currentSearchEpoch;
-    setSearch(deferredQuery);
-  }, [currentSearchEpoch, deferredQuery, setSearch]);
+    onSearchChange(deferredQuery);
+  }, [deferredQuery, onSearchChange]);
 
   useEffect(() => {
     const normalizedUrlQuery = normalizeBlogQuery(query);
@@ -154,19 +92,17 @@ export function BlogList({
     }
   }, [deferredQuery, query, setQuery]);
 
-  const currentSearchOutcome =
-    normalizedQuery === deferredQuery &&
-    searchOutcome?.query === deferredQuery &&
-    searchOutcome?.epoch === currentSearchEpoch
-      ? searchOutcome
-      : null;
+  const isSearchSynced =
+    normalizedQuery === deferredQuery && activeSearch === deferredQuery;
   const isSearching =
     normalizedQuery !== deferredQuery ||
     isPending ||
-    (Boolean(normalizedQuery) &&
-      (currentSearchOutcome === null || searchQuery.isLoading));
+    (Boolean(normalizedQuery) && (!isSearchSynced || isSearchLoading));
   const hasSearchError =
-    !searchQuery.isLoading && currentSearchOutcome?.kind === "error";
+    Boolean(normalizedQuery) &&
+    isSearchSynced &&
+    !isSearchLoading &&
+    Boolean(searchError);
 
   const handleQueryChange = useCallback((value: string) => {
     setInputQuery(limitBlogQuery(value));
@@ -179,22 +115,30 @@ export function BlogList({
 
     const byLang = posts.filter((post) => post.lang.includes(lang));
 
-    if (currentSearchOutcome?.kind !== "success" || searchQuery.isLoading) {
+    if (
+      !isSearchSynced ||
+      isSearchLoading ||
+      searchError ||
+      searchData?.query !== deferredQuery
+    ) {
       return filterByTitle(byLang, normalizedQuery);
     }
 
-    const matchedUrls = extractMatchedUrls(currentSearchOutcome.data);
+    const matchedUrls = extractMatchedUrls(searchData.items);
     const bySearchResult = byLang.filter((post) => matchedUrls.has(post.url));
 
     return bySearchResult.length === 0
       ? filterByTitle(byLang, normalizedQuery)
       : bySearchResult;
   }, [
-    currentSearchOutcome,
+    deferredQuery,
+    isSearchLoading,
+    isSearchSynced,
     lang,
     normalizedQuery,
     posts,
-    searchQuery.isLoading,
+    searchData,
+    searchError,
   ]);
 
   return (
