@@ -379,7 +379,9 @@ for (const scenario of [
     }, testInfo) => {
       await page.setViewportSize({ height: desktopHeight(width), width });
       await page.goto(`${locale === "ko" ? "" : `/${locale}`}/store`);
-      const card = page.getByTestId("product-link-maru60");
+      const card = page
+        .getByTestId("product-link-maru60")
+        .filter({ visible: true });
       await expect(card).toBeVisible();
       await expect(
         card.getByTestId("product-spin").locator("canvas")
@@ -399,9 +401,12 @@ for (const scenario of [
         fullPage: true,
         path: testInfo.outputPath("catalog-ready.png"),
       });
-      await page.getByTestId("products-page").evaluate((element, markup) => {
-        element.outerHTML = markup;
-      }, listMarkup);
+      await page
+        .getByTestId("products-page")
+        .filter({ visible: true })
+        .evaluate((element, markup) => {
+          element.outerHTML = markup;
+        }, listMarkup);
       const skeletonCard = page
         .getByTestId("product-list-skeleton")
         .locator(".store-card")
@@ -475,7 +480,9 @@ for (const width of [390, 1023, 1440]) {
       "data-scroll-behavior",
       "smooth"
     );
-    const card = page.getByTestId("product-link-maru60");
+    const card = page
+      .getByTestId("product-link-maru60")
+      .filter({ visible: true });
     await expect(
       card.getByTestId("product-spin").locator("canvas")
     ).toBeVisible({ timeout: 15_000 });
@@ -585,7 +592,9 @@ test("records initial spin transfer and cached catalog-to-detail reuse", async (
     }
   });
   await page.goto("/en/store");
-  const card = page.getByTestId("product-link-maru60");
+  const card = page
+    .getByTestId("product-link-maru60")
+    .filter({ visible: true });
   const spin = card.getByTestId("product-spin");
   await expect(spin.locator("canvas")).toBeVisible({ timeout: 15_000 });
   const firstCanvasVisibleMs = await page.evaluate(() => performance.now());

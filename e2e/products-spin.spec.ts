@@ -56,7 +56,7 @@ for (const width of [1440, 393, 320]) {
       await page.setViewportSize({ height, width });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`${prefix}/store`);
-      const grid = page.getByTestId("products-page");
+      const grid = page.getByTestId("products-page").filter({ visible: true });
       await expect(grid).toBeVisible();
       const columns = await grid.evaluate(
         (element) =>

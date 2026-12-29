@@ -949,6 +949,9 @@ export function ReadingShelfStage3D({
   const [ledgeTopPct, setLedgeTopPct] = useState<number>(92);
   const [ready, setReady] = useState(false);
   const [lookdevMode, setLookdevMode] = useState<LookdevMode>("v2");
+  const [shouldBoot, setShouldBoot] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
 
   onSelectRef.current = onSelect;
 
@@ -956,6 +959,28 @@ export function ReadingShelfStage3D({
     hoverRef.current = idx;
     wakeRef.current();
   }, []);
+
+  useEffect(() => {
+    if (shouldBoot) {
+      return;
+    }
+    const wrap = wrapRef.current;
+    if (!wrap || typeof IntersectionObserver === "undefined") {
+      setShouldBoot(true);
+      return;
+    }
+    const bootObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldBoot(true);
+          bootObserver.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    bootObserver.observe(wrap);
+    return () => bootObserver.disconnect();
+  }, [shouldBoot]);
 
   useEffect(() => {
     activeRef.current = activeIndex;
@@ -966,6 +991,9 @@ export function ReadingShelfStage3D({
   }, [activeIndex]);
 
   useEffect(() => {
+    if (!shouldBoot) {
+      return;
+    }
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!(wrap && canvas)) {
@@ -1409,7 +1437,7 @@ export function ReadingShelfStage3D({
       renderer.dispose();
       dbgWindow.__READING_SHELF_DEBUG__ = undefined;
     };
-  }, [books, onFallback]);
+  }, [books, onFallback, shouldBoot]);
 
   return (
     <div

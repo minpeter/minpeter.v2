@@ -1566,6 +1566,9 @@ export function WalletDeckStage3D({
   const [dragging, setDragging] = useState(false);
   const [ready, setReady] = useState(false);
   const [lookdevMode, setLookdevMode] = useState<LookdevMode>("v2");
+  const [shouldBoot, setShouldBoot] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
 
   passesRef.current = passes;
   onFallbackRef.current = onFallback;
@@ -1576,6 +1579,28 @@ export function WalletDeckStage3D({
     hoverStackRef.current = idx;
     engineRef.current?.wake();
   }, []);
+
+  useEffect(() => {
+    if (shouldBoot) {
+      return;
+    }
+    const wrap = wrapRef.current;
+    if (!wrap || typeof IntersectionObserver === "undefined") {
+      setShouldBoot(true);
+      return;
+    }
+    const bootObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldBoot(true);
+          bootObserver.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    bootObserver.observe(wrap);
+    return () => bootObserver.disconnect();
+  }, [shouldBoot]);
 
   useEffect(() => {
     activeRef.current = activeIndex;
@@ -1604,6 +1629,9 @@ export function WalletDeckStage3D({
 
   // Persistent single WebGL2 renderer & HDR PMREM across group switches
   useEffect(() => {
+    if (!shouldBoot) {
+      return;
+    }
     hoverStackRef.current = null;
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
@@ -2152,7 +2180,7 @@ export function WalletDeckStage3D({
       envHandle.dispose();
       renderer.dispose();
     };
-  }, []);
+  }, [shouldBoot]);
 
   // Swap card meshes in-place on the live WebGL2 context when group tabs change
   useEffect(() => {
