@@ -504,7 +504,7 @@ OpenAI Responses API는 모델의 추론을 `reasoning` 출력 아이템으로 �
 
 > 수동으로 컨텍스트를 관리하는 경우, 대화의 후속 턴에서는 이 아이템들을 `input`에 포함해야 합니다.
 
-일반 대화에서는 생략할 수 있지만 **함수 호출이 포함된 턴에서는 반드시 포함**해야 한다고 [공식 쿡북](https://github.com/openai/openai-cookbook/blob/main/examples/responses_api/reasoning_items.ipynb)은 안내합니다. 함께 공개된 수치도 뚜렷합니다.
+일반 대화에서는 생략할 수 있지만 **함수 호출이 포함된 턴에서는 반드시 포함**해야 한다고 [공식 쿡북](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items)은 안내합니다. 함께 공개된 수치도 뚜렷합니다.
 
 - 동일한 프롬프트와 설정에서 reasoning items를 유지하면 SWE-bench 점수가 **약 3%p 향상**
 - Chat Completions API에서 Responses API로 전환해 reasoning items를 보존하자 캐시 활용률이 **40%에서 80%로 상승** (예: o4-mini 캐시 입력 토큰은 75% 저렴)
