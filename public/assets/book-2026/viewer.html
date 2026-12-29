@@ -1112,9 +1112,9 @@
     </div>
   </div>
 
-  <div class="specimen-badge" id="specimenBadge"><strong>00 · Cover</strong><span class="sub">Click or drag to open — 23 spreads, 59 scraps</span></div>
+  <div class="specimen-badge" id="specimenBadge"><strong>00 · Cover</strong><span class="sub">Click or drag to open — 22 spreads, 59 scraps</span></div>
   <div class="corner-note left">minpeter, 2026.<br/>Seoul, San Francisco, Tokyo, Daejeon.</div>
-  <div class="corner-note right">23 spreads · 59 tipped-in scraps<br/>←/→ flip · G index · L zoom · O orbit</div>
+  <div class="corner-note right">22 spreads · 59 tipped-in scraps<br/>←/→ flip · G index · L zoom · O orbit</div>
 
   <nav class="nav-dock" aria-label="Book navigation">
     <button class="pill-btn" id="btnPrev" aria-label="Previous spread" disabled>←</button>
@@ -1132,7 +1132,7 @@
   <div class="ux-drawer-backdrop" id="thumbBackdrop" hidden></div>
   <aside class="ux-drawer" id="thumbDrawer" aria-label="Spread index" hidden>
     <div class="ux-drawer-head">
-      <span><strong>Index</strong> · 23 spreads &amp; covers</span>
+      <span><strong>Index</strong> · 22 spreads &amp; covers</span>
       <button type="button" class="ux-icon-btn" id="thumbClose" aria-label="Close index">Esc</button>
     </div>
     <div class="ux-drawer-grid" id="thumbGrid"></div>
@@ -1184,8 +1184,8 @@
     s01R: 'spreads-v8/S01-R.webp?v=8981195',
     s02L: 'spreads-v8/S02-L.webp?v=8981191',
     s02R: 'spreads-v8/S02-R.webp?v=8981191',
-    s03L: 'spreads-v8/S03-L.webp?v=8981195',
-    s03R: 'spreads-v8/S03-R.webp?v=8981195',
+    s03L: 'spreads-v8/S03-L.webp?v=8981196',
+    s03R: 'spreads-v8/S03-R.webp?v=8981196',
     s04L: 'spreads-v8/S04-L.webp?v=8981178',
     s04R: 'spreads-v8/S04-R.webp?v=8981178',
     s05L: 'spreads-v8/S05-L.webp?v=8981181',
@@ -1194,8 +1194,8 @@
     s06R: 'spreads-v8/S06-R.webp?v=8981178',
     s07L: 'spreads-v8/S07-L.webp?v=8981178',
     s07R: 'spreads-v8/S07-R.webp?v=8981178',
-    s08L: 'spreads-v8/S08-L.webp?v=8981178',
-    s08R: 'spreads-v8/S08-R.webp?v=8981178',
+    s08L: 'spreads-v8/S08-L.webp?v=8981196',
+    s08R: 'spreads-v8/S08-R.webp?v=8981196',
     s09L: 'spreads-v8/S09-L.webp?v=8981178',
     s09R: 'spreads-v8/S09-R.webp?v=8981178',
     s10L: 'spreads-v8/S10-L.webp?v=8981195',
@@ -1220,12 +1220,10 @@
     s19R: 'spreads-v8/S19-R.webp?v=8981181',
     s20L: 'spreads-v8/S20-L.webp?v=8981195',
     s20R: 'spreads-v8/S20-R.webp?v=8981195',
-    s21L: 'spreads-v8/S21-L.webp?v=8981189',
-    s21R: 'spreads-v8/S21-R.webp?v=8981189',
-    s22L: 'spreads-v8/S22-L.webp?v=8981190',
-    s22R: 'spreads-v8/S22-R.webp?v=8981190',
-    s23L: 'spreads-v8/S23-L.webp?v=8981190',
-    s23R: 'spreads-v8/S23-R.webp?v=8981190',
+    s21L: 'spreads-v8/S21-L.webp?v=8981196',
+    s21R: 'spreads-v8/S21-R.webp?v=8981196',
+    s22L: 'spreads-v8/S22-L.webp?v=8981197',
+    s22R: 'spreads-v8/S22-R.webp?v=8981197',
     backCov: 'spreads-v8/back-cover.webp?v=8981178',
     oh00: 'spreads-v8/tabs/00-kit-a-04.webp?v=8981178',
     oh01: 'spreads-v8/tabs/01-kit-c-10.webp?v=8981178',
@@ -1426,7 +1424,7 @@
     lastFoleyAt = now;
     const ctx = ensureAudio();
     if (!ctx) return;
-    const lastIdx = (typeof sheets !== 'undefined' && sheets.length) ? sheets.length - 1 : 23;
+    const lastIdx = (typeof sheets !== 'undefined' && sheets.length) ? sheets.length - 1 : 22;
     const isBoard = sheetIdx === 0 || sheetIdx === lastIdx;
     const isVellum = sheetIdx === 1;
     const effDur = isBoard ? duration * 1.28 : (isVellum ? duration * 0.88 : duration);
@@ -1750,7 +1748,7 @@
   }
 
   const MONOGRAPH_SPREADS = [
-    {"num": "00", "id": "cover", "title": "00 · Cover", "sub": "Click or drag to open — 23 spreads, 59 scraps", "stock": "Frosted vellum board"},
+    {"num": "00", "id": "cover", "title": "00 · Cover", "sub": "Click or drag to open — 22 spreads, 59 scraps", "stock": "Frosted vellum board"},
     {"num": "01", "id": "prologue", "title": "01 · Prologue", "sub": "Building whatever I feel like — 35 public repos, 82 merged OSS PRs", "stock": "Ivory folio & frosted vellum"},
     {"num": "02", "id": "ignition", "title": "02 · Jan–Feb · 3× Mad & First RL", "sub": "vLLM retrospective (PR merged Aug 2025) · plugsuits · first RL run · Jeju ×2 · Ignition 2026", "stock": "5mm archival grid"},
     {"num": "03", "id": "sf", "title": "03 · Mar · San Francisco & OpenClaw", "sub": "OpenClaw Seoul talk · Codex for Open Source · OmOCon SF · Meta · Napa", "stock": "Fine white cotton"},
@@ -1771,10 +1769,9 @@
     {"num": "18", "id": "lab", "title": "18 · Dec · Side-Project Lab", "sub": "@ctrld.mag · ANOMALY · used-market radar · ctOS 2.0 · Nocturne · DRIVE LAB", "stock": "Blush newsprint"},
     {"num": "19", "id": "petermade", "title": "19 · Nov–Dec · PETERMADE & Nitro", "sub": "Chiikawa · Podium Night · after-school seminar · PM-SKB-01 · 8 days to launch · 5.0★", "stock": "Folded editorial kraft"},
     {"num": "20", "id": "drinks", "title": "20 · After Hours · 술과 밤", "sub": "Textbook Pinot Noir · Domaine Carneros · VYV 6-bottle shelf · The Balvenie 12·15·16 · Tokyo, Seoul & Daejeon", "stock": "Obsidian fiber felt"},
-    {"num": "21", "id": "books", "title": "21 · Reading Log · 올해의 책", "sub": "Rendezvous with Rama · Wind-Up Bird 2 · Pride & Prejudice · Night Pharmacy · 신 퇴마록 신세편 1·2·3", "stock": "Folded archival editorial"},
-    {"num": "22", "id": "wallet", "title": "22 · Wallet Archive · 패스와 탑승권", "sub": "10 boarding passes (5 round trips) · 9 event & speaker passes · YVY Home Key · Clipper · Suica · PASMO · LinkedIn", "stock": "Cool concrete grey fold"},
-    {"num": "23", "id": "epilogue", "title": "23 · Closing Folio", "sub": "TLA-ts · Tokscale · golden-hour Seoul · into 2027", "stock": "Vintage ivory folio"},
-    {"num": "24", "id": "back", "title": "24 · Back Cover", "sub": "35 public repos · 17,643 commits · 17 HF models · 82 OSS PRs · minpeter.com", "stock": "Frosted vellum board"},
+    {"num": "21", "id": "books", "title": "21 · Reading Log · 올해의 책", "sub": "Wind-Up Bird 2 · Rendezvous with Rama · Dune Vol. 1 · Night Pharmacy · 신 퇴마록 신세편 1·2·3", "stock": "Folded archival editorial"},
+    {"num": "22", "id": "epilogue", "title": "22 · Closing Folio", "sub": "TLA-ts · Tokscale · golden-hour Seoul · into 2027", "stock": "Vintage ivory folio"},
+    {"num": "23", "id": "back", "title": "23 · Back Cover", "sub": "35 public repos · 17,643 commits · 17 HF models · 82 OSS PRs · minpeter.com", "stock": "Frosted vellum board"},
   ];
 
   function createSheetShells() {
@@ -1801,8 +1798,7 @@
       { id: 'sheet-19', label: MONOGRAPH_SPREADS[19].title, frontKey: 's19R', backKey: 's20L', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), bend: 0.95, normalStrength: 0.88, painted: false },
       { id: 'sheet-20', label: MONOGRAPH_SPREADS[20].title, frontKey: 's20R', backKey: 's21L', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), bend: 0.92, normalStrength: 0.90, painted: false },
       { id: 'sheet-21', label: MONOGRAPH_SPREADS[21].title, frontKey: 's21R', backKey: 's22L', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), bend: 0.94, normalStrength: 0.87, painted: false },
-      { id: 'sheet-22', label: MONOGRAPH_SPREADS[22].title, frontKey: 's22R', backKey: 's23L', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), bend: 0.94, normalStrength: 0.87, painted: false },
-      { id: 'sheet-23', label: MONOGRAPH_SPREADS[23].title, frontKey: 's23R', backKey: 'backCov', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), isBackCover: true, bend: 0, normalStrength: 0.55, painted: false },
+      { id: 'sheet-22', label: MONOGRAPH_SPREADS[22].title, frontKey: 's22R', backKey: 'backCov', front: makePageCanvas(), back: makePageCanvas(), matFront: makeMatCanvas(), matBack: makeMatCanvas(), isBackCover: true, bend: 0, normalStrength: 0.55, painted: false },
     ];
   }
 
@@ -2260,9 +2256,9 @@
     {"id": "oh-54", "imgKey": "oh54", "sheetIndex": 18, "mountedSide": "back", "isPageFrac": true, "wFrac": 0.42, "hFrac": 0.12029, "orderIdx": 0, "versoPaper": true, "versoHex": "#f1efe9", "rightPos": {"x": 0.855, "y": 0.665, "rot": 17, "z": -6.2}, "leftPos": {"x": 0.145, "y": 0.665, "rot": -17, "z": -1.4}},
     {"id": "oh-55", "imgKey": "oh55", "sheetIndex": 19, "mountedSide": "front", "isPageFrac": true, "wFrac": 0.54, "hFrac": 0.29225, "orderIdx": 0, "versoPaper": true, "versoHex": "#c9503c", "rightPos": {"x": 0.69, "y": 0.07, "rot": 2.5, "z": -6.5}, "leftPos": {"x": 0.31, "y": 0.07, "rot": -2.5, "z": -1.1}},
     {"id": "oh-56", "imgKey": "oh56", "sheetIndex": 19, "mountedSide": "front", "isPageFrac": true, "wFrac": 0.33, "hFrac": 0.23827, "orderIdx": 1, "versoPaper": true, "versoHex": "#f6f5f2", "rightPos": {"x": 0.935, "y": 0.515, "rot": 6, "z": -6.5}, "leftPos": {"x": 0.065, "y": 0.515, "rot": -6, "z": -1.1}},
-    {"id": "oh-57", "imgKey": "oh57", "sheetIndex": 22, "mountedSide": "back", "isPageFrac": true, "wFrac": 0.43, "hFrac": 0.37121, "orderIdx": 0, "versoPaper": true, "versoHex": "#eef0f2", "rightPos": {"x": 0.805, "y": 0.15, "rot": 4, "z": -7.4}, "leftPos": {"x": 0.195, "y": 0.15, "rot": -4, "z": -0.4}},
-    {"id": "oh-58", "imgKey": "oh58", "sheetIndex": 22, "mountedSide": "back", "isPageFrac": true, "wFrac": 0.74, "hFrac": 0.38445, "orderIdx": 1, "versoPaper": true, "versoHex": "#bd9468", "rightPos": {"x": 0.665, "y": 0.87, "rot": 4, "z": -7.4}, "leftPos": {"x": 0.335, "y": 0.87, "rot": -4, "z": -0.4}},
-    {"id": "oh-59", "imgKey": "oh59", "sheetIndex": 23, "mountedSide": "front", "isPageFrac": true, "wFrac": 0.6, "hFrac": 0.30308, "orderIdx": 0, "versoPaper": true, "versoHex": "#efe8da", "rightPos": {"x": 0.765, "y": 0.64, "rot": 4, "z": -7.7}, "leftPos": {"x": 0.235, "y": 0.64, "rot": -4, "z": -0.1}},
+    {"id": "oh-57", "imgKey": "oh57", "sheetIndex": 21, "mountedSide": "back", "isPageFrac": true, "wFrac": 0.43, "hFrac": 0.37121, "orderIdx": 0, "versoPaper": true, "versoHex": "#eef0f2", "rightPos": {"x": 0.805, "y": 0.15, "rot": 4, "z": -7.1}, "leftPos": {"x": 0.195, "y": 0.15, "rot": -4, "z": -0.4}},
+    {"id": "oh-58", "imgKey": "oh58", "sheetIndex": 21, "mountedSide": "back", "isPageFrac": true, "wFrac": 0.74, "hFrac": 0.38445, "orderIdx": 1, "versoPaper": true, "versoHex": "#bd9468", "rightPos": {"x": 0.665, "y": 0.87, "rot": 4, "z": -7.1}, "leftPos": {"x": 0.335, "y": 0.87, "rot": -4, "z": -0.4}},
+    {"id": "oh-59", "imgKey": "oh59", "sheetIndex": 22, "mountedSide": "front", "isPageFrac": true, "wFrac": 0.6, "hFrac": 0.30308, "orderIdx": 0, "versoPaper": true, "versoHex": "#efe8da", "rightPos": {"x": 0.765, "y": 0.64, "rot": 4, "z": -7.4}, "leftPos": {"x": 0.235, "y": 0.64, "rot": -4, "z": -0.1}},
   ];
 
   // Build authentic soft cream paper-back verso canvas for flipped archival tickets/stubs (ZERO toDataURL GPU stall!)
@@ -5069,9 +5065,9 @@
 
 
   // --- v7.1 UX: hash deep-linking, spread index drawer, click-to-inspect lightbox
-  const SPREAD_LINKS = {"0": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "1": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "2": [["vLLM #16890", "https://github.com/vllm-project/vllm/pull/16890"], ["First RL model", "https://huggingface.co/minpeter/calculator-agent-qwen3-0.6b"], ["Events", "https://minpeter.com/events"]], "3": [["oh-my-openclaw", "https://github.com/minpeter/oh-my-openclaw"], ["Events", "https://minpeter.com/events"]], "4": [["VYV House", "https://vyv.house"], ["Events", "https://minpeter.com/events"]], "5": [["Events", "https://minpeter.com/events"], ["GitHub @minpeter", "https://github.com/minpeter"]], "6": [["minpeter.com", "https://minpeter.com"], ["ai-sdk-tool-call-middleware", "https://github.com/minpeter/ai-sdk-tool-call-middleware"], ["global-egress", "https://github.com/minpeter/global-egress"], ["kiro-lb", "https://github.com/minpeter/kiro-lb"]], "7": [["Blog", "https://minpeter.com/blog"], ["GitHub @minpeter", "https://github.com/minpeter"]], "8": [["omarchy-pkgs #1264", "https://github.com/omacom/omarchy-pkgs/pull/1264"], ["omarchy #21430", "https://github.com/omacom/omarchy/pull/21430"], ["xtool #498", "https://github.com/xtool-org/xtool/pull/498"], ["wine #107", "https://github.com/bottlesdevs/wine/pull/107"]], "9": [["T3 Code", "https://github.com/pingdotgg/t3code"], ["oh-my-openagent", "https://github.com/code-yeongyu/oh-my-openagent"], ["OpenPickle", "https://github.com/junhoyeo/openpickle"], ["@ai-sdk-tool/parser", "https://www.npmjs.com/package/@ai-sdk-tool/parser"]], "10": [["Blog", "https://minpeter.com/blog"]], "11": [["Showcase", "https://minpeter.com/show"]], "12": [["rocm-gfx803", "https://github.com/minpeter/rocm-gfx803"], ["Blog", "https://minpeter.com/blog"]], "13": [["MARU60", "https://minpeter.com/products/maru60"], ["Products", "https://minpeter.com/products"]], "14": [["KoASR-Nano-450M", "https://huggingface.co/minpeter/koasr-nano-450m"], ["koasr-wildbench", "https://huggingface.co/datasets/minpeter/koasr-wildbench"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "15": [["agent-iphone", "https://github.com/minpeter/agent-iphone"], ["agent-android", "https://github.com/minpeter/agent-android"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "16": [["Showcase", "https://minpeter.com/show"], ["GitHub @minpeter", "https://github.com/minpeter"]], "17": [["minpeter.com", "https://minpeter.com"]], "18": [["used.minpeter.com", "https://used.minpeter.com"], ["ANOMALY", "https://anomaly.minpeter.com"], ["Blog", "https://minpeter.com/blog"]], "19": [["PM-SKB-01 Skateboard Stand", "https://minpeter.com/products/skateboard-stand"], ["Products", "https://minpeter.com/products"]], "20": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "21": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "22": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "23": [["Blog", "https://minpeter.com/blog"], ["Resume", "https://minpeter.com/resume"]], "24": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]]};
-  const SPREAD_INSPECT = ["./assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp?v=8981179", "./assets/spreads-v8/S01-spread.webp?v=8981195", "./assets/spreads-v8/S02-spread.webp?v=8981191", "./assets/spreads-v8/S03-spread.webp?v=8981195", "./assets/spreads-v8/S04-spread.webp?v=8981178", "./assets/spreads-v8/S05-spread.webp?v=8981181", "./assets/spreads-v8/S06-spread.webp?v=8981178", "./assets/spreads-v8/S07-spread.webp?v=8981178", "./assets/spreads-v8/S08-spread.webp?v=8981178", "./assets/spreads-v8/S09-spread.webp?v=8981178", "./assets/spreads-v8/S10-spread.webp?v=8981195", "./assets/spreads-v8/S11-spread.webp?v=8981195", "./assets/spreads-v8/S12-spread.webp?v=8981178", "./assets/spreads-v8/S13-spread.webp?v=8981178", "./assets/spreads-v8/S14-spread.webp?v=8981178", "./assets/spreads-v8/S15-spread.webp?v=8981178", "./assets/spreads-v8/S16-spread.webp?v=8981178", "./assets/spreads-v8/S17-spread.webp?v=8981195", "./assets/spreads-v8/S18-spread.webp?v=8981178", "./assets/spreads-v8/S19-spread.webp?v=8981181", "./assets/spreads-v8/S20-spread.webp?v=8981195", "./assets/spreads-v8/S21-spread.webp?v=8981189", "./assets/spreads-v8/S22-spread.webp?v=8981190", "./assets/spreads-v8/S23-spread.webp?v=8981190", "./assets/spreads-v8/back-cover.webp?v=8981178"];
-  const SPREAD_THUMBS = ["./assets/spreads-v8/thumbs/thumb-00.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-01.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-02.webp?v=8981191", "./assets/spreads-v8/thumbs/thumb-03.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-04.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-05.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-06.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-07.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-08.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-09.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-10.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-11.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-12.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-13.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-14.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-15.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-16.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-17.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-18.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-19.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-20.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-21.webp?v=8981189", "./assets/spreads-v8/thumbs/thumb-22.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-23.webp?v=8981190", "./assets/spreads-v8/thumbs/thumb-24.webp?v=8981190"];
+  const SPREAD_LINKS = {"0": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "1": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"]], "2": [["vLLM #16890", "https://github.com/vllm-project/vllm/pull/16890"], ["First RL model", "https://huggingface.co/minpeter/calculator-agent-qwen3-0.6b"], ["Events", "https://minpeter.com/events"]], "3": [["oh-my-openclaw", "https://github.com/minpeter/oh-my-openclaw"], ["Events", "https://minpeter.com/events"]], "4": [["VYV House", "https://vyv.house"], ["Events", "https://minpeter.com/events"]], "5": [["Events", "https://minpeter.com/events"], ["GitHub @minpeter", "https://github.com/minpeter"]], "6": [["minpeter.com", "https://minpeter.com"], ["ai-sdk-tool-call-middleware", "https://github.com/minpeter/ai-sdk-tool-call-middleware"], ["global-egress", "https://github.com/minpeter/global-egress"], ["kiro-lb", "https://github.com/minpeter/kiro-lb"]], "7": [["Blog", "https://minpeter.com/blog"], ["GitHub @minpeter", "https://github.com/minpeter"]], "8": [["omarchy-pkgs #1264", "https://github.com/omacom/omarchy-pkgs/pull/1264"], ["omarchy #21430", "https://github.com/omacom/omarchy/pull/21430"], ["xtool #498", "https://github.com/xtool-org/xtool/pull/498"], ["wine #107", "https://github.com/bottlesdevs/wine/pull/107"]], "9": [["T3 Code", "https://github.com/pingdotgg/t3code"], ["oh-my-openagent", "https://github.com/code-yeongyu/oh-my-openagent"], ["OpenPickle", "https://github.com/junhoyeo/openpickle"], ["@ai-sdk-tool/parser", "https://www.npmjs.com/package/@ai-sdk-tool/parser"]], "10": [["Blog", "https://minpeter.com/blog"]], "11": [["Showcase", "https://minpeter.com/show"]], "12": [["rocm-gfx803", "https://github.com/minpeter/rocm-gfx803"], ["Blog", "https://minpeter.com/blog"]], "13": [["MARU60", "https://minpeter.com/products/maru60"], ["Products", "https://minpeter.com/products"]], "14": [["KoASR-Nano-450M", "https://huggingface.co/minpeter/koasr-nano-450m"], ["koasr-wildbench", "https://huggingface.co/datasets/minpeter/koasr-wildbench"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "15": [["agent-iphone", "https://github.com/minpeter/agent-iphone"], ["agent-android", "https://github.com/minpeter/agent-android"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]], "16": [["Showcase", "https://minpeter.com/show"], ["GitHub @minpeter", "https://github.com/minpeter"]], "17": [["minpeter.com", "https://minpeter.com"]], "18": [["used.minpeter.com", "https://used.minpeter.com"], ["ANOMALY", "https://anomaly.minpeter.com"], ["Blog", "https://minpeter.com/blog"]], "19": [["PM-SKB-01 Skateboard Stand", "https://minpeter.com/products/skateboard-stand"], ["Products", "https://minpeter.com/products"]], "20": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "21": [["2026 Retro", "https://minpeter.com/blog/2026-retro"]], "22": [["Blog", "https://minpeter.com/blog"], ["Resume", "https://minpeter.com/resume"]], "23": [["minpeter.com", "https://minpeter.com"], ["GitHub @minpeter", "https://github.com/minpeter"], ["Hugging Face @minpeter", "https://huggingface.co/minpeter"]]};
+  const SPREAD_INSPECT = ["./assets/covers-studio/vellum-r2/08e-vellum-grid-index.webp?v=8981179", "./assets/spreads-v8/S01-spread.webp?v=8981195", "./assets/spreads-v8/S02-spread.webp?v=8981191", "./assets/spreads-v8/S03-spread.webp?v=8981196", "./assets/spreads-v8/S04-spread.webp?v=8981178", "./assets/spreads-v8/S05-spread.webp?v=8981181", "./assets/spreads-v8/S06-spread.webp?v=8981178", "./assets/spreads-v8/S07-spread.webp?v=8981178", "./assets/spreads-v8/S08-spread.webp?v=8981196", "./assets/spreads-v8/S09-spread.webp?v=8981178", "./assets/spreads-v8/S10-spread.webp?v=8981195", "./assets/spreads-v8/S11-spread.webp?v=8981195", "./assets/spreads-v8/S12-spread.webp?v=8981178", "./assets/spreads-v8/S13-spread.webp?v=8981178", "./assets/spreads-v8/S14-spread.webp?v=8981178", "./assets/spreads-v8/S15-spread.webp?v=8981178", "./assets/spreads-v8/S16-spread.webp?v=8981178", "./assets/spreads-v8/S17-spread.webp?v=8981195", "./assets/spreads-v8/S18-spread.webp?v=8981178", "./assets/spreads-v8/S19-spread.webp?v=8981181", "./assets/spreads-v8/S20-spread.webp?v=8981195", "./assets/spreads-v8/S21-spread.webp?v=8981196", "./assets/spreads-v8/S22-spread.webp?v=8981197", "./assets/spreads-v8/back-cover.webp?v=8981178"];
+  const SPREAD_THUMBS = ["./assets/spreads-v8/thumbs/thumb-00.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-01.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-02.webp?v=8981191", "./assets/spreads-v8/thumbs/thumb-03.webp?v=8981196", "./assets/spreads-v8/thumbs/thumb-04.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-05.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-06.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-07.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-08.webp?v=8981196", "./assets/spreads-v8/thumbs/thumb-09.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-10.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-11.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-12.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-13.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-14.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-15.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-16.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-17.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-18.webp?v=8981178", "./assets/spreads-v8/thumbs/thumb-19.webp?v=8981181", "./assets/spreads-v8/thumbs/thumb-20.webp?v=8981195", "./assets/spreads-v8/thumbs/thumb-21.webp?v=8981196", "./assets/spreads-v8/thumbs/thumb-22.webp?v=8981197", "./assets/spreads-v8/thumbs/thumb-23.webp?v=8981197"];
   const btnGrid = document.getElementById('btnGrid');
   const btnZoom = document.getElementById('btnZoom');
   const elThumbDrawer = document.getElementById('thumbDrawer');
@@ -5978,7 +5974,7 @@
     const HERO_KEYS = ['buckram', 'caliper', 'foreEdge', 'paperBright', 'paperObsidian', 'vellumGrain', 'polaroidMount', 'fabricTab'];
     const BG_KEYS = [
       'paperNormal', 'buckramNormal',
-      's01L', 's01R', 's02L', 's02R', 's03L', 's03R', 's04L', 's04R', 's05L', 's05R', 's06L', 's06R', 's07L', 's07R', 's08L', 's08R', 's09L', 's09R', 's10L', 's10R', 's11L', 's11R', 's12L', 's12R', 's13L', 's13R', 's14L', 's14R', 's15L', 's15R', 's16L', 's16R', 's17L', 's17R', 's18L', 's18R', 's19L', 's19R', 's20L', 's20R', 's21L', 's21R', 's22L', 's22R', 's23L', 's23R', 'backCov',
+      's01L', 's01R', 's02L', 's02R', 's03L', 's03R', 's04L', 's04R', 's05L', 's05R', 's06L', 's06R', 's07L', 's07R', 's08L', 's08R', 's09L', 's09R', 's10L', 's10R', 's11L', 's11R', 's12L', 's12R', 's13L', 's13R', 's14L', 's14R', 's15L', 's15R', 's16L', 's16R', 's17L', 's17R', 's18L', 's18R', 's19L', 's19R', 's20L', 's20R', 's21L', 's21R', 's22L', 's22R', 'backCov',
       'oh00', 'oh01', 'oh02', 'oh03', 'oh04', 'oh05', 'oh06', 'oh07', 'oh08', 'oh09', 'oh11', 'oh12', 'oh13', 'oh14', 'oh15', 'oh16', 'oh17', 'oh18', 'oh19', 'oh20', 'oh21', 'oh22', 'oh23', 'oh24', 'oh25', 'oh26', 'oh27', 'oh28', 'oh29', 'oh30', 'oh31', 'oh32', 'oh33', 'oh34', 'oh35', 'oh36', 'oh37', 'oh38', 'oh39', 'oh40', 'oh41', 'oh42', 'oh43', 'oh44', 'oh45', 'oh46', 'oh47', 'oh48', 'oh49', 'oh50', 'oh51', 'oh52', 'oh53', 'oh54', 'oh55', 'oh56', 'oh57', 'oh58', 'oh59',
     ];
     const heroPromises = HERO_KEYS.map((k) => loadImage(ASSET_BASE + ASSET_FILES[k]).then((img) => { assets[k] = img; }));
@@ -6052,13 +6048,11 @@
     const initHashTarget = INITIAL_HASH_TARGET;
     const prioritySet = new Set(['paperNormal', 'buckramNormal', 's01L', 's01R', 's02L', 's02R', 'oh00', 'oh01', 'oh02', 'oh03', 'oh04']);
     if (initHashTarget !== null && initHashTarget > 0) {
-      if (initHashTarget <= 23) {
-        const tag = String(initHashTarget).padStart(2, '0');
-        prioritySet.add(`s${tag}L`);
-        prioritySet.add(`s${tag}R`);
-      } else {
-        prioritySet.add('backCov');
-      }
+      const leftSh = sheets[initHashTarget - 1];
+      const rightSh = sheets[initHashTarget];
+      if (leftSh && leftSh.backKey) prioritySet.add(leftSh.backKey);
+      if (rightSh && rightSh.frontKey) prioritySet.add(rightSh.frontKey);
+      if (initHashTarget >= sheets.length) prioritySet.add('backCov');
       for (const it of PROTRUDING_ITEMS) {
         if (it.sheetIndex === initHashTarget - 1 || it.sheetIndex === initHashTarget) prioritySet.add(it.imgKey);
       }
