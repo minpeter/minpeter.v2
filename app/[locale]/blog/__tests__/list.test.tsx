@@ -19,6 +19,7 @@ const messages = {
     clearSearch: "검색어 지우기",
   },
   draft: "초안",
+  noSearchResults: "검색 결과가 없습니다 :/",
   searchPlaceholder: "검색어를 입력하세요...",
   searchUnavailableTitleFallback:
     "전체 검색을 사용할 수 없어 제목이 일치하는 글만 표시합니다.",
@@ -71,8 +72,6 @@ const mocks = vi.hoisted(() => {
 
   let nextSearchHandler: (query: string) => Promise<SortedResult[]> = () =>
     Promise.resolve([]);
-  let triggerSearch: ((query: string) => void) | null = null;
-  let setHookLoading: ((loading: boolean) => void) | null = null;
 
   return {
     flushPendingUrl() {
@@ -88,8 +87,6 @@ const mocks = vi.hoisted(() => {
       pendingQuery = null;
       listeners.clear();
       nextSearchHandler = () => Promise.resolve([]);
-      triggerSearch = null;
-      setHookLoading = null;
     },
     setExternalUrl(next: string) {
       urlQuery = next;
@@ -98,9 +95,6 @@ const mocks = vi.hoisted(() => {
     },
     setSearchHandler(handler: (query: string) => Promise<SortedResult[]>) {
       nextSearchHandler = handler;
-    },
-    triggerDebouncedSearch(query: string) {
-      triggerSearch?.(query);
     },
     getUrlQuery: () => urlQuery,
     setPendingQuery(next: string | null) {
@@ -112,16 +106,6 @@ const mocks = vi.hoisted(() => {
     },
     runSearch(query: string) {
       return nextSearchHandler(query);
-    },
-    registerSearchHook(
-      fire: (query: string) => void,
-      setLoading: (loading: boolean) => void
-    ) {
-      triggerSearch = fire;
-      setHookLoading = setLoading;
-    },
-    setHookLoading(loading: boolean) {
-      setHookLoading?.(loading);
     },
   };
 });
@@ -150,50 +134,6 @@ vi.mock("nuqs", async () => {
   };
 });
 
-vi.mock("fumadocs-core/search/client/fetch", () => ({
-  fetchClient: () => ({
-    search: (text: string) => mocks.runSearch(text),
-  }),
-}));
-
-vi.mock("fumadocs-core/search/client", async () => {
-  const React = await import("react");
-  return {
-    useDocsSearch: ({
-      client,
-    }: {
-      client: { search: (text: string) => Promise<SortedResult[]> };
-    }) => {
-      const [isLoading, setIsLoading] = React.useState(false);
-      const latestClient = React.useRef(client);
-      latestClient.current = client;
-
-      const setSearch = React.useCallback((next: string) => {
-        if (!next) {
-          setIsLoading(false);
-        }
-      }, []);
-
-      React.useEffect(() => {
-        mocks.registerSearchHook((query: string) => {
-          setIsLoading(true);
-          latestClient.current
-            .search(query)
-            .catch(() => undefined)
-            .finally(() => {
-              setIsLoading(false);
-            });
-        }, setIsLoading);
-      }, []);
-
-      return {
-        query: { data: undefined, isLoading },
-        setSearch,
-      };
-    },
-  };
-});
-
 function renderBlogList() {
   return render(
     <NextIntlClientProvider locale="en" messages={messages}>
@@ -204,13 +144,37 @@ function renderBlogList() {
   );
 }
 
+async function flushDebouncedSearch() {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(120);
+  });
+}
+
 describe("BlogList search state synchronization", () => {
   beforeEach(() => {
+    vi.useFakeTimers();
     mocks.reset();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        const rawUrl =
+          typeof input === "string" || input instanceof URL
+            ? input.toString()
+            : input.url;
+        const query = new URL(rawUrl).searchParams.get("query") ?? "";
+        const results = await mocks.runSearch(query);
+        return new Response(JSON.stringify(results), {
+          headers: { "Content-Type": "application/json" },
+          status: 200,
+        });
+      })
+    );
   });
 
   afterEach(() => {
     cleanup();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -240,10 +204,7 @@ describe("BlogList search state synchronization", () => {
     const input = screen.getByTestId("blog-search") as HTMLInputElement;
 
     fireEvent.input(input, { target: { value: "alpha" } });
-    await act(async () => {
-      mocks.triggerDebouncedSearch("alpha");
-      await Promise.resolve();
-    });
+    await flushDebouncedSearch();
     expect(screen.getByTestId("blog-search-status")).toBeDefined();
 
     // Clear the search input and immediately retype the same query while the
@@ -261,9 +222,7 @@ describe("BlogList search state synchronization", () => {
     const input = screen.getByTestId("blog-search") as HTMLInputElement;
 
     fireEvent.input(input, { target: { value: "alpha" } });
-    act(() => {
-      mocks.triggerDebouncedSearch("alpha");
-    });
+    await flushDebouncedSearch();
 
     // User clears search and retypes the same query before the first request rejects.
     fireEvent.input(input, { target: { value: "" } });
@@ -275,5 +234,40 @@ describe("BlogList search state synchronization", () => {
     });
 
     expect(screen.queryByTestId("blog-search-status")).toBeNull();
+  });
+
+  it("filters posts by full-text search results including table matches and falls back on subsequent failure", async () => {
+    mocks.setSearchHandler((query) => {
+      if (query === "body-match") {
+        return Promise.resolve([
+          {
+            content: "| Col |\n| --- |\n| body-match |",
+            id: "beta-table",
+            table: "t1",
+            type: "text",
+            url: "/en/blog/beta#table",
+          },
+        ]);
+      }
+      return Promise.reject(new Error("search down"));
+    });
+
+    renderBlogList();
+    const input = screen.getByTestId("blog-search") as HTMLInputElement;
+
+    fireEvent.input(input, { target: { value: "body-match" } });
+    await flushDebouncedSearch();
+
+    expect(screen.queryByTestId("blog-search-status")).toBeNull();
+    expect(screen.getByText("Beta")).toBeDefined();
+    expect(screen.queryByText("Alpha")).toBeNull();
+
+    // A later failing query must not display stale results from the earlier success.
+    fireEvent.input(input, { target: { value: "alpha" } });
+    await flushDebouncedSearch();
+
+    expect(screen.getByTestId("blog-search-status")).toBeDefined();
+    expect(screen.getByText("Alpha")).toBeDefined();
+    expect(screen.queryByText("Beta")).toBeNull();
   });
 });

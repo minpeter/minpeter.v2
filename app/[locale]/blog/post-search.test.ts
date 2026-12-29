@@ -1,4 +1,5 @@
 import type { SortedResult } from "fumadocs-core/search";
+import type { SearchResultItem } from "fumadocs-core/search/client";
 import { describe, expect, it } from "vitest";
 
 import type { postMetadataType } from "@/shared/source";
@@ -38,6 +39,37 @@ describe(extractMatchedUrls, () => {
     expect([...extractMatchedUrls(results)].toSorted()).toStrictEqual([
       "/blog/a",
       "/blog/b",
+    ]);
+  });
+
+  it("extracts urls from table search result items", () => {
+    const results: SearchResultItem[] = [
+      {
+        columns: 2,
+        id: "table-1",
+        rows: [
+          {
+            content: "| a | b |",
+            hastContent: { children: [], type: "root" },
+            id: "row-1",
+            type: "text",
+            url: "/blog/table-post#table-section",
+          },
+          {
+            content: "| c | d |",
+            hastContent: { children: [], type: "root" },
+            id: "row-2",
+            type: "page",
+            url: "/blog/second-table-post",
+          },
+        ],
+        type: "table",
+      },
+    ];
+
+    expect([...extractMatchedUrls(results)].toSorted()).toStrictEqual([
+      "/blog/second-table-post",
+      "/blog/table-post",
     ]);
   });
 
