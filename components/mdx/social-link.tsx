@@ -332,7 +332,7 @@ function resolveSocialChildren(
   return resolvedHref;
 }
 
-function SocialIcon({ platform }: { platform: SocialPlatform }) {
+export function SocialIcon({ platform }: { platform: SocialPlatform }) {
   switch (platform) {
     case "x":
       return (

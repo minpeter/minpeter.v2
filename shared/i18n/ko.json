@@ -36,8 +36,12 @@
     "onLinkedIn": "(LinkedIn)",
     "onThreads": "(Threads)",
     "onX": "(X)",
+    "replyingTo": "답글 대상:",
     "table": "표",
-    "tabs": "탭"
+    "tabs": "탭",
+    "tweetArchived": "보관본",
+    "tweetDeleted": "원문 삭제됨",
+    "tweetUnavailable": "원문 접근 불가"
   },
   "errors": {
     "reload": "새로고침",

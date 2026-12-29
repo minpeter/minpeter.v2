@@ -36,8 +36,12 @@
     "onLinkedIn": "(LinkedIn)",
     "onThreads": "(Threads)",
     "onX": "(X)",
+    "replyingTo": "返信先:",
     "table": "表",
-    "tabs": "タブ"
+    "tabs": "タブ",
+    "tweetArchived": "アーカイブ",
+    "tweetDeleted": "元の投稿は削除済み",
+    "tweetUnavailable": "元の投稿を表示できません"
   },
   "errors": {
     "reload": "再読み込み",

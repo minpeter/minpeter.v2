@@ -313,23 +313,8 @@
     font-style: italic;
     font-weight: 500;
     color: var(--tw-prose-quotes);
-    quotes: "\201C" "\201D" "\2018" "\2019";
     border-inline-start-color: var(--tw-prose-quote-borders);
     border-inline-start-width: 0.25rem;
-  }
-
-  &
-    :where(blockquote p:first-of-type):not(
-      :where([class~="not-prose"], [class~="not-prose"] *)
-    )::before {
-    content: open-quote;
-  }
-
-  &
-    :where(blockquote p:last-of-type):not(
-      :where([class~="not-prose"], [class~="not-prose"] *)
-    )::after {
-    content: close-quote;
   }
 
   & :where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {

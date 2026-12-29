@@ -7,6 +7,10 @@ import ExternalRedirect from "@/components/external-redirect";
 import Header from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { MachineTranslationNotice } from "@/components/machine-translation-notice";
+import type { PullRequestProps } from "@/components/mdx/pull-request";
+import { PullRequest } from "@/components/mdx/pull-request";
+import type { TweetProps } from "@/components/mdx/tweet";
+import { Tweet } from "@/components/mdx/tweet";
 import { PretendardFontLoader } from "@/components/pretendard-font-loader";
 import { buildBlogPostJsonLd } from "@/shared/product-schema";
 import { siteConfig } from "@/shared/site-config";
@@ -85,6 +89,34 @@ export async function generateMetadata(
   });
 }
 
+async function LocalizedBlogTweet(props: TweetProps) {
+  const t = await getTranslations("mdx");
+  return (
+    <Tweet
+      labels={{
+        archived: t("tweetArchived"),
+        deleted: t("tweetDeleted"),
+        onX: t("onX"),
+        replyingTo: t("replyingTo"),
+        unavailable: t("tweetUnavailable"),
+      }}
+      {...props}
+    />
+  );
+}
+
+async function LocalizedBlogPullRequest(props: PullRequestProps) {
+  const t = await getTranslations("mdx");
+  return (
+    <PullRequest
+      labels={{
+        onGitHub: t("onGitHub"),
+      }}
+      {...props}
+    />
+  );
+}
+
 /** Exported for unit tests; page wraps this in Suspense for the soft-nav shell. */
 export async function PostBody({
   params,
@@ -127,6 +159,7 @@ export async function PostBody({
 
   const { body: MDX, toc } = await post.data.load();
   const blogMdxComponents = createBlogMdxComponents({
+    pullRequestComponent: LocalizedBlogPullRequest,
     socialLinkLabels: {
       github: t("mdx.onGitHub"),
       linkedin: t("mdx.onLinkedIn"),
@@ -134,6 +167,7 @@ export async function PostBody({
       x: t("mdx.onX"),
     },
     tableLabel: t("mdx.table"),
+    tweetComponent: LocalizedBlogTweet,
   });
   const resolvedLocale = resolveLocale(locale);
   const slugPath = post.slugs.join("/");

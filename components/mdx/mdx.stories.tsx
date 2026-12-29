@@ -11,8 +11,10 @@ import {
 } from "./code-block";
 import { Heading } from "./heading";
 import { ImageZoom } from "./image-zoom";
+import { PullRequest } from "./pull-request";
 import { Mention, SocialLink, XLink } from "./social-link";
 import { Tab, Tabs } from "./tabs";
+import { Tweet } from "./tweet";
 
 const SHIKI_COMMAND = {
   "--shiki-dark": "#B392F0",
@@ -273,6 +275,187 @@ export const SocialLinks: Story = {
           </tr>
         </tbody>
       </table>
+    </div>
+  ),
+};
+
+export const InlineTweet: Story = {
+  render: () => (
+    <div className="space-y-10">
+      <p>
+        Auto-rail layout (single portrait photo defaults to 9.5rem side-rail on
+        desktop and 5.25rem mini-rail on mobile, with bottom provenance
+        colophon):
+      </p>
+      <Tweet
+        date="2026-10-18T15:59:12Z"
+        handle="minpeter"
+        id="2111849585652203525"
+        lang="en"
+        media={[
+          {
+            alt: "택배 상자 위에 올려 전신 거울 앞에 세운 ThinkPad와 거울에 비친 초록색 지문인식 LED 디버깅 셋업",
+            height: 1600,
+            src: "/assets/tweets/2111849585652203525/setup.webp",
+            width: 1200,
+          },
+        ]}
+        mediaLayout="rail"
+      >
+        <p>{"✅ Camera\n✅ Mirror"}</p>
+        <p>Peak setup for debugging a fingerprint LED driver.</p>
+      </Tweet>
+
+      <p>Stack layout (explicit full-width plate with 15rem portrait media):</p>
+      <Tweet
+        date="2026-10-18T15:59:12Z"
+        handle="minpeter"
+        id="2111849585652203525"
+        lang="en"
+        media={[
+          {
+            alt: "택배 상자 위에 올려 전신 거울 앞에 세운 ThinkPad와 거울에 비친 초록색 지문인식 LED 디버깅 셋업",
+            height: 1600,
+            src: "/assets/tweets/2111849585652203525/setup.webp",
+            width: 1200,
+          },
+        ]}
+        mediaLayout="stack"
+      >
+        <p>{"✅ Camera\n✅ Mirror"}</p>
+        <p>Peak setup for debugging a fingerprint LED driver.</p>
+      </Tweet>
+
+      <p>
+        Edge cases: Text-only, Quote-tweet (depth-1), Japanese + Note, Deleted +
+        Archive URL, RTL:
+      </p>
+      <Tweet
+        date="2026-10-18T15:59:12Z"
+        handle="minpeter"
+        id="2111849585652203525"
+        lang="en"
+      >
+        <p>{"✅ Camera\n✅ Mirror"}</p>
+        <p>Peak setup for debugging a fingerprint LED driver.</p>
+      </Tweet>
+
+      <Tweet
+        date="2026-10-18T22:11:00Z"
+        handle="minpeter"
+        id="2111943134255239361"
+        lang="en"
+        quoted={{
+          date: "2026-10-18T15:59:12Z",
+          handle: "minpeter",
+          id: "2111849585652203525",
+          lang: "en",
+          text: "✅ Camera\n✅ Mirror\n\nPeak setup for debugging a fingerprint LED driver.",
+        }}
+      >
+        <p>it works!</p>
+      </Tweet>
+
+      <Tweet
+        author="nmdev"
+        date="2026-04-02T09:00:00Z"
+        handle="nmdev_v"
+        id="2039000000000000000"
+        lang="ja"
+        note="리퀴드웨어 논쟁 당시 일본 개발자 반응."
+      >
+        <p>ソフトウェアが使い捨てになる時代のUI設計。</p>
+      </Tweet>
+
+      <Tweet
+        archiveUrl="https://web.archive.org/web/2026/https://x.com/BlueSnyaiper/status/2135691862912672032"
+        date="2026-11-10T03:00:00Z"
+        handle="BlueSnyaiper"
+        id="2135691862912672032"
+        lang="en"
+        status="deleted"
+      >
+        <p>Original post is no longer available on X.</p>
+      </Tweet>
+
+      <Tweet
+        author="aalghu"
+        date="2026-05-01T12:00:00Z"
+        handle="aalghu"
+        id="2045000000000000000"
+        lang="ar"
+      >
+        <p>تصميم واجهات عربية نظيفة بدون بطاقات مزعجة.</p>
+      </Tweet>
+    </div>
+  ),
+};
+
+export const InlinePullRequest: Story = {
+  render: () => (
+    <div className="space-y-10">
+      <p>
+        Unified Content-First Provenance Plate for GitHub PRs (text + bullets +
+        inline code, closed unmerged, and long 34-char repository slug):
+      </p>
+      <PullRequest
+        additions={1641}
+        date="2026-10-19"
+        deletions={1}
+        lang="en"
+        status="open"
+        title="Light the ThinkPad fingerprint LED in libfprint-git"
+        url="https://github.com/omacom/omarchy-pkgs/pull/1264"
+      >
+        <p>
+          On ThinkPads whose power button fingerprint reader has an LED,
+          Lenovo&apos;s Windows driver turns it green while a finger is expected
+          and blinks amber on reject. <code>libfprint</code> never sends that
+          command, so on Omarchy the LED stays off.
+        </p>
+        <ul>
+          <li>
+            Reverse-engineered <code>synaWudfBioUsb136.dll</code> six-event LED
+            table
+          </li>
+          <li>
+            Sends <code>VCSFW_CMD_LED_EX2</code> (0x39) on verify, identify,
+            enroll, and turns LED off on suspend
+          </li>
+        </ul>
+      </PullRequest>
+
+      <PullRequest
+        additions={343}
+        date="2026-07-29"
+        deletions={5}
+        lang="ko"
+        status="closed"
+        title="feat(search): add Dubeolsik layout fallback"
+        url="https://github.com/atuinsh/atuin/pull/3781"
+      >
+        <p>
+          한글 입력 상태로 친 <code>ㄷㅅ 재가</code> → <code>et work</code>,{" "}
+          <code>햣</code> → <code>git</code> 두벌식 폴백 검색. 메인테이너와 검색
+          도구의 입력 추측 경계를 토론한 뒤 미머지 클로즈.
+        </p>
+      </PullRequest>
+
+      <PullRequest
+        additions={536}
+        date="2026-02-24"
+        deletions={461}
+        lang="en"
+        status="merged"
+        title="refactor(hashline-edit): align tool payload to op/pos/end/lines"
+        url="https://github.com/code-yeongyu/oh-my-openagent/pull/2079"
+      >
+        <p>
+          Reduces schema ambiguity from 8 types / 8 fields down to 3×3 (
+          <code>op</code> + optional <code>pos</code>/<code>end</code> +{" "}
+          <code>lines</code>) and adds 46 benchmark tests.
+        </p>
+      </PullRequest>
     </div>
   ),
 };

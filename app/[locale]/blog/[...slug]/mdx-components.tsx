@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentType } from "react";
 
 import { BlogCallout, BlogRelatedLink } from "@/components/blog-callout";
 import {
@@ -13,6 +13,8 @@ import {
 } from "@/components/mdx/code-block";
 import { Heading } from "@/components/mdx/heading";
 import { ImageZoom } from "@/components/mdx/image-zoom";
+import type { PullRequestProps } from "@/components/mdx/pull-request";
+import { PullRequest } from "@/components/mdx/pull-request";
 import type { SocialSrLabels } from "@/components/mdx/social-link";
 import {
   Mention,
@@ -27,17 +29,21 @@ import {
 } from "@/components/mdx/table";
 import { Tab, Tabs } from "@/components/mdx/tabs";
 import { extractNodeText } from "@/components/mdx/text-metrics";
+import type { TweetProps } from "@/components/mdx/tweet";
+import { Tweet } from "@/components/mdx/tweet";
 import { MediaGrid } from "@/components/media-grid";
 
 interface BlogMdxComponentOptions {
+  pullRequestComponent?: ComponentType<PullRequestProps>;
   socialLinkLabels?: SocialSrLabels;
   tableLabel?: string;
+  tweetComponent?: ComponentType<TweetProps>;
 }
 
 export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
   let firstImageEager = true;
   const tableLabel = options.tableLabel ?? "Table";
-  const { socialLinkLabels } = options;
+  const { pullRequestComponent, socialLinkLabels, tweetComponent } = options;
 
   return {
     a: (anchorProps: ComponentProps<"a">) => {
@@ -117,6 +123,7 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
         <Pre>{children}</Pre>
       </CodeBlock>
     ),
+    PullRequest: pullRequestComponent ?? PullRequest,
     RelatedLink: BlogRelatedLink,
     SocialLink,
     Tab,
@@ -126,6 +133,7 @@ export function createBlogMdxComponents(options: BlogMdxComponentOptions = {}) {
     ),
     td: BlogTableCell,
     th: BlogTableHeaderCell,
+    Tweet: tweetComponent ?? Tweet,
     XLink,
   };
 }

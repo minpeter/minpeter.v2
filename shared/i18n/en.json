@@ -36,8 +36,12 @@
     "onLinkedIn": "(on LinkedIn)",
     "onThreads": "(on Threads)",
     "onX": "(on X)",
+    "replyingTo": "Replying to",
     "table": "Table",
-    "tabs": "Tabs"
+    "tabs": "Tabs",
+    "tweetArchived": "Archived",
+    "tweetDeleted": "Deleted",
+    "tweetUnavailable": "Unavailable"
   },
   "errors": {
     "reload": "Reload page",
