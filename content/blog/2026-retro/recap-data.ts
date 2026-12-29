@@ -336,7 +336,7 @@ export const MODEL_RUNS: readonly ModelRun[] = [
     before: 100,
     caption: "H200 커널 속도 1.54배로",
     label: "Muse Spark",
-    month: "11월",
+    month: "10–11월",
     total: 154,
   },
 ];
