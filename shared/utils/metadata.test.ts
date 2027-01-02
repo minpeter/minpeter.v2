@@ -63,7 +63,7 @@ describe("shared metadata", () => {
     });
   });
 
-  it("builds distinct opengraph-image and twitter-image URLs for section images", () => {
+  it("reuses opengraph-image for both Open Graph and Twitter section images", () => {
     const metadata = createMetadata({
       image: createSectionImage("ko", "/store", "minpeter | 제품"),
       locale: "ko",
@@ -85,7 +85,7 @@ describe("shared metadata", () => {
         alt: "minpeter | 제품",
         height: 630,
         type: "image/png",
-        url: "/ko/store/twitter-image",
+        url: "/ko/store/opengraph-image",
         width: 1200,
       },
     });

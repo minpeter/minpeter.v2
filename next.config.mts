@@ -102,7 +102,9 @@ const nextConfig: NextConfig = {
     },
   ],
   images: {
-    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    formats: ["image/webp"],
+    minimumCacheTTL: 2_678_400,
   },
   logging: {
     browserToTerminal: "error",
@@ -134,12 +136,100 @@ const nextConfig: NextConfig = {
     },
     { destination: "/", permanent: false, source: "/:top(assets|fonts)" },
   ],
-  rewrites: () => [
-    {
-      destination: "/:locale/blog/llms.md/:path*",
-      source: "/:locale/blog/:path*.md",
-    },
-  ],
+  rewrites: () => ({
+    afterFiles: [
+      {
+        destination: "/:locale/blog/llms.md/:path*",
+        source: "/:locale(ko|en|ja)/blog/:path*.md",
+      },
+    ],
+    beforeFiles: [
+      // Client-router / RSC prefetches of `/` bypass proxy.ts and resolve
+      // directly to the default Korean root without locale detection.
+      {
+        destination: "/ko",
+        has: [{ key: "rsc", type: "header" }],
+        source: "/",
+      },
+      {
+        destination: "/ko",
+        has: [{ key: "next-router-prefetch", type: "header" }],
+        source: "/",
+      },
+      {
+        destination: "/ko",
+        has: [{ key: "sec-fetch-dest", type: "header", value: "empty" }],
+        source: "/",
+      },
+      // Unprefixed Korean routes never run locale detection or mutate cookies;
+      // uppercase variants are 308-folded by proxy.ts before beforeFiles runs.
+      {
+        destination: "/ko/blog/llms.md/:path*",
+        source: "/blog/:path*.md",
+      },
+      {
+        destination: "/ko/blog",
+        source: "/blog",
+      },
+      {
+        destination: "/ko/blog/:path+",
+        source: "/blog/:path+",
+      },
+      {
+        destination: "/ko/store",
+        source: "/store",
+      },
+      {
+        destination: "/ko/store/:path+",
+        source: "/store/:path+",
+      },
+      {
+        destination: "/ko/show",
+        source: "/show",
+      },
+      {
+        destination: "/ko/show/:path+",
+        source: "/show/:path+",
+      },
+      {
+        destination: "/ko/events",
+        source: "/events",
+      },
+      {
+        destination: "/ko/events/opengraph-image",
+        source: "/events/opengraph-image",
+      },
+      {
+        destination: "/ko/resume",
+        source: "/resume",
+      },
+      {
+        destination: "/ko/resume/opengraph-image",
+        source: "/resume/opengraph-image",
+      },
+      {
+        destination: "/ko/og/not-found",
+        source: "/og/not-found",
+      },
+      {
+        destination: "/ko/opengraph-image",
+        source: "/opengraph-image",
+      },
+      {
+        destination:
+          "/ko/73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257",
+        source:
+          "/73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257",
+      },
+      {
+        destination:
+          "/ko/73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257/opengraph-image",
+        source:
+          "/73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257/opengraph-image",
+      },
+    ],
+    fallback: [],
+  }),
   turbopack: {
     root: process.cwd(),
   },

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
 import {
@@ -240,15 +241,17 @@ function loadFusionPixelFont(locale: string): Promise<Buffer> {
   return cached;
 }
 
-export const createOgImageResponse = async ({
-  detail = "WWW",
-  locale,
-  title,
-}: {
+interface OgImageOptions {
   detail?: string;
   locale: string;
   title: string;
-}) => {
+}
+
+const renderOgImageResponse = async ({
+  detail = "WWW",
+  locale,
+  title,
+}: OgImageOptions) => {
   const localizedTitle = title.toLocaleUpperCase(locale);
   const resolvedTitleSize = getOgTitleSize(
     getOgTitleVisualWidth(localizedTitle)
@@ -288,10 +291,27 @@ const OG_IMAGE_HEADERS = {
  * cache entry (it fails at runtime), but an `ArrayBuffer` is.
  */
 export const createOgImageBytes = async (
-  options: Parameters<typeof createOgImageResponse>[0]
+  options: OgImageOptions
 ): Promise<ArrayBuffer> =>
-  await (await createOgImageResponse(options)).arrayBuffer();
+  await (await renderOgImageResponse(options)).arrayBuffer();
 
 /** Wrap bytes from {@link createOgImageBytes} into an image response. */
 export const ogImageBytesResponse = (bytes: ArrayBuffer) =>
   new Response(bytes, { headers: OG_IMAGE_HEADERS });
+
+async function getCachedOgImageBytes(
+  options: OgImageOptions
+): Promise<ArrayBuffer> {
+  "use cache";
+  cacheLife("max");
+
+  return await createOgImageBytes(options);
+}
+
+/**
+ * Cached OG PNG response. Buffering through `"use cache"` prevents Next.js
+ * Cache Components from bailing out to dynamic rendering on cold font I/O
+ * when prerendering `opengraph-image.tsx` routes.
+ */
+export const createOgImageResponse = async (options: OgImageOptions) =>
+  ogImageBytesResponse(await getCachedOgImageBytes(options));

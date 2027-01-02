@@ -176,11 +176,43 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Exclude static, internal, dotfile, and already-localized metadata-image
-  // requests at the routing layer so Vercel does not invoke Fluid Compute just
-  // to run `shouldExclude()`. `.md`, `/blog/rss.xml`, unprefixed metadata image
-  // routes, and uppercase paths stay matched for locale/rewrite/case handling.
+  // Narrow proxy invocations so Vercel only wakes Node.js Fluid Compute when
+  // routing actually requires case-folding, locale detection, or cookie sync:
+  // 1. `/` only runs on real document loads (RSC/prefetch hits beforeFiles -> /ko).
+  // 2. Lowercase `/en` and `/ja` pages only run on document loads when the
+  //    visitor does not already carry that locale cookie (and never for OG/RSS/md).
+  // 3. All other unmatched paths (e.g. `/ko/...`, uppercase URLs, unknown paths)
+  //    still run, while static assets, metadata images, and lowercase unprefixed
+  //    Korean routes handled by `next.config.mts` `beforeFiles` bypass proxy.
   matcher: [
-    "/((?!_next/|_vercel/|api/|assets/|fonts/|\\.|(?:ko|en|ja)/(?:.+/)?(?:opengraph-image|twitter-image)$|(?:favicon\\.ico|robots\\.txt|sitemap(?:-[^/]+)?\\.xml|llms(?:-full)?\\.txt|e7a4b9c2d1f8403e9a5c7b2d6f1e8a34\\.txt|naver025f52a0ef0dd226840aebf74746b8bd\\.html|naver2d846b9f797451003a82b4505217b4c0\\.html|apple-touch-icon[^/]*\\.png|site\\.webmanifest|manifest\\.json|browserconfig\\.xml|ads\\.txt)$|.*\\.php$).*)",
+    {
+      missing: [
+        { key: "rsc", type: "header" },
+        { key: "next-router-prefetch", type: "header" },
+        { key: "sec-fetch-dest", type: "header", value: "empty" },
+      ],
+      source: "/",
+    },
+    {
+      missing: [
+        { key: "rsc", type: "header" },
+        { key: "next-router-prefetch", type: "header" },
+        { key: "sec-fetch-dest", type: "header", value: "empty" },
+        { key: "MINPETER-LOCATE", type: "cookie", value: "en" },
+      ],
+      source:
+        "/en((?:/(?!(?:(?:[^A-Z%]|%[0-9A-Fa-f]{2})+/)?(?:opengraph-image|twitter-image)$|blog/og/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+$|og/not-found$|blog/rss\\.xml$|blog/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+\\.md$)(?:[^A-Z%]|%[0-9A-Fa-f]{2})+)?)",
+    },
+    {
+      missing: [
+        { key: "rsc", type: "header" },
+        { key: "next-router-prefetch", type: "header" },
+        { key: "sec-fetch-dest", type: "header", value: "empty" },
+        { key: "MINPETER-LOCATE", type: "cookie", value: "ja" },
+      ],
+      source:
+        "/ja((?:/(?!(?:(?:[^A-Z%]|%[0-9A-Fa-f]{2})+/)?(?:opengraph-image|twitter-image)$|blog/og/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+$|og/not-found$|blog/rss\\.xml$|blog/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+\\.md$)(?:[^A-Z%]|%[0-9A-Fa-f]{2})+)?)",
+    },
+    "/((?!$|_next/|_vercel/|api/|assets/|fonts/|\\.|(?:ko|en|ja)/(?:(?:[^A-Z%]|%[0-9A-Fa-f]{2})+/)?(?:opengraph-image|twitter-image)$|(?:en|ja)/(?:blog/og/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+$|og/not-found$|blog/rss\\.xml$|blog/(?:[^A-Z%]|%[0-9A-Fa-f]{2})+\\.md$)|(?:en|ja)(?:/(?:[^A-Z%]|%[0-9A-Fa-f]{2})*)?$|(?:blog|store|show)(?:/(?:[^A-Z%]|%[0-9A-Fa-f]{2})*)?$|events(?:/opengraph-image)?$|resume(?:/opengraph-image)?$|og/not-found$|opengraph-image$|73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257(?:/opengraph-image)?$|(?:favicon\\.ico|robots\\.txt|sitemap(?:-[^/]+)?\\.xml|llms(?:-full)?\\.txt|e7a4b9c2d1f8403e9a5c7b2d6f1e8a34\\.txt|naver025f52a0ef0dd226840aebf74746b8bd\\.html|naver2d846b9f797451003a82b4505217b4c0\\.html|apple-touch-icon[^/]*\\.png|site\\.webmanifest|manifest\\.json|browserconfig\\.xml|ads\\.txt)$|.*\\.php$).*)",
   ],
 };

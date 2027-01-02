@@ -1,7 +1,12 @@
 import { cacheLife } from "next/cache";
 
+import { routing } from "@/shared/i18n/routing";
 import { createOgImageBytes, ogImageBytesResponse } from "@/shared/og-image";
 import { resolveLocale } from "@/shared/utils/metadata";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 async function getNotFoundOgImage(locale: string) {
   "use cache";

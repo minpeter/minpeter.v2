@@ -8,6 +8,10 @@ import { getLocalizedPath } from "@/shared/utils/metadata";
 
 type Locale = (typeof routing.locales)[number];
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 function escapeXml(text: string): string {
   return text
     .replaceAll("&", "&amp;")

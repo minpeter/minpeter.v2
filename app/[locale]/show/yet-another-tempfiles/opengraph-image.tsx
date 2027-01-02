@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import en from "@/shared/i18n/en.json";
+import { routing } from "@/shared/i18n/routing";
 import { createOgImageResponse } from "@/shared/og-image";
 import { resolveLocale } from "@/shared/utils/metadata";
 
@@ -8,6 +9,10 @@ import { resolveLocale } from "@/shared/utils/metadata";
 export const alt = `minpeter | ${en.showcase.items.tempfiles.title}`;
 export const size = { height: 630, width: 1200 };
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function Image({
   params,

@@ -1,9 +1,19 @@
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 
+import { routing } from "@/shared/i18n/routing";
 import { createOgImageBytes, ogImageBytesResponse } from "@/shared/og-image";
 import { siteConfig } from "@/shared/site-config";
-import { getLocalizedPost } from "@/shared/source";
+import { getLocalizedPost, getLocalizedPosts } from "@/shared/source";
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    getLocalizedPosts(locale).map((post) => ({
+      locale,
+      slug: post.slugs,
+    }))
+  );
+}
 
 const publishedIsoFormatter = new Intl.DateTimeFormat("sv-SE", {
   day: "2-digit",
