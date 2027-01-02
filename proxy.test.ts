@@ -1,4 +1,8 @@
-import { getRewrittenUrl, isRewrite } from "next/experimental/testing/server";
+import {
+  getRewrittenUrl,
+  isRewrite,
+  unstable_doesMiddlewareMatch,
+} from "next/experimental/testing/server";
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { describe, expect, it, vi } from "vitest";
@@ -235,7 +239,18 @@ describe("Proxy case folding", () => {
 });
 
 describe("Proxy matcher", () => {
-  const matcherRegex = new RegExp(`^${proxyConfig.matcher[0]}$`, "u");
+  const doesMatch = (
+    url: string,
+    headers: Record<string, string> = {},
+    cookies: Record<string, string> = {}
+  ) =>
+    unstable_doesMiddlewareMatch({
+      config: proxyConfig,
+      cookies,
+      headers,
+      nextConfig: {},
+      url,
+    });
 
   it.each([
     "/_next/static/chunks/app.js",
@@ -263,29 +278,86 @@ describe("Proxy matcher", () => {
     "/ko/show/opengraph-image",
     "/en/resume/twitter-image",
     "/ja/blog/opengraph-image",
-  ])("skips static/excluded path %s before invoking proxy", (path) => {
-    expect(matcherRegex.test(path)).toBe(false);
-  });
-
-  it.each([
-    "/",
-    "/ko",
-    "/en",
+    "/en/blog/og/ai-sdk",
+    "/ja/og/not-found",
+    "/en/blog/rss.xml",
+    "/en/blog/ai-sdk.md",
+    // Unprefixed lowercase Korean routes offloaded to next.config.mts beforeFiles
     "/blog",
     "/blog/ai-sdk",
     "/blog/ai-sdk.md",
-    "/en/blog/ai-sdk.md",
     "/blog/rss.xml",
-    "/en/blog/rss.xml",
+    "/blog/og/ai-sdk",
+    "/blog/tiny-ko%3Awandb",
+    "/store",
+    "/store/maru60",
+    "/store/gyul/088",
+    "/show",
+    "/show/the-load-balancer",
+    "/events",
+    "/events/opengraph-image",
+    "/resume",
+    "/resume/opengraph-image",
+    "/og/not-found",
     "/opengraph-image",
-    "/show/opengraph-image",
+    "/73e3da8fa7a397e7b1bc36efabb2cbb265524a75d7d5e6d1620b9e10e694257",
+  ])("skips static/offloaded path %s before invoking proxy", (path) => {
+    expect(doesMatch(path)).toBe(false);
+  });
+
+  it("matches / only on document loads and skips RSC/prefetch requests", () => {
+    expect(doesMatch("/")).toBe(true);
+    expect(doesMatch("/", { "sec-fetch-dest": "document" })).toBe(true);
+    expect(doesMatch("/", { rsc: "1" })).toBe(false);
+    expect(doesMatch("/", { "next-router-prefetch": "1" })).toBe(false);
+    expect(doesMatch("/", { "sec-fetch-dest": "empty" })).toBe(false);
+  });
+
+  it("matches lowercase /en and /ja only on document loads missing that locale cookie", () => {
+    for (const [locale, other, path] of [
+      ["en", "ko", "/en"],
+      ["en", "ja", "/en/blog/ai-sdk"],
+      ["en", "ko", "/en/blog/google-calendar-agent-1%3Afriendli"],
+      ["ja", "ko", "/ja"],
+      ["ja", "en", "/ja/store/maru60"],
+    ] as const) {
+      // First load or language switch needs proxy to record the locale cookie.
+      expect(doesMatch(path)).toBe(true);
+      expect(doesMatch(path, { "sec-fetch-dest": "document" })).toBe(true);
+      expect(doesMatch(path, {}, { "MINPETER-LOCATE": other })).toBe(true);
+
+      // Repeat document load with matching cookie and router fetches skip proxy.
+      expect(doesMatch(path, {}, { "MINPETER-LOCATE": locale })).toBe(false);
+      expect(doesMatch(path, { rsc: "1" })).toBe(false);
+      expect(doesMatch(path, { "next-router-prefetch": "1" })).toBe(false);
+      expect(doesMatch(path, { "sec-fetch-dest": "empty" })).toBe(false);
+    }
+  });
+
+  it.each([
+    "/ko",
+    "/ko/blog",
+    "/ko/blog/ai-sdk",
+    "/ko/store/maru60",
+    "/english",
+    "/jam",
     "/Blog",
+    "/Blog/AI-SDK",
+    "/blog/tiny-ko%3Awandb/X",
+    "/Store",
+    "/Show/The-Load-Balancer",
+    "/Events",
+    "/Resume",
+    "/EN/blog",
+    "/en/Blog",
     "/EN/Show/OpenGraph-Image",
+    "/en/blog/og/AI-SDK",
+    "/en/blog/AI-SDK.md",
     "/Assets/Foo.webp",
     "/Fonts/Pretendard-LICENSE.txt",
     "/_Next/static/ChunkA.js",
     "/API/Search",
-  ])("matches %s for locale/rewrite/case handling", (path) => {
-    expect(matcherRegex.test(path)).toBe(true);
+  ])("matches %s for canonical locale or case-folding handling", (path) => {
+    expect(doesMatch(path)).toBe(true);
   });
 });

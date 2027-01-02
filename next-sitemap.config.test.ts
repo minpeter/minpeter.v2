@@ -85,6 +85,19 @@ describe("next-sitemap.config.js", () => {
     }
   });
 
+  it("drops prerendered OG image and RSS feed routes", () => {
+    for (const path of [
+      "/ko/opengraph-image",
+      "/en/blog/opengraph-image",
+      "/ja/show/the-load-balancer/opengraph-image",
+      "/ko/blog/og/ai-sdk",
+      "/en/og/not-found",
+      "/ja/blog/rss.xml",
+    ]) {
+      expect(transform(path)).toBeNull();
+    }
+  });
+
   it("lists only prerendered editions of a blog post as alternates", async () => {
     const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import(
       "node:fs"

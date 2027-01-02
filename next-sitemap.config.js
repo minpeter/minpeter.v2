@@ -456,7 +456,14 @@ const config = {
     if (
       basePath === "/store/rule60-hhkb-unibody" ||
       basePath === "/products" ||
-      basePath.startsWith("/products/")
+      basePath.startsWith("/products/") ||
+      basePath === "/opengraph-image" ||
+      basePath === "/twitter-image" ||
+      basePath.endsWith("/opengraph-image") ||
+      basePath.endsWith("/twitter-image") ||
+      basePath === "/og/not-found" ||
+      basePath.startsWith("/blog/og/") ||
+      basePath === "/blog/rss.xml"
     ) {
       return null;
     }

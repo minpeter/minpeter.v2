@@ -60,7 +60,6 @@ interface ArticleMetadata {
 
 interface MetadataImage {
   alt: string;
-  twitterUrl?: string;
   url: string;
 }
 
@@ -74,7 +73,6 @@ export const createSectionImage = (
 
   return {
     alt,
-    twitterUrl: `/${resolvedLocale}${normalized}/twitter-image`,
     url: `/${resolvedLocale}${normalized}/opengraph-image`,
   };
 };
@@ -139,13 +137,7 @@ export function createMetadata({
         width: ogImageSize.width,
       }
     : undefined;
-  const resolvedTwitterImage =
-    image && resolvedImage
-      ? {
-          ...resolvedImage,
-          url: image.twitterUrl ?? image.url,
-        }
-      : undefined;
+  const resolvedTwitterImage = resolvedImage;
   const sharedOpenGraph = {
     alternateLocale,
     description: resolvedDescription,
